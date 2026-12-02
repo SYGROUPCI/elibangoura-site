@@ -127,3 +127,19 @@
   // Le carton ne s'ouvre qu'à la première visite (le script en tête de page l'a déjà affiché)
   if (racine.classList.contains("avec-carton")) montreCarton(); else pousse(13);
 })();
+/* ---------- « nouveau » : un mot à la main sur le monde qui vient de recevoir quelque chose ---------- */
+(function () {
+  [].forEach.call(document.querySelectorAll(".monde[data-neuf]"), function (m) {
+    var cle = "eb-vu-" + m.getAttribute("data-monde"), date = m.getAttribute("data-neuf"), vu = "";
+    try { vu = localStorage.getItem(cle) || ""; } catch (_) {}
+    if (vu >= date) return;
+    var k = m.querySelector(".k");
+    if (!k) return;
+    var mot = document.createElement("span");
+    mot.className = "neuf-mot";
+    mot.textContent = "nouveau";
+    k.appendChild(mot);
+    m.classList.add("neuf");
+    m.addEventListener("click", function () { try { localStorage.setItem(cle, date); } catch (_) {} });
+  });
+})();
