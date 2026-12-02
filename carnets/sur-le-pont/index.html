@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sur le pont · Carnets · Elisabeth Bangoura</title>
+<meta name="description" content="Carnet N° 1 d'Elisabeth Bangoura : une séance photo sur le pont Alassane-Ouattara, à Abidjan. Quatre vues, une planche contact.">
+<meta name="theme-color" content="#e9dfcf">
+<link rel="canonical" href="https://elibangoura.com/carnets/sur-le-pont/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://elibangoura.com/carnets/sur-le-pont/">
+<meta property="og:title" content="Sur le pont · Eli Bangoura">
+<meta property="og:description" content="Une séance, quatre vues, sur le pont Alassane-Ouattara à Abidjan.">
+<meta property="og:image" content="https://elibangoura.com/photos/pont/pont-4.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Sur le pont","author":{"@id":"https://elibangoura.com/#elisabeth"},"image":"https://elibangoura.com/photos/pont/pont-4.webp","contentLocation":{"@type":"Place","name":"Pont Alassane-Ouattara, Abidjan"},"inLanguage":"fr"}</script>
+<link rel="preload" href="../../photos/pont/pont-4.webp" as="image">
+<style>
+@font-face{font-family:"Instrument Serif";src:url(../../fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(../../fonts/dm-mono-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Reenie Beanie";src:url(../../fonts/reenie-beanie.woff2) format("woff2");font-display:swap}
+:root{--papier:#e9dfcf;--encre:#3b1859;--film:#16100e;--rouge:#c8322a;--ambre:#e0893c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{background:var(--papier);color:var(--encre);font-family:"DM Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased}
+.haut{padding:calc(26px + env(safe-area-inset-top)) 22px 0;max-width:620px;margin:0 auto}
+.retour{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#7a6a88;text-decoration:none}
+.kick{margin-top:34px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#8a6a2e}
+h1{margin-top:8px;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(56px,17vw,112px);line-height:.88}
+.intro{margin-top:14px;font-size:12px;line-height:1.7;color:#6b5a78;max-width:360px}
+
+/* La table lumineuse : la bande de film passe, le crayon rouge choisit, le tirage s'agrandit */
+.planche{position:relative;height:420svh;margin-top:34px}
+.scene{position:sticky;top:0;height:100svh;overflow:hidden;
+  background:radial-gradient(90% 70% at 50% 45%,#fffaf0 0%,#f3ead9 55%,#e2d5bf 100%)}
+.scene::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 80px rgba(80,55,30,.18)}
+.bande{position:absolute;left:50%;top:0;width:min(66vw,290px);padding:26px 28px;background:var(--film);
+  transform:translate(-50%,var(--y,0px));box-shadow:0 30px 60px -20px rgba(22,16,14,.55);will-change:transform}
+/* les perforations, des deux côtés */
+.bande::before,.bande::after{content:"";position:absolute;top:0;bottom:0;width:12px;
+  background:repeating-linear-gradient(to bottom,transparent 0 7px,#efe4d0 7px 15px,transparent 15px 22px);
+  -webkit-mask:linear-gradient(90deg,transparent 0 2px,#000 2px 10px,transparent 10px);mask:linear-gradient(90deg,transparent 0 2px,#000 2px 10px,transparent 10px);opacity:.9}
+.bande::before{left:8px}.bande::after{right:8px}
+.vue{position:relative;margin:0 0 30px}
+.vue:last-child{margin-bottom:0}
+.vue img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.vue .num{position:absolute;left:-24px;top:50%;transform:translateY(-50%) rotate(-90deg);font-size:8px;letter-spacing:.24em;color:var(--ambre);white-space:nowrap}
+.vue .marque{position:absolute;right:-25px;top:12%;writing-mode:vertical-rl;font-size:7px;letter-spacing:.3em;color:var(--ambre);opacity:.8}
+.vue .num::after{content:" ▸";font-size:7px}
+.crayon{position:absolute;inset:-18px -22px;width:calc(100% + 44px);height:calc(100% + 36px);overflow:visible;pointer-events:none}
+.crayon path{fill:none;stroke:var(--rouge);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;opacity:.92;filter:drop-shadow(0 0 .6px rgba(120,20,15,.6))}
+.choix{position:absolute;right:-6px;bottom:-34px;font-family:"Reenie Beanie",cursive;font-size:30px;color:var(--rouge);transform:rotate(-8deg);opacity:var(--choix,0);white-space:nowrap}
+
+/* Le tirage : la vue choisie sort de la bande et prend tout l'écran */
+.tirage{position:absolute;inset:0;z-index:3;pointer-events:none;clip-path:inset(var(--ct,50%) var(--cr,50%) var(--cb,50%) var(--cl,50%));opacity:var(--to,0)}
+.tirage img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.tirage::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(10,8,8,.65))}
+.legende{position:absolute;left:22px;right:22px;bottom:calc(34px + env(safe-area-inset-bottom));z-index:4;color:#f4ede2;opacity:var(--lo,0);transform:translateY(calc((1 - var(--lo,0)) * 14px))}
+.legende small{display:block;font-size:9px;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
+.legende b{display:block;margin-top:8px;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(40px,12vw,72px);line-height:.92}
+.indice{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#8a6a2e;opacity:calc(1 - var(--p,0) * 8)}
+
+/* Le récit, sous la planche */
+.recit{max-width:560px;margin:0 auto;padding:56px 22px 20px}
+.recit .k{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#8a6a2e}
+.recit h2{margin-top:10px;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(44px,13vw,76px);line-height:.9}
+.recit .lieu{margin-top:14px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#6b5a78}
+.mot{margin-top:22px;font-family:"Instrument Serif",serif;font-style:italic;font-size:22px;line-height:1.4;color:#3b1859}
+.suite{margin-top:18px;font-size:10px;letter-spacing:.2em;text-transform:uppercase}.suite a{color:#8a6a2e;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.a-remplir{margin-top:22px;padding:16px 16px;border:1px dashed rgba(59,24,89,.35);font-family:"Reenie Beanie",cursive;font-size:23px;line-height:1.25;color:#6b5a78;background:rgba(255,255,255,.25)}
+.vues{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:30px;padding:10px 10px;background:var(--film)}
+.vues img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.vues img.elue{outline:2px solid var(--rouge);outline-offset:2px}
+footer{padding:40px 22px calc(50px + env(safe-area-inset-bottom));text-align:center;font-size:10.5px;color:#7a6a88}
+footer a{color:inherit;text-decoration:none}
+.x-maquette{position:fixed;top:calc(8px + env(safe-area-inset-top));right:8px;z-index:10;font-size:8px;letter-spacing:.2em;text-transform:uppercase;background:var(--encre);color:#f3ece2;padding:5px 8px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){.planche{height:auto}.scene{position:relative;height:auto;padding:40px 0}.bande{position:relative;left:auto;margin:0 auto;transform:none}.tirage,.legende,.indice{display:none}}
+</style>
+</head>
+<body>
+<header class="haut">
+  <a class="retour" href="../">← Tous les carnets</a>
+  <p class="kick">Le journal · Carnet N° 1</p>
+  <h1>Carnets</h1>
+  <p class="intro">Une séance, quatre vues. Faites défiler : la bande passe sur la table lumineuse, et le crayon choisit.</p>
+</header>
+
+<section class="planche" data-scrub>
+  <div class="scene" id="scene">
+    <div class="bande" id="bande">
+      <figure class="vue"><img src="../../photos/pont/pont-2-p.webp" alt=""><span class="num">VUE 11</span><span class="marque">EB · 400</span></figure>
+      <figure class="vue"><img src="../../photos/pont/pont-3-p.webp" alt=""><span class="num">VUE 12</span><span class="marque">EB · 400</span></figure>
+      <figure class="vue"><img src="../../photos/pont/pont-5-p.webp" alt=""><span class="num">VUE 13</span><span class="marque">EB · 400</span></figure>
+      <figure class="vue" id="elue"><img src="../../photos/pont/pont-4-p.webp" alt=""><span class="num">VUE 14</span><span class="marque">EB · 400</span>
+        <svg class="crayon" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="trait" pathLength="1" d="M58 4 C88 3 98 22 97 50 C96 80 84 97 52 97 C18 98 3 82 3 52 C3 22 16 5 46 3 C60 2 70 6 74 9"/></svg>
+        <span class="choix" id="choix">celle-là ✓</span>
+      </figure>
+    </div>
+    <div class="tirage" id="tirage"><img src="../../photos/pont/pont-4.webp" alt="Elisabeth Bangoura sur le pont Alassane-Ouattara, en noir et blanc"></div>
+    <p class="legende" id="legende"><small>Abidjan · vue 14</small><b>Sur le pont</b></p>
+    <p class="indice">Faites défiler</p>
+  </div>
+</section>
+
+<article class="recit">
+  <p class="k">Carnet N° 1</p>
+  <h2>Sur le pont</h2>
+  <p class="lieu">Pont Alassane-Ouattara · Abidjan</p>
+  <p class="mot">Une séance à la lumière de fin de journée, quatre vues sur la même bande. Une seule est tirée, en noir et blanc.</p>
+  <p class="suite"><a href="../../maison/">Le look de ce jour-là, pièce par pièce →</a></p>
+  <div class="vues" aria-label="Les quatre vues de la séance">
+    <img src="../../photos/pont/pont-2-p.webp" alt=""><img src="../../photos/pont/pont-3-p.webp" alt=""><img src="../../photos/pont/pont-5-p.webp" alt=""><img class="elue" src="../../photos/pont/pont-4-p.webp" alt="">
+  </div>
+</article>
+
+<footer><a href="../../">elibangoura.com</a> · © 2026 Eli Bangoura · le journal</footer>
+
+<script>
+(function () {
+  var sec = document.querySelector(".planche"), scene = document.getElementById("scene"), bande = document.getElementById("bande");
+  var elue = document.getElementById("elue"), trait = document.getElementById("trait"), choix = document.getElementById("choix");
+  var tirage = document.getElementById("tirage"), legende = document.getElementById("legende");
+  var mix = function (a, b, t) { return a + (b - a) * t; };
+  var doux = function (t) { return t * t * (3 - 2 * t); };
+  sec.addEventListener("defile", function (e) {
+    var p = e.detail.p, H = scene.clientHeight, W = scene.clientWidth;
+    // 1. la bande glisse jusqu'à ce que la vue 14 soit au milieu de l'écran
+    var fin = elue.offsetTop + elue.offsetHeight / 2 - H / 2;
+    var y = mix(H * 0.18, -fin, doux(segment(p, 0, 0.42)));
+    bande.style.setProperty("--y", y.toFixed(1) + "px");
+    // 2. le crayon rouge entoure la vue choisie
+    var c = segment(p, 0.44, 0.6);
+    trait.style.strokeDasharray = "1";
+    trait.style.strokeDashoffset = (1 - c).toFixed(3);
+    trait.style.opacity = c > 0.01 ? .92 : 0;
+    choix.style.setProperty("--choix", segment(p, 0.58, 0.64).toFixed(3));
+    // 3. le tirage sort de la bande et prend l'écran
+    var t = doux(segment(p, 0.68, 0.9));
+    var r = elue.getBoundingClientRect(), s = scene.getBoundingClientRect();
+    var haut = r.top - s.top, gauche = r.left - s.left;
+    tirage.style.setProperty("--to", t > 0 ? 1 : 0);
+    tirage.style.setProperty("--ct", mix(haut, 0, t).toFixed(1) + "px");
+    tirage.style.setProperty("--cl", mix(gauche, 0, t).toFixed(1) + "px");
+    tirage.style.setProperty("--cr", mix(W - (gauche + r.width), 0, t).toFixed(1) + "px");
+    tirage.style.setProperty("--cb", mix(H - (haut + r.height), 0, t).toFixed(1) + "px");
+    legende.style.setProperty("--lo", segment(p, 0.88, 0.98).toFixed(3));
+  });
+})();
+</script>
+<script src="../../defile.js"></script>
+</body>
+</html>
