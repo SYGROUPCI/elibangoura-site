@@ -59,6 +59,7 @@ footer{padding:40px 22px calc(50px + env(safe-area-inset-bottom));text-align:cen
   Pour la montrer en photos : prendre environ 24 photos en tournant autour (même distance, même hauteur),
   les mettre dans photos/pieces/, et lister leurs noms dans data-images, séparés par des virgules.
 -->
+<div id="pieces" style="display:contents">
 <section class="piece" data-scrub data-images="">
   <div class="scene">
     <div class="socle"><div class="tour"></div><div class="vues"></div><span class="sol"></span></div>
@@ -66,6 +67,7 @@ footer{padding:40px 22px calc(50px + env(safe-area-inset-bottom));text-align:cen
     <p class="angle">0°</p>
   </div>
 </section>
+</div>
 
 <footer>© 2026 Eli Bangoura · fait main</footer>
 
@@ -75,10 +77,10 @@ footer{padding:40px 22px calc(50px + env(safe-area-inset-bottom));text-align:cen
   [].forEach.call(document.querySelectorAll(".piece"), function (piece) {
     var images = (piece.dataset.images || "").split(",").map(function (s) { return s.trim(); }).filter(Boolean);
     var angle = piece.querySelector(".angle");
-    if (images.length >= 8) {
+    if (images.length >= 1) {
       piece.classList.add("avec-photos");
       var vues = piece.querySelector(".vues");
-      images.forEach(function (n) { var im = new Image(); im.src = "../photos/pieces/" + n; im.alt = ""; vues.appendChild(im); });
+      images.forEach(function (n) { var im = new Image(); im.src = n.charAt(0) === "/" ? n : "../photos/pieces/" + n; im.alt = ""; vues.appendChild(im); });
     } else {
       // pièce dessinée : un snood tricoté en 24 lamelles
       var tour = piece.querySelector(".tour"), R = 92, l = 2 * R * Math.tan(Math.PI / 24) + 1;
@@ -93,8 +95,9 @@ footer{padding:40px 22px calc(50px + env(safe-area-inset-bottom));text-align:cen
     piece.addEventListener("defile", function (e) {
       var p = e.detail.p;
       angle.textContent = Math.round(p * 360) + "°";
-      if (images.length >= 8) {
-        var n = Math.min(images.length - 1, Math.floor(p * images.length));
+      if (images.length >= 1) {
+        // moins de 8 vues : la photo reste de face ; à partir de 8, la pièce tourne
+        var n = images.length < 8 ? 0 : Math.min(images.length - 1, Math.floor(p * images.length));
         [].forEach.call(piece.querySelectorAll(".vues img"), function (im, k) { im.classList.toggle("on", k === n); });
       }
     });
