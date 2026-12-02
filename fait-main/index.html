@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fait main · Elisabeth Bangoura</title>
+<meta name="description" content="Fait main : les pièces d'Elisabeth Bangoura (Eli Bangoura), à voir sous tous les angles.">
+<meta name="robots" content="noindex"><!-- à retirer le jour où le monde s'ouvre dans le hall -->
+<meta name="theme-color" content="#2f3f33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Instrument Serif";src:url(../fonts/instrument-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(../fonts/dm-mono-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{background:radial-gradient(70% 55% at 50% 40%,#3d5242 0%,#2f3f33 55%,#1c2820 100%) fixed,#2f3f33;color:#e8efe2;font-family:"DM Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.haut{padding:calc(26px + env(safe-area-inset-top)) 22px 0;max-width:620px;margin:0 auto}
+.retour{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#b9c8b6;text-decoration:none}
+.kick{margin-top:34px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#d9c48f}
+h1{margin-top:8px;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(64px,19vw,120px);line-height:.86}
+.intro{margin-top:14px;font-size:12px;line-height:1.7;color:#b9c8b6;max-width:360px}
+
+/* Une pièce = une scène : elle fait un tour complet pendant qu'on fait défiler.
+   Avec des photos (data-images : 24 vues prises en tournant autour), on montre la vue de l'angle ;
+   sans photos, une pièce tricotée dessinée tient la place. */
+.piece{position:relative;height:240svh}
+.scene{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.socle{position:relative;width:min(56vw,230px);height:min(70vw,290px);perspective:900px}
+.tour{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(calc(var(--p,0) * 360deg))}
+.tour i{position:absolute;left:50%;top:0;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:#8c1d3a;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 7px),repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 3px,transparent 3px 9px),linear-gradient(90deg,rgba(0,0,0,.25),rgba(255,255,255,.1),rgba(0,0,0,.25))}
+.tour i.or{background-color:#b8913f}
+.vues{position:absolute;inset:-10% -20%;display:none}
+.vues img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+.vues img.on{opacity:1}
+.avec-photos .tour{display:none}.avec-photos .vues{display:block}
+.sol{position:absolute;left:50%;bottom:-24px;width:120%;height:30px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent)}
+.fiche{margin-top:58px;text-align:center;padding:0 22px}
+.fiche b{display:block;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:34px}
+.fiche span{display:block;margin-top:6px;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#b9c8b6}
+.angle{margin-top:14px;font-size:9px;letter-spacing:.3em;color:#d9c48f}
+footer{padding:40px 22px calc(50px + env(safe-area-inset-bottom));text-align:center;font-size:10.5px;color:#9fb09b}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.piece{height:auto}.scene{position:static;height:auto;padding:40px 0}}
+</style>
+</head>
+<body>
+<header class="haut">
+  <a class="retour" href="../">← Revenir au hall</a>
+  <p class="kick">Les pièces</p>
+  <h1>Fait main</h1>
+  <p class="intro">Ce qui sort de ses dix doigts. Faites défiler : chaque pièce fait un tour sur elle-même.</p>
+</header>
+
+<!--
+  LES PIÈCES
+  Copier une <section class="piece">…</section> par pièce.
+  Pour la montrer en photos : prendre environ 24 photos en tournant autour (même distance, même hauteur),
+  les mettre dans photos/pieces/, et lister leurs noms dans data-images, séparés par des virgules.
+-->
+<section class="piece" data-scrub data-images="">
+  <div class="scene">
+    <div class="socle"><div class="tour"></div><div class="vues"></div><span class="sol"></span></div>
+    <p class="fiche"><b>La première pièce</b><span>Sur les aiguilles · Logroño</span></p>
+    <p class="angle">0°</p>
+  </div>
+</section>
+
+<footer>© 2026 Eli Bangoura · fait main</footer>
+
+<script>
+(function () {
+  "use strict";
+  [].forEach.call(document.querySelectorAll(".piece"), function (piece) {
+    var images = (piece.dataset.images || "").split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+    var angle = piece.querySelector(".angle");
+    if (images.length >= 8) {
+      piece.classList.add("avec-photos");
+      var vues = piece.querySelector(".vues");
+      images.forEach(function (n) { var im = new Image(); im.src = "../photos/pieces/" + n; im.alt = ""; vues.appendChild(im); });
+    } else {
+      // pièce dessinée : un snood tricoté en 24 lamelles
+      var tour = piece.querySelector(".tour"), R = 92, l = 2 * R * Math.tan(Math.PI / 24) + 1;
+      for (var k = 0; k < 24; k++) {
+        var i = document.createElement("i");
+        i.style.width = l + "px"; i.style.marginLeft = (-l / 2) + "px";
+        i.style.transform = "rotateY(" + (k * 15) + "deg) translateZ(" + R + "px)";
+        if (k % 6 === 0) i.className = "or";
+        tour.appendChild(i);
+      }
+    }
+    piece.addEventListener("defile", function (e) {
+      var p = e.detail.p;
+      angle.textContent = Math.round(p * 360) + "°";
+      if (images.length >= 8) {
+        var n = Math.min(images.length - 1, Math.floor(p * images.length));
+        [].forEach.call(piece.querySelectorAll(".vues img"), function (im, k) { im.classList.toggle("on", k === n); });
+      }
+    });
+  });
+})();
+</script>
+<script src="../defile.js"></script>
+</body>
+</html>

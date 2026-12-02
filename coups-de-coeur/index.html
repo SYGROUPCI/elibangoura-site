@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coups de cœur · Elisabeth Bangoura</title>
+<meta name="description" content="Coups de cœur : ce qui a plu à Elisabeth Bangoura (Eli Bangoura) en chemin.">
+<meta name="robots" content="noindex"><!-- à retirer le jour où le monde s'ouvre dans le hall -->
+<meta name="theme-color" content="#5e1428">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Instrument Serif";src:url(../fonts/instrument-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(../fonts/dm-mono-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Reenie Beanie";src:url(../fonts/reenie-beanie.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{background:radial-gradient(80% 60% at 50% 40%,#6e1a31 0%,#5e1428 60%,#3a0b18 100%) fixed,#5e1428;color:#f6dfe2;font-family:"DM Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.haut{padding:calc(26px + env(safe-area-inset-top)) 22px 0;max-width:620px;margin:0 auto}
+.retour{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#e3b9c1;text-decoration:none}
+.kick{margin-top:34px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#e8c98a}
+h1{margin-top:8px;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(56px,16vw,120px);line-height:.88}
+.intro{margin-top:14px;font-size:12px;line-height:1.7;color:#e3b9c1;max-width:360px}
+
+/* Le cabinet : au défilement, les tiroirs s'ouvrent un à un */
+.cabinet-defile{position:relative;height:260svh}
+.scene{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cabinet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(86vw,380px);padding:12px;list-style:none;
+  background:linear-gradient(#5a3a22,#3e2716);border-radius:4px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),inset 0 0 0 2px rgba(0,0,0,.3);perspective:600px}
+.tiroir{position:relative;aspect-ratio:1/1;border-radius:2px;background:#2a170b}
+.tiroir .fond{position:absolute;inset:6px;padding-top:8%;display:flex;flex-direction:column;align-items:center;text-align:center;font-family:"Reenie Beanie",cursive;font-size:19px;line-height:1}
+.tiroir .fond small{margin-top:4px;font-family:"DM Mono",monospace;font-size:7.5px;letter-spacing:.1em;opacity:.75;line-height:1.3}
+.tiroir .facade{position:absolute;inset:0;border-radius:2px;background:linear-gradient(#a7764a,#7d5432);display:flex;align-items:center;justify-content:center;
+  transform:translateZ(calc(var(--o,0) * 40px)) translateY(calc(var(--o,0) * 62%));
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.12),0 calc(var(--o,0) * 14px) calc(var(--o,0) * 18px) rgba(0,0,0,.55)}
+.tiroir .facade::after{content:"";width:26%;height:7px;border-radius:4px;background:linear-gradient(#e2c08a,#8e6232);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.tiroir .facade small{position:absolute;top:12%;font-size:7px;letter-spacing:.2em;color:rgba(255,240,220,.65)}
+footer{padding:40px 22px calc(50px + env(safe-area-inset-bottom));text-align:center;font-size:10.5px;color:#e3b9c1}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.tiroir .facade{transform:translateY(62%)}}
+</style>
+</head>
+<body>
+<header class="haut">
+  <a class="retour" href="../">← Revenir au hall</a>
+  <p class="kick">Le cabinet</p>
+  <h1>Coups de cœur</h1>
+  <p class="intro">Ce qui m'a plu en chemin, gardé pour plus tard. Faites défiler : les tiroirs s'ouvrent.</p>
+</header>
+
+<!--
+  LES TIROIRS (neuf au plus)
+  Dans chaque <li> : le mot écrit à la main, puis en petit ce que c'est (un titre, un lieu, un nom).
+-->
+<section class="cabinet-defile" data-scrub>
+  <div class="scene">
+    <ol class="cabinet">
+      <li class="tiroir"><div class="fond">un livre<small>à venir</small></div><div class="facade"><small>N° 1</small></div></li>
+      <li class="tiroir"><div class="fond">une chanson<small>à venir</small></div><div class="facade"><small>N° 2</small></div></li>
+      <li class="tiroir"><div class="fond">un lieu<small>à venir</small></div><div class="facade"><small>N° 3</small></div></li>
+      <li class="tiroir"><div class="fond">un tissu<small>à venir</small></div><div class="facade"><small>N° 4</small></div></li>
+      <li class="tiroir"><div class="fond">une recette<small>à venir</small></div><div class="facade"><small>N° 5</small></div></li>
+      <li class="tiroir"><div class="fond">un film<small>à venir</small></div><div class="facade"><small>N° 6</small></div></li>
+      <li class="tiroir"><div class="fond">un mot espagnol<small>à venir</small></div><div class="facade"><small>N° 7</small></div></li>
+      <li class="tiroir"><div class="fond">une couleur<small>à venir</small></div><div class="facade"><small>N° 8</small></div></li>
+      <li class="tiroir"><div class="fond">une rencontre<small>à venir</small></div><div class="facade"><small>N° 9</small></div></li>
+    </ol>
+  </div>
+</section>
+
+<footer>© 2026 Eli Bangoura · le cabinet</footer>
+
+<script>
+(function () {
+  var sec = document.querySelector(".cabinet-defile"), tiroirs = [].slice.call(sec.querySelectorAll(".tiroir"));
+  sec.addEventListener("defile", function (e) {
+    tiroirs.forEach(function (t, k) { var a = .05 + k * (.8 / tiroirs.length); t.style.setProperty("--o", window.segment(e.detail.p, a, a + .12).toFixed(3)); });
+  });
+})();
+</script>
+<script src="../defile.js"></script>
+</body>
+</html>

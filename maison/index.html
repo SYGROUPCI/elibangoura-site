@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maison · Elisabeth Bangoura</title>
+<meta name="description" content="Maison : les collections d'Elisabeth Bangoura (Eli Bangoura), le jour venu.">
+<meta name="robots" content="noindex"><!-- à retirer le jour où le monde s'ouvre dans le hall -->
+<meta name="theme-color" content="#efe6d8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Instrument Serif";src:url(../fonts/instrument-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(../fonts/dm-mono-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@view-transition{navigation:auto}
+:root{--noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32  0 0 0 0 .22  0 0 0 0 .12  0 0 0 .12 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{background:#efe6d8 var(--noise);color:#2a1d36;font-family:"DM Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.haut{padding:calc(26px + env(safe-area-inset-top)) 22px 0;max-width:620px;margin:0 auto}
+.retour{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#7a6a88;text-decoration:none}
+.kick{margin-top:34px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#8a6a2e}
+h1{margin-top:8px;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(64px,19vw,120px);line-height:.86}
+.intro{margin-top:14px;font-size:12px;line-height:1.7;color:#7a6a88;max-width:360px}
+
+/* Le lookbook : la pièce reste au centre, ses détails viennent un à un au défilement */
+.look{position:relative;height:260svh}
+.scene{position:sticky;top:0;height:100svh;overflow:hidden}
+.vitrine{position:absolute;left:50%;top:50%;width:min(62vw,300px);transform:translate(-50%,-50%) scale(calc(1 + var(--p,0) * .12))}
+.vitrine img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 15%;box-shadow:0 30px 60px -24px rgba(42,29,54,.6)}
+.detail{position:absolute;display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.detail.vu{opacity:1;transform:none}
+.detail::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#2a1d36;box-shadow:0 0 0 4px rgba(239,230,216,.8)}
+.detail span{background:rgba(239,230,216,.94);padding:6px 9px}
+.detail b{display:block;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:20px;letter-spacing:0;text-transform:none}
+.d1{left:46%;top:28%}.d2{left:24%;top:52%}.d3{left:50%;top:76%}
+@media (min-width:700px){.d1{left:56%}.d2{left:32%}.d3{left:56%}}
+footer{padding:40px 22px calc(50px + env(safe-area-inset-bottom));text-align:center;font-size:10.5px;color:#7a6a88}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.detail{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="haut">
+  <a class="retour" href="../">← Revenir au hall</a>
+  <p class="kick">La boutique</p>
+  <h1>Maison</h1>
+  <p class="intro">Les collections de la Maison, le jour venu. Faites défiler pour approcher.</p>
+</header>
+
+<!--
+  UNE PIÈCE DU LOOKBOOK
+  Copier une <section class="look">…</section> par pièce : une photo, puis trois détails (data-de = le moment où il apparaît, de 0 à 1).
+-->
+<section class="look" data-scrub>
+  <div class="scene">
+    <figure class="vitrine"><img data-polaroid src="../photos/eli-polaroid.webp" alt="Elisabeth Bangoura en robe bordeaux"></figure>
+    <p class="detail d1" data-de=".15"><span>La couleur<b>Bordeaux de la Maison</b></span></p>
+    <p class="detail d2" data-de=".42"><span>La première collection<b>En préparation</b></span></p>
+    <p class="detail d3" data-de=".68"><span>L'atelier<b>Logroño, à la main</b></span></p>
+  </div>
+</section>
+
+<footer>© 2026 Eli Bangoura · la Maison</footer>
+
+<script>
+[].forEach.call(document.querySelectorAll(".look"), function (look) {
+  look.addEventListener("defile", function (e) {
+    [].forEach.call(look.querySelectorAll(".detail"), function (d) { d.classList.toggle("vu", e.detail.p >= +d.dataset.de); });
+  });
+});
+</script>
+<script src="../defile.js"></script>
+</body>
+</html>
