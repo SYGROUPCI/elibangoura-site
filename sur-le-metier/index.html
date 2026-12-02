@@ -197,10 +197,24 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
   var rangs = document.getElementById("rangs"), etape = document.getElementById("etape"), points = [].slice.call(document.querySelectorAll("#etapes i"));
   var bornes = function (x) { return Math.max(0, Math.min(1, x)); };
 
+  // Lissage : la scène rattrape le défilement en douceur au lieu de sauter à chaque cran de molette
+  var memoire = {}, prochain = 0;
+  function lisse(cle, cible) {
+    if (calme) return cible;
+    var a = memoire[cle];
+    if (a == null) a = cible;
+    else {
+      a += (cible - a) * 0.14;
+      if (Math.abs(cible - a) < 0.0005) a = cible;
+      else if (!prochain) prochain = requestAnimationFrame(function () { prochain = 0; rendu(); });
+    }
+    memoire[cle] = a;
+    return a;
+  }
   function rendu() {
     var H = innerHeight;
     // 1. Scrub : 0 quand la scène se fixe, 1 quand elle se libère
-    var r = devide.getBoundingClientRect(), p = calme ? 1 : bornes(-r.top / (r.height - H));
+    var r = devide.getBoundingClientRect(), p = calme ? 1 : lisse("p", bornes(-r.top / (r.height - H)));
     devide.style.setProperty("--p", p.toFixed(4));
     masque.style.strokeDashoffset = (L * (1 - p)).toFixed(1);
     metres.textContent = (p * 42).toFixed(1).replace(".", ",") + " m de fil";
@@ -208,10 +222,10 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
 
     // 2. Récit : le chantier au milieu de l'écran tisse son étoffe au fil du défilement
     var actif = null, loc = 0;
-    pas.forEach(function (a) {
+    pas.forEach(function (a, k) {
       var b = a.getBoundingClientRect(), dedans = b.top < H * 0.62 && b.bottom > H * 0.62;
       a.classList.toggle("actif", dedans);
-      if (dedans) { actif = a; loc = bornes((H * 0.62 - b.top) / (b.height * 0.7)); }
+      if (dedans) { actif = a; loc = lisse("loc" + k, bornes((H * 0.62 - b.top) / (b.height * 0.7))); }
     });
     if (actif) {
       var fait = +actif.dataset.fait, n = calme ? fait : Math.round(fait * loc);

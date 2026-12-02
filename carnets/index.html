@@ -101,9 +101,23 @@ footer{margin-top:70px;font-size:10.5px;letter-spacing:.06em;color:var(--doux)}
   // la première page est au-dessus des suivantes
   feuilles.forEach(function (f, i) { f.style.zIndex = 40 - i; });
   var seg = function (p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); };
+  // Lissage : la scène rattrape le défilement en douceur au lieu de sauter à chaque cran de molette
+  var memoire = {}, prochain = 0;
+  function lisse(cle, cible) {
+    if (calme) return cible;
+    var a = memoire[cle];
+    if (a == null) a = cible;
+    else {
+      a += (cible - a) * 0.14;
+      if (Math.abs(cible - a) < 0.0005) a = cible;
+      else if (!prochain) prochain = requestAnimationFrame(function () { prochain = 0; rendu(); });
+    }
+    memoire[cle] = a;
+    return a;
+  }
   function rendu() {
     var r = relie.getBoundingClientRect(), H = innerHeight;
-    var p = calme ? 0 : seg(-r.top / Math.max(1, r.height - H), 0, 1);
+    var p = calme ? 0 : lisse("p", seg(-r.top / Math.max(1, r.height - H), 0, 1));
     var pas = 1 / (n + 1); // la couverture, puis chaque page
     couv.style.setProperty("--t", seg(p, 0, pas * .8).toFixed(3));
     feuilles.forEach(function (f, i) {
