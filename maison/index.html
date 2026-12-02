@@ -39,6 +39,7 @@ h1{margin-top:8px;font-family:"Instrument Serif",serif;font-style:italic;font-we
 .vitrine img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 15%;box-shadow:0 30px 60px -24px rgba(42,29,54,.6)}
 .detail{position:absolute;display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
 .detail.vu{opacity:1;transform:none}
+.vitrine .detail{transform:translate(-5px,calc(-50% + 8px))}.vitrine .detail.vu{transform:translate(-5px,-50%)}
 .detail::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#2a1d36;box-shadow:0 0 0 4px rgba(239,230,216,.8)}
 .detail span{background:rgba(239,230,216,.94);padding:6px 9px}
 .detail b{display:block;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:20px;letter-spacing:0;text-transform:none}
