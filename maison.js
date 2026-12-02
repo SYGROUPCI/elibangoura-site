@@ -50,7 +50,8 @@
     hall.setAttribute("data-mode", mode);
     largeurVue = W;
 
-    if (mode === "tel") hall.style.height = (2 * H) + "px"; else hall.style.height = "";
+    // Téléphone : deux écrans, plus la place des réseaux en bas
+    if (mode === "tel") hall.style.height = (2 * H + 56) + "px"; else hall.style.height = "";
     var hC = coeur.offsetHeight;
     var cx = W / 2, cy = mode === "tel" ? H * 0.42 : (mode === "colonnes" ? H * 0.54 : H * 0.5);
     if (mode === "tel") {
@@ -117,7 +118,7 @@
         f.mou = 7;
       });
       var der = fils[n - 1].e;
-      extras[1].o = der.slice(); extras[1].e = [bordFil + 2, 2 * H + 20]; extras[1].c = null; extras[1].vertical = true;
+      extras[1].o = der.slice(); extras[1].e = [bordFil + 2, 2 * H + 76]; extras[1].c = null; extras[1].vertical = true;
       extras.forEach(function (x) { x.g.style.display = ""; x.mou = 6; });
     } else {
       extras.forEach(function (x) { x.g.style.display = "none"; });
@@ -141,7 +142,7 @@
     if (mode !== "tel") { svg.style.clipPath = ""; mondes.forEach(function (m) { m.classList.remove("pas-noue"); }); return; }
     var H = hauteurVue(), haut = parseFloat(hall.style.getPropertyValue("--bas-photo")) || H * 0.6;
     var p = calme.matches ? 1 : Math.max(0, Math.min(1, window.scrollY / (H * 0.92)));
-    var y = haut + p * (2 * H + 40 - haut);
+    var y = haut + p * (2 * H + 96 - haut);
     svg.style.clipPath = "inset(0 0 " + Math.max(0, hall.clientHeight - y).toFixed(0) + "px 0)";
     mondes.forEach(function (m) { m.classList.toggle("pas-noue", parseFloat(m.style.top) > y - 8); });
   }

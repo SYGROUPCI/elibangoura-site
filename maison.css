@@ -255,3 +255,12 @@ html.js[data-mode="tel"] body{overflow:visible}
 .monde.neuf .noeud{animation:neuf-halo 2.8s ease-in-out infinite}
 @keyframes neuf-halo{0%,100%{box-shadow:1px 3px 5px rgba(0,0,0,.55),0 0 0 0 rgba(234,211,160,.55)}55%{box-shadow:1px 3px 5px rgba(0,0,0,.55),0 0 0 7px rgba(234,211,160,0)}}
 @media (prefers-reduced-motion:reduce){.monde.neuf .noeud{animation:none;box-shadow:1px 3px 5px rgba(0,0,0,.55),0 0 0 2px rgba(234,211,160,.6)}}
+
+/* Eli ailleurs : ses réseaux, discrets, en bas du hall */
+.reseaux{position:relative;z-index:4;display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:8.5px;letter-spacing:.26em;text-transform:uppercase}
+.reseaux a{color:var(--brume);text-decoration:none;padding:8px 0;transition:color .3s}
+.reseaux a:focus-visible{outline:1px solid var(--or);outline-offset:3px}
+@media (hover:hover){.reseaux a:hover{color:var(--or-clair)}}
+.js .reseaux{position:absolute;margin:0;right:34px;bottom:calc(22px + env(safe-area-inset-bottom))}
+.js[data-mode="tel"] .reseaux{left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom))}
+.avec-carton .hall .reseaux{opacity:0}
