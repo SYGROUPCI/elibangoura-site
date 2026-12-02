@@ -129,6 +129,7 @@
 })();
 /* ---------- « nouveau » : un mot à la main sur le monde qui vient de recevoir quelque chose ---------- */
 (function () {
+  var ajoute = false;
   [].forEach.call(document.querySelectorAll(".monde[data-neuf]"), function (m) {
     var cle = "eb-vu-" + m.getAttribute("data-monde"), date = m.getAttribute("data-neuf"), vu = "";
     try { vu = localStorage.getItem(cle) || ""; } catch (_) {}
@@ -141,5 +142,8 @@
     k.appendChild(mot);
     m.classList.add("neuf");
     m.addEventListener("click", function () { try { localStorage.setItem(cle, date); } catch (_) {} });
+    ajoute = true;
   });
+  // Le mot allonge le nom : on laisse maison.js replacer les mondes pour qu'aucun ne touche le bord
+  if (ajoute) window.dispatchEvent(new Event("resize"));
 })();

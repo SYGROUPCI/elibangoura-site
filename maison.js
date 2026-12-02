@@ -87,6 +87,13 @@
       if (cote) m.classList.add(cote);
       m.style.left = x + "px";
       m.style.top = y + "px";
+      // Grand écran : un nom trop long ne doit jamais toucher le bord (le fil suit, il part du nœud)
+      if (mode !== "tel") {
+        var b = m.getBoundingClientRect(), h = hall.getBoundingClientRect(), marge = 18;
+        var depasse = (b.right - h.left) - (W - marge), manque = marge - (b.left - h.left);
+        if (depasse > 0) m.style.left = (x - depasse) + "px";
+        else if (manque > 0) m.style.left = (x + manque) + "px";
+      }
     });
 
     var c = rel(coeur);
