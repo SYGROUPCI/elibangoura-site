@@ -70,6 +70,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
 .envoyer:disabled{opacity:.6}
 .erreur{margin-top:14px;font-size:11px;color:#8c1d3a;min-height:1em}
 .mention{margin-top:16px;font-size:9.5px;line-height:1.6;color:var(--doux)}
+/* Ou ailleurs : ses réseaux, pour un mot plus court */
+.ailleurs{margin-top:44px;text-align:center}
+.ailleurs .k{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--or);opacity:.8;margin-bottom:10px}
+.ailleurs a{display:flex;align-items:baseline;justify-content:space-between;gap:14px;max-width:340px;margin:0 auto;padding:14px 4px;border-bottom:1px solid rgba(201,168,106,.2);text-decoration:none;color:var(--or-clair);transition:color .3s,padding .3s}
+.ailleurs a b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:26px;line-height:1}
+.ailleurs a small{font-size:10px;letter-spacing:.08em;color:var(--or);opacity:.85}
+.ailleurs a:focus-visible{outline:1px solid var(--or);outline-offset:3px}
+@media (hover:hover){.ailleurs a:hover{color:#fff;padding-left:12px}}
 
 /* Après l'envoi : la lettre rentre, le rabat se ferme, le sceau tombe */
 .parti{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;background:rgba(13,13,18,.96);
@@ -125,6 +133,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
     <p class="erreur" id="erreur" role="alert"></p>
     <p class="mention">Votre mot et votre adresse ne servent qu'à vous répondre. Rien n'est partagé ni revendu.</p>
   </form>
+  <nav class="ailleurs" aria-label="Eli sur ses réseaux">
+    <p class="k">Ou retrouvez-la sur ses réseaux</p>
+    <a href="https://www.instagram.com/elisaabangoura/" rel="me noopener" target="_blank"><b>Instagram</b><small>@elisaabangoura</small></a>
+    <a href="https://www.tiktok.com/@sunshine11751" rel="me noopener" target="_blank"><b>TikTok</b><small>@sunshine11751</small></a>
+    <a href="https://www.facebook.com/elisabeth.bangoura.3" rel="me noopener" target="_blank"><b>Facebook</b><small>Elisabeth Bangoura</small></a>
+  </nav>
 </div>
 
 <div class="parti" id="parti" role="status" aria-live="polite">
