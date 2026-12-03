@@ -29,9 +29,20 @@
     else if (h >= s[1] - 1.5 && h < s[1] + 0.6) moment = "doree";
     else moment = "nuit";
     hall.setAttribute("data-lumiere", moment);
+    ombre(h, s);
     var hh = Math.floor(h), mm = Math.floor((h - hh) * 60);
     ligne.innerHTML = "Logroño · " + t.jour + " · " + hh + " h " + (mm < 10 ? "0" : "") + mm + " · <em>" + PHRASE[moment] + "</em>";
     ligne.classList.add("vue");
+  }
+  // L'ombre du polaroid suit le soleil : longue le matin et le soir, courte à midi, simple veilleuse la nuit
+  function ombre(h, s) {
+    var jour = h > s[0] && h < s[1], midi = (s[0] + s[1]) / 2;
+    var e = jour ? Math.sin(Math.PI * (h - s[0]) / (s[1] - s[0])) : 0; // hauteur du soleil, de 0 à 1
+    var cote = jour ? (midi - h) / (midi - s[0]) : 0;                   // 1 le matin, -1 le soir
+    hall.style.setProperty("--sx", (cote * -26).toFixed(1) + "px");
+    hall.style.setProperty("--sy", (jour ? 8 + (1 - e) * 14 : 16).toFixed(1) + "px");
+    hall.style.setProperty("--sb", (jour ? 14 + (1 - e) * 24 : 34).toFixed(1) + "px");
+    hall.style.setProperty("--so", (jour ? 0.6 + e * 0.3 : 0.55).toFixed(2));
   }
   if (essai) { var s0 = SOLEIL[maintenantLogrono().mois]; forcee = { aube: s0[0] + 0.3, jour: (s0[0] + s0[1]) / 2, doree: s0[1] - 0.6, nuit: 23.4 }[essai]; }
   lumiere();
@@ -44,10 +55,11 @@
 
   var th = 0, w = 0, tenu = false, cibleTenue = 0, boucle = 0, avant = 0;
   var depart = null; // { angle du doigt, angle de la photo } au moment de la prise
+  var tx = 0, ty = 0; // inclinaison du téléphone (ou position de la souris), de -1 à 1
   function pose() {
     pola.style.transform = "rotate(" + (-3 + th).toFixed(2) + "deg)";
-    lustre.style.setProperty("--lx", (50 + th * 3.2).toFixed(1) + "%");
-    lustre.style.setProperty("--irise", Math.min(0.9, Math.abs(w) / 60 + Math.abs(th) / 30).toFixed(2));
+    lustre.style.setProperty("--lx", (50 + th * 3.2 + tx * 34).toFixed(1) + "%");
+    lustre.style.setProperty("--irise", Math.min(0.9, Math.abs(w) / 60 + Math.abs(th) / 30 + Math.abs(tx) * 0.35).toFixed(2));
   }
   function pas(t) {
     var dt = Math.min(0.033, (t - (avant || t)) / 1000 || 0.016); avant = t;
@@ -67,6 +79,7 @@
   function angleDoigt(e) { var p = pivot(); return -Math.atan2(e.clientX - p[0], e.clientY - p[1]) * 180 / Math.PI; }
   pola.addEventListener("pointerdown", function (e) {
     if (calme.matches) return;
+    hall.classList.add("tient");
     tenu = true; depart = [angleDoigt(e), th]; cibleTenue = th;
     pola.classList.add("tenu");
     try { pola.setPointerCapture(e.pointerId); } catch (_) {}
@@ -76,9 +89,53 @@
     if (!tenu) return;
     cibleTenue = Math.max(-38, Math.min(38, depart[1] + (angleDoigt(e) - depart[0])));
   });
-  function lache() { if (!tenu) return; tenu = false; pola.classList.remove("tenu"); w = Math.max(-260, Math.min(260, w)); lance(); }
+  function lache() { if (!tenu) return; tenu = false; hall.classList.remove("tient"); pola.classList.remove("tenu"); w = Math.max(-260, Math.min(260, w)); lance(); }
   pola.addEventListener("pointerup", lache);
   pola.addEventListener("pointercancel", lache);
+
+  // La profondeur : un voile flou passe entre le polaroid tenu et le reste du hall
+  var voile = document.createElement("div");
+  voile.className = "voile";
+  voile.setAttribute("aria-hidden", "true");
+  hall.appendChild(voile);
+
+  // La lumière qui bouge : le reflet du polaroid et la brillance de la cire suivent l'inclinaison du téléphone
+  var cireLumiere = document.getElementById("cire-lumiere"), prevu = 0;
+  function incline(x, y) {
+    tx = Math.max(-1, Math.min(1, x)); ty = Math.max(-1, Math.min(1, y));
+    if (prevu) return;
+    prevu = requestAnimationFrame(function () {
+      prevu = 0;
+      if (!boucle) pose();
+      if (cireLumiere && !carton.hidden) { cireLumiere.setAttribute("x", (45 + tx * 55).toFixed(1)); cireLumiere.setAttribute("y", (35 + ty * 45).toFixed(1)); }
+    });
+  }
+  var ecoute = false;
+  function ecouteInclinaison() {
+    if (ecoute || calme.matches) return; ecoute = true;
+    window.addEventListener("deviceorientation", function (e) {
+      if (e.gamma == null) return;
+      incline(e.gamma / 25, (e.beta - 50) / 25);
+    });
+  }
+  // Safari sur iPhone demande la permission, et seulement après un geste : on la demande en brisant le sceau ou en touchant le polaroid
+  var demandee = false;
+  function demandeInclinaison() {
+    if (demandee || calme.matches) return; demandee = true;
+    var D = window.DeviceOrientationEvent;
+    if (D && typeof D.requestPermission === "function") {
+      D.requestPermission().then(function (r) { if (r === "granted") ecouteInclinaison(); }).catch(function () {});
+    } else ecouteInclinaison();
+  }
+  if (!(window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function")) ecouteInclinaison();
+  pola.addEventListener("click", demandeInclinaison);
+  // Sur ordinateur, la souris tient lieu d'inclinaison
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    window.addEventListener("mousemove", function (e) {
+      if (calme.matches) return;
+      incline((e.clientX / innerWidth - 0.5) * 2, (e.clientY / innerHeight - 0.5) * 2);
+    }, { passive: true });
+  }
 
   // Au défilement sur téléphone, la photo vacille un peu, comme un cadre accroché
   var dernierY = window.scrollY;
@@ -120,9 +177,11 @@
   sceau.addEventListener("pointerup", relache);
   sceau.addEventListener("pointerleave", relache);
   sceau.addEventListener("pointercancel", relache);
+  sceau.addEventListener("pointerup", demandeInclinaison);
+  sceau.addEventListener("click", demandeInclinaison);
   sceau.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   sceau.addEventListener("click", function (e) { if (e.detail === 0) entre(false); }); // clavier : Entrée ou Espace
-  document.getElementById("sans-ceremonie").addEventListener("click", function () { entre(true); });
+  document.getElementById("sans-ceremonie").addEventListener("click", function () { demandeInclinaison(); entre(true); });
 
   // Le carton ne s'ouvre qu'à la première visite (le script en tête de page l'a déjà affiché)
   if (racine.classList.contains("avec-carton")) montreCarton(); else pousse(13);

@@ -255,3 +255,42 @@ html.js[data-mode="tel"] body{overflow:visible}
 .monde.neuf .noeud{animation:neuf-halo 2.8s ease-in-out infinite}
 @keyframes neuf-halo{0%,100%{box-shadow:1px 3px 5px rgba(0,0,0,.55),0 0 0 0 rgba(234,211,160,.55)}55%{box-shadow:1px 3px 5px rgba(0,0,0,.55),0 0 0 7px rgba(234,211,160,0)}}
 @media (prefers-reduced-motion:reduce){.monde.neuf .noeud{animation:none;box-shadow:1px 3px 5px rgba(0,0,0,.55),0 0 0 2px rgba(234,211,160,.6)}}
+
+/* ========== Le réalisme du hall ==========
+   1. Les matières : grain de pellicule, cadre jauni, carton fibreux, sceau de vraie cire.
+   2. La lumière qui bouge : reflet et cire suivent l'inclinaison du téléphone (la souris sur ordinateur). Voir vie.js.
+   3. Les ombres de Logroño : l'ombre du polaroid suit le soleil (--sx, --sy, --sb, --so posées par vie.js).
+   4. La profondeur : quand on tient le polaroid, il se soulève et le hall s'estompe derrière lui. */
+:root{
+  --film:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  --fibres:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.05 .09' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .4  0 0 0 0 .28  0 0 0 .32 -.12'/></filter><rect width='100%' height='100%' filter='url(%23b)'/></svg>")}
+
+/* ---------- 1. Les matières ---------- */
+.pola{background:#f6efdf var(--noise-clair);
+  box-shadow:inset 0 0 22px rgba(168,128,62,.22),inset 0 -6px 10px -6px rgba(120,80,30,.25),0 1px 1px rgba(0,0,0,.2),
+    var(--sx,0px) var(--sy,10px) var(--sb,18px) -4px rgba(0,0,0,.55),
+    calc(var(--sx,0px) * 2) calc(var(--sy,10px) * 3.5) calc(var(--sb,18px) * 3.6) -20px rgba(0,0,0,var(--so,.85)),
+    0 0 0 1px rgba(201,168,106,.18);
+  transition:box-shadow 2.4s ease,scale .6s cubic-bezier(.2,.8,.2,1)}
+.pic{overflow:hidden}
+.pic img{filter:saturate(.94) contrast(1.06) sepia(.08)}
+.pic .vignette,.pic .grain{position:absolute;inset:0;pointer-events:none}
+.pic .vignette{background:radial-gradient(85% 75% at 50% 45%,rgba(0,0,0,0) 55%,rgba(40,20,10,.35) 100%)}
+.pic .grain{background:var(--film);mix-blend-mode:overlay;opacity:.42}
+
+.carton{background:var(--fibres),var(--noise-clair),radial-gradient(120% 90% at 30% 20%,#fbf5e9 0%,#efe4cf 100%);
+  box-shadow:0 1px 1px rgba(0,0,0,.25),0 18px 30px -8px rgba(0,0,0,.6),0 60px 90px -30px rgba(0,0,0,.9),inset 0 0 0 10px #f4ebd9,inset 0 0 0 11px rgba(184,145,63,.55),inset 0 0 26px rgba(150,110,50,.18)}
+
+.cire-defs{position:absolute;width:0;height:0;overflow:hidden}
+.sceau .moitie{background:none;box-shadow:none;border-radius:0}
+.sceau .moitie svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sceau .moitie.g{clip-path:polygon(-20% -20%,52% -20%,52% 0,44% 30%,55% 52%,46% 74%,53% 100%,53% 120%,-20% 120%)}
+.sceau .moitie.d{clip-path:polygon(52% -20%,120% -20%,120% 120%,53% 120%,53% 100%,46% 74%,55% 52%,44% 30%,52% 0)}
+
+/* ---------- 4. La profondeur ---------- */
+.voile{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .6s ease;
+  background:rgba(11,6,16,.22);-webkit-backdrop-filter:blur(5px) saturate(.9);backdrop-filter:blur(5px) saturate(.9)}
+.hall.tient .voile{opacity:1}
+.hall.tient .coeur{z-index:6}
+.js .pola.tenu{scale:1.06;--sy:22px;--sb:40px;transition:box-shadow .6s ease,scale .6s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.voile,.pola{transition:none}}
