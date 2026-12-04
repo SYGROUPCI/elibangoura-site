@@ -298,6 +298,11 @@ html.js[data-mode="tel"] body{overflow:visible}
 /* Un mot simple sous chaque nom de monde, pour comprendre en un coup d'œil (ajout du 04/12/2026, recherche UXKIN) */
 .monde .q{display:block;margin-top:6px;font-size:10.5px;letter-spacing:.03em;white-space:nowrap;color:#cdbfd8;text-transform:none}
 .monde.futur .q{color:var(--brume)}
-/* Téléphone et paysage : le mot simple remplace le petit label sous le fil (le mot « nouveau », lui, reste visible) */
-.js[data-mode="tel"] .monde .k,.js[data-mode="colonnes"] .monde .k{font-size:0;letter-spacing:0;padding:0}
-.js[data-mode="tel"] .monde .q,.js[data-mode="colonnes"] .monde .q{margin-top:7px;font-size:11px}
+/* Avec JavaScript, le mot simple remplace le petit label : chaque monde garde sa hauteur et rien ne touche le nom ni l'heure.
+   Le mot « nouveau », accroché au label, reste visible. Sans JavaScript, les deux s'affichent. */
+.js .monde .k{font-size:0;letter-spacing:0;padding:0}
+.js .monde .q{margin-top:7px;font-size:11px}
+/* Écran d'ordinateur bas (ou zoomé) : la photo se fait un peu plus petite pour laisser la place à la couronne */
+.js .hall:not([data-mode="tel"]) .coeur{width:clamp(96px,min(14vw,25vh),180px)}
+/* « nouveau » a sa propre petite ligne au-dessus du nom : la disposition en tient compte et il ne touche rien */
+.js .monde .k .neuf-mot{display:inline-block;margin:0 0 3px;line-height:1.05;vertical-align:top}

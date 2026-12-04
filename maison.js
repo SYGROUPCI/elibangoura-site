@@ -19,7 +19,7 @@
   var calme = window.matchMedia("(prefers-reduced-motion: reduce)");
   var fils = [];   // un par monde : { brins, o, e, c (point de contrôle de base), mou, tension, cible, vertical }
   var extras = []; // téléphone : le fil qui descend du haut jusqu'à la pince, et la queue du fil en bas
-  var anime = 0, mode = "", largeurVue = 0;
+  var anime = 0, mode = "", largeurVue = 0, debutMondes = 0, finHall = 0;
 
   function cree(classe) {
     var g = document.createElementNS(NS, "g");
@@ -43,9 +43,11 @@
   function hauteurVue() { return racine.clientHeight || window.innerHeight; }
 
   // Disposition
-  function dispose() {
+  function dispose() { disposeAvec(false); }
+  function disposeAvec(uneColonne) {
     var W = hall.clientWidth, n = mondes.length, H = hauteurVue();
-    mode = W < 600 ? "tel" : (H < 560 ? "colonnes" : "couronne");
+    // uneColonne : l'écran est trop bas pour deux colonnes (téléphone en paysage, ordinateur très zoomé)
+    mode = W < 600 || uneColonne ? "tel" : (H < 560 ? "colonnes" : "couronne");
     racine.setAttribute("data-mode", mode);
     hall.setAttribute("data-mode", mode);
     largeurVue = W;
@@ -64,17 +66,51 @@
 
     var rx = Math.min(W * 0.36, 470), ry = Math.min(H * 0.30, 270);
     var bordFil = 44; // téléphone : le fil descend à 44 px du bord gauche
+    // La place que prennent vraiment les noms, l'en-tête et la ligne d'heure : rien ne doit se toucher,
+    // même dans une fenêtre basse ou très zoomée (ordinateur à 200-500 %).
+    var hM = 0; mondes.forEach(function (m) { hM = Math.max(hM, m.offsetHeight); });
+    var hautHall = hall.getBoundingClientRect().top;
+    var basEntete = document.querySelector(".marque .sous").getBoundingClientRect().bottom - hautHall;
+    if (mode === "couronne") {
+      // Le monde du haut (nom au-dessus du nœud) reste sous l'en-tête ; ceux du bas restent au-dessus de l'heure.
+      ry = Math.max(60, Math.min(ry, cy - basEntete - hM + 1, (H - 63 - hM - cy) / 0.91 - 4));
+    }
+    var debutCol = Math.max(H * 0.24, basEntete + 10 + hM / 2), etendueCol = Math.max(0, Math.min(H * 0.56, H - 80 - hM / 2 - debutCol));
+    if (mode === "colonnes" && etendueCol / Math.max(1, Math.ceil(n / 2) - 1) < hM + 6) return disposeAvec(true);
+    // Téléphone : les mondes commencent sous la photo et son texte, et gardent toujours un étage chacun ;
+    // si l'écran est trop bas pour tout tenir, la page s'allonge au lieu de les tasser.
+    var premierTel = 0, pasTel = 0;
+    debutMondes = H; finHall = mode === "tel" ? 2 * H : 0;
+    var titreMondes = document.querySelector(".titre-mondes");
+    if (mode === "tel") {
+      var seuil = document.querySelector(".seuil");
+      // Écran large en une colonne (paysage, zoom) : le texte se range sous la photo, le fil passe à sa gauche
+      if (seuil) seuil.style.left = W >= 600 ? Math.round(cx - coeur.offsetWidth / 2) + "px" : "";
+      var basSeuil = seuil ? seuil.getBoundingClientRect().bottom - hautHall : 0;
+      debutMondes = Math.max(H, basSeuil + 30);
+      pasTel = Math.max(H * 0.68 / (n - 1), hM + 14);
+      premierTel = debutMondes + Math.max(H * 0.2, 80 + hM / 2);
+      finHall = Math.max(2 * H, premierTel + (n - 1) * pasTel + hM / 2 + 40);
+      hall.style.height = finHall + "px";
+      if (titreMondes) titreMondes.style.top = (debutMondes + 54) + "px";
+      // Le défilement « aimanté » en deux écrans ne vaut que si tout tient dans deux écrans
+      racine.style.scrollSnapType = finHall > 2 * H + 1 ? "none" : "";
+    } else {
+      if (titreMondes) titreMondes.style.top = "";
+      var seuilL = document.querySelector(".seuil"); if (seuilL) seuilL.style.left = "";
+      racine.style.scrollSnapType = "";
+    }
     mondes.forEach(function (m, i) {
       var x, y, cote = "";
       if (mode === "tel") {
         cote = "cote-d";
         x = bordFil;
-        y = H + H * 0.2 + i * (H * 0.68) / (n - 1);
+        y = premierTel + i * pasTel;
       } else if (mode === "colonnes") {
         var gauche = i < Math.ceil(n / 2), rang = gauche ? i : i - Math.ceil(n / 2), nb = gauche ? Math.ceil(n / 2) : Math.floor(n / 2);
         cote = gauche ? "cote-g" : "cote-d";
         x = W * (gauche ? 0.31 : 0.69);
-        y = H * 0.24 + rang * (H * 0.56) / Math.max(1, nb - 1);
+        y = debutCol + rang * etendueCol / Math.max(1, nb - 1);
       } else {
         var a = -Math.PI / 2 + i * 2 * Math.PI / n;
         x = cx + Math.cos(a) * rx;
@@ -117,7 +153,7 @@
         f.mou = 7;
       });
       var der = fils[n - 1].e;
-      extras[1].o = der.slice(); extras[1].e = [bordFil + 2, 2 * H + 20]; extras[1].c = null; extras[1].vertical = true;
+      extras[1].o = der.slice(); extras[1].e = [bordFil + 2, finHall + 20]; extras[1].c = null; extras[1].vertical = true;
       extras.forEach(function (x) { x.g.style.display = ""; x.mou = 6; });
     } else {
       extras.forEach(function (x) { x.g.style.display = "none"; });
@@ -139,9 +175,9 @@
   // et noue les mondes un par un (on découvre le dessin de haut en bas).
   function devide() {
     if (mode !== "tel") { svg.style.clipPath = ""; mondes.forEach(function (m) { m.classList.remove("pas-noue"); }); return; }
-    var H = hauteurVue(), haut = parseFloat(hall.style.getPropertyValue("--bas-photo")) || H * 0.6;
-    var p = calme.matches ? 1 : Math.max(0, Math.min(1, window.scrollY / (H * 0.92)));
-    var y = haut + p * (2 * H + 40 - haut);
+    var H = hauteurVue(), haut = parseFloat(hall.style.getPropertyValue("--bas-photo")) || H * 0.6, fin = finHall || 2 * H;
+    var p = calme.matches ? 1 : Math.max(0, Math.min(1, window.scrollY / ((fin - H) * 0.92)));
+    var y = haut + p * (fin + 40 - haut);
     svg.style.clipPath = "inset(0 0 " + Math.max(0, hall.clientHeight - y).toFixed(0) + "px 0)";
     mondes.forEach(function (m) { m.classList.toggle("pas-noue", parseFloat(m.style.top) > y - 8); });
   }
@@ -212,7 +248,7 @@
 
   var suivre = document.querySelector(".suivre");
   if (suivre) suivre.addEventListener("click", function () {
-    window.scrollTo({ top: hauteurVue(), behavior: calme.matches ? "auto" : "smooth" });
+    window.scrollTo({ top: debutMondes || hauteurVue(), behavior: calme.matches ? "auto" : "smooth" });
   });
 
   window.addEventListener("pageshow", function (e) { if (e.persisted) { ferme(); demarre(); } });
