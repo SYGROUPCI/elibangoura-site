@@ -3,6 +3,8 @@
    Une page peut écouter l'événement « defile » pour ses propres réglages : e.detail = { el, p }. */
 (function () {
   "use strict";
+  // Défini avant tout premier rendu : les pages s'en servent dès le premier événement « defile »
+  window.segment = function (p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); };
   var calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var scenes = [].slice.call(document.querySelectorAll("[data-scrub]"));
   if (!scenes.length) return;
@@ -34,5 +36,4 @@
   addEventListener("scroll", function () { if (!att) att = requestAnimationFrame(function () { att = 0; rendu(); }); }, { passive: true });
   addEventListener("resize", rendu);
   rendu();
-  window.segment = function (p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); };
 })();

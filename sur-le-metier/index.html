@@ -92,7 +92,7 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
 .carte .note{display:block;margin-top:12px;font-family:"Reenie Beanie",cursive;font-size:22px;color:var(--or-clair);transform:rotate(-2deg)}
 
 .fin{padding:70px 22px calc(60px + env(safe-area-inset-bottom));text-align:center}
-.fin p{font-size:10.5px;line-height:2;color:#8f7ea0;max-width:520px;margin:0 auto}
+.fin p{font-size:10.5px;line-height:2;color:#b9a8c9;max-width:520px;margin:0 auto}
 .fin em{font-style:normal;color:var(--or-clair)}
 .fin a{display:inline-block;margin-top:28px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;border:1px solid var(--or);padding:12px 18px;color:var(--or-clair)}
 
@@ -104,6 +104,9 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
   .phrases{left:8vw;right:auto;width:44vw}
 }
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.invite::after{animation:none}.phrase,.carte,.etoffe{transition:none}}
+
+/* Zones à toucher : 44 points au moins (règle d'Apple) */
+.retour{display:inline-flex;align-items:center;min-height:44px}
 </style>
 </head>
 <body>
@@ -174,9 +177,8 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
 </section>
 
 <footer class="fin">
-  <p style="margin-bottom:18px;font-size:10.5px;letter-spacing:.06em;color:#7a6a8b">© 2026 Eli Bangoura · l'atelier</p>
+  <p style="margin-bottom:18px;font-size:10.5px;letter-spacing:.06em;color:#b9a8c9">© 2026 Eli Bangoura · l'atelier</p>
   <p><em>Pelote</em> : ça me trotte dans la tête · <em>Mailles montées</em> : je m'y mets · <em>Sur les aiguilles</em> : ça avance · <em>Au repos</em> : ça attend son tour · <em>Rabattu</em> : c'est fini</p>
-  <a href="../">Revenir au hall</a>
 </footer>
 
 <script>
