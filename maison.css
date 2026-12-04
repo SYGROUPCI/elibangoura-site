@@ -306,3 +306,10 @@ html.js[data-mode="tel"] body{overflow:visible}
 .js .hall:not([data-mode="tel"]) .coeur{width:clamp(96px,min(14vw,25vh),180px)}
 /* « nouveau » a sa propre petite ligne au-dessus du nom : la disposition en tient compte et il ne touche rien */
 .js .monde .k .neuf-mot{display:inline-block;margin:0 0 3px;line-height:1.05;vertical-align:top}
+/* Les fils ont leur propre calque : les redessiner ne repeint pas le velours du fond */
+.fils{will-change:transform}
+/* Le halo de « nouveau » : une onde qui s'agrandit et s'efface (calculée par la carte graphique, sans repeindre la page) */
+.monde.neuf .noeud{animation:none;position:relative}
+.monde.neuf .noeud::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px rgba(234,211,160,.6);animation:neuf-onde 2.8s ease-out infinite;will-change:transform,opacity}
+@keyframes neuf-onde{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(2.1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.monde.neuf .noeud::after{animation:none;opacity:.9}}

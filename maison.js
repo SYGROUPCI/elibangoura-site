@@ -21,17 +21,25 @@
   var extras = []; // téléphone : le fil qui descend du haut jusqu'à la pince, et la queue du fil en bas
   var anime = 0, mode = "", largeurVue = 0, debutMondes = 0, finHall = 0;
 
+  // Un seul tracé par fil, que les cinq brins (ombre, duvet, âme, torsade, reflet) réutilisent :
+  // à chaque souffle on ne met à jour qu'un chemin au lieu de cinq.
+  var defs = document.createElementNS(NS, "defs"), nFils = 0;
+  svg.appendChild(defs);
   function cree(classe) {
     var g = document.createElementNS(NS, "g");
     if (classe) g.setAttribute("class", classe);
-    var brins = BRINS.map(function (c) {
-      var p = document.createElementNS(NS, "path");
-      p.setAttribute("class", "yp " + c);
-      g.appendChild(p);
-      return p;
+    var trace = document.createElementNS(NS, "path"), id = "fil-trace-" + (nFils++);
+    trace.setAttribute("id", id);
+    trace.setAttribute("class", "fil-trace");
+    defs.appendChild(trace);
+    BRINS.forEach(function (c) {
+      var u = document.createElementNS(NS, "use");
+      u.setAttribute("href", "#" + id);
+      u.setAttribute("class", "yp " + c);
+      g.appendChild(u);
     });
     svg.appendChild(g);
-    return { g: g, brins: brins, o: [0, 0], e: [0, 0], c: null, mou: 0, tension: 0, cible: 0, vertical: false };
+    return { g: g, brins: [trace], o: [0, 0], e: [0, 0], c: null, mou: 0, tension: 0, cible: 0, vertical: false };
   }
   extras.push(cree(""), cree(""));
   mondes.forEach(function (m) { fils.push(cree(m.classList.contains("futur") ? "futur-fil" : "")); });
@@ -141,6 +149,9 @@
       mondes.forEach(function (m, i) {
         var f = fils[i];
         f.e = rel(m.querySelector(".noeud"));
+        // Un monde pas encore noué est décalé de quelques pixels (il glisse à sa place quand le fil l'atteint) :
+        // on vise sa place finale, pour que le fil arrive au centre du nœud.
+        f.e[0] -= parseFloat(getComputedStyle(m).translate) || 0;
         if (i === 0) {
           f.o = [c[0], c[1]];
           f.c = [bordFil - 6, cy + hC / 2 + 70];
@@ -184,8 +195,10 @@
   window.addEventListener("scroll", function () { if (mode === "tel") requestAnimationFrame(devide); }, { passive: true });
 
   // Le tracé : une courbe qui pend sous son propre poids (ou ondule doucement quand le fil descend)
-  function chemin(f, t, i, vivant) {
-    f.tension += (f.cible - f.tension) * 0.14;
+  function chemin(f, t, i, vivant, dt) {
+    // La tension suit le temps réel (et non le nombre d'images) : aussi vive sur un ordinateur lent
+    f.tension += (f.cible - f.tension) * (1 - Math.pow(0.86, (dt || 16.7) / 16.7));
+    if (Math.abs(f.cible - f.tension) < 0.001) f.tension = f.cible;
     var souffle = vivant ? Math.sin(t / 1700 + i * 1.3) * 3 : 0;
     var pend = (f.mou + souffle) * (1 - 0.85 * f.tension);
     var mx, my;
@@ -194,15 +207,22 @@
     else { mx = (f.o[0] + f.e[0]) / 2; my = (f.o[1] + f.e[1]) / 2 + pend; }
     return "M" + f.o[0].toFixed(1) + "," + f.o[1].toFixed(1) + " Q" + mx.toFixed(1) + "," + my.toFixed(1) + " " + f.e[0].toFixed(1) + "," + f.e[1].toFixed(1);
   }
-  function trace(t) {
+  function trace(t, dt) {
     var vivant = !calme.matches;
     fils.concat(mode === "tel" ? extras : []).forEach(function (f, i) {
-      var d = chemin(f, t, i, vivant);
+      var d = chemin(f, t, i, vivant, dt);
       for (var k = 0; k < f.brins.length; k++) f.brins[k].setAttribute("d", d);
     });
   }
 
-  function boucle(t) { trace(t); anime = requestAnimationFrame(boucle); }
+  // La respiration des fils est très lente (3 px en 5 s) : 20 images par seconde suffisent à l'œil.
+  // Dès qu'un fil se tend ou se relâche, on repasse à chaque image. Le processeur reste au calme.
+  var dernierTrace = 0;
+  function boucle(t) {
+    var bouge = fils.some(function (f) { return f.cible !== f.tension; });
+    if (bouge || t - dernierTrace >= 50) { trace(t, Math.min(100, t - (dernierTrace || t))); dernierTrace = t; }
+    anime = requestAnimationFrame(boucle);
+  }
   function demarre() {
     cancelAnimationFrame(anime);
     if (!calme.matches && !document.hidden) anime = requestAnimationFrame(boucle);
