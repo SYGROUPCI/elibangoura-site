@@ -160,19 +160,24 @@
     clearTimeout(minuteur);
     try { localStorage.setItem("eb-carton", "1"); } catch (_) {}
     sceau.classList.add("brise");
+    if (!vite) vibre([35, 30, 18]);
     setTimeout(function () {
       carton.classList.add("parti");
       setTimeout(function () { racine.classList.remove("avec-carton"); pousse(13); }, vite ? 300 : 900);
       setTimeout(function () { carton.hidden = true; }, 1700);
     }, vite ? 0 : 450);
   }
+  // Le doigt sent la cire : de petits battements qui se rapprochent, puis la cassure.
+  // (Android ; Safari sur iPhone ne propose pas la vibration aux sites : il ne se passe rien, sans erreur.)
+  function vibre(motif) { if (!calme.matches && navigator.vibrate) { try { navigator.vibrate(motif); } catch (_) {} } }
   function appuie(e) {
     if (e) e.preventDefault();
     if (ouvert) return;
     sceau.classList.add("appui");
+    vibre([12, 190, 8, 150, 10, 110, 12, 80, 14]);
     minuteur = setTimeout(function () { entre(false); }, calme.matches ? 0 : 850);
   }
-  function relache() { if (ouvert) return; clearTimeout(minuteur); sceau.classList.remove("appui"); }
+  function relache() { if (ouvert) return; clearTimeout(minuteur); if (sceau.classList.contains("appui")) vibre(0); sceau.classList.remove("appui"); }
   sceau.addEventListener("pointerdown", appuie);
   sceau.addEventListener("pointerup", relache);
   sceau.addEventListener("pointerleave", relache);

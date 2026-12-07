@@ -72,7 +72,7 @@
     hall.style.setProperty("--spot-y", Math.round(cy / (mode === "tel" ? 2 * H : H) * 100) + "%");
     hall.style.setProperty("--bas-photo", (cy + hC / 2) + "px");
 
-    var rx = Math.min(W * 0.36, 470), ry = Math.min(H * 0.30, 270);
+    var rx = Math.min(W * 0.36, Math.max(470, W * 0.27)), ry = Math.min(H * 0.30, Math.max(270, H * 0.25)); // grand écran : la couronne s'ouvre
     var bordFil = 44; // téléphone : le fil descend à 44 px du bord gauche
     // La place que prennent vraiment les noms, l'en-tête et la ligne d'heure : rien ne doit se toucher,
     // même dans une fenêtre basse ou très zoomée (ordinateur à 200-500 %).
@@ -220,6 +220,8 @@
   var dernierTrace = 0;
   function boucle(t) {
     var bouge = fils.some(function (f) { return f.cible !== f.tension; });
+    // Derrière le carton d'entrée, personne ne voit les fils : on laisse toute la place au sceau
+    if (racine.classList.contains("avec-carton") && dernierTrace) { anime = requestAnimationFrame(boucle); return; }
     if (bouge || t - dernierTrace >= 50) { trace(t, Math.min(100, t - (dernierTrace || t))); dernierTrace = t; }
     anime = requestAnimationFrame(boucle);
   }
@@ -234,6 +236,7 @@
     var futur = m.classList.contains("futur");
     portail.style.setProperty("--x", (r.left + r.width / 2) + "px");
     portail.style.setProperty("--y", (r.top + r.height / 2) + "px");
+    portail.setAttribute("data-monde", m.dataset.monde || "");
     portail.style.setProperty("--fond", m.dataset.fond);
     portail.style.setProperty("--encre", m.dataset.encre);
     document.getElementById("portail-k").textContent = m.querySelector(".k").textContent;

@@ -1,0 +1,204 @@
+/* elibangoura.com · Les matières de la Maison (partagées par le hall et les mondes)
+   Papier coton pressé, cire, tirage satiné, bois, laiton, maille : tout est dessiné en CSS et en petits SVG, aucune image.
+   Règle : relief et ombre pour les objets qu'on pourrait toucher ; l'interface reste plate.
+   Chargée après les styles de chaque page. Voir DESIGN.md. */
+:root{
+  /* Le coton : un vrai relief (bruit éclairé en biais), gardé seulement dans ses creux */
+  --coton:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='c' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.42 .5' numOctaves='3' seed='8' stitchTiles='stitch'/><feDiffuseLighting surfaceScale='.62' diffuseConstant='1' lighting-color='white'><feDistantLight azimuth='225' elevation='62'/></feDiffuseLighting><feColorMatrix values='0 0 0 0 .36  0 0 0 0 .25  0 0 0 0 .12  -.62 0 0 0 .555'/></filter><rect width='240' height='240' filter='url(%23c)'/></svg>");
+  /* Le bois : des veines étirées */
+  --bois:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='200'><filter id='b' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.009 .16' numOctaves='4' seed='12' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .12  0 0 0 0 .05  0 0 0 0 .01  1.9 0 0 0 -.72'/></filter><rect width='320' height='200' filter='url(%23b)'/></svg>");
+  /* La maille : deux brins par point de jersey */
+  --maille:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='11' viewBox='0 0 12 11'><path d='M0 0h12v11H0z' fill='black' fill-opacity='.3'/><g fill='none' stroke-linecap='round'><path d='M1.6-2.4 5 4M1.6 8.6 5 15M10.4-2.4 7 4M10.4 8.6 7 15M1.6 3.1 5 9.5M10.4 3.1 7 9.5' stroke='white' stroke-opacity='.17' stroke-width='3.2'/><path d='M1.2 2.6 4.4 8.6M10 2.6 6.8 8.6' stroke='white' stroke-opacity='.24' stroke-width='.9'/></g></svg>");
+  --laiton:linear-gradient(160deg,#f3dfae 0%,#c79d57 32%,#8f6730 62%,#d9b877 100%);
+  /* L'épaisseur d'un beau papier : une arête claire en haut, la tranche en bas, puis l'ombre en trois temps */
+  --tranche:inset 0 1px 0 rgba(255,255,255,.85),inset 1px 0 0 rgba(255,255,255,.35),0 1px 0 #e3d7bf,0 2px 0 #d3c5a9,0 3px 1px rgba(60,40,20,.35);
+}
+
+/* ============================== 1. Le carton d'entrée ============================== */
+.seuil-carton{--cw:max(min(78vw,240px),min(78vw,62svh,max(320px,min(20vw,40svh))));justify-content:safe center;overflow:hidden auto}
+.seuil-carton .carton{flex:none;width:var(--cw);padding:calc(var(--cw)*.13) calc(var(--cw)*.1) calc(var(--cw)*.1);border-radius:2px;
+  background:var(--coton),radial-gradient(120% 90% at 28% 12%,#fffaf0 0%,#f6eddd 55%,#ebdfc9 100%);
+  box-shadow:var(--tranche),0 8px 10px -4px rgba(0,0,0,.45),0 24px 36px -10px rgba(0,0,0,.6),0 70px 90px -30px rgba(0,0,0,.85);
+  transition:transform 1.1s cubic-bezier(.6,0,.3,1),opacity .9s ease .2s}
+.seuil-carton:not(.parti) .carton,.sceau .anneau{will-change:transform}
+.avec-carton .hall{visibility:hidden}.avec-carton:has(.seuil-carton.parti) .hall{visibility:visible}
+/* La cuvette : la marque en creux que laisse la presse, avec son filet d'or */
+.seuil-carton .carton::before{content:"";position:absolute;inset:calc(var(--cw)*.045);border-radius:2px;pointer-events:none;
+  box-shadow:inset 1.5px 1.5px 2.5px rgba(96,68,30,.34),inset -1px -1px 1px rgba(255,255,255,.95),1px 1px 0 rgba(255,255,255,.9);outline:1px solid rgba(160,118,42,.62);outline-offset:-7px}
+.carton .c-k,.carton .c-lieu{font-size:max(8.5px,calc(var(--cw)*.028))}
+.carton .c-qui{margin-top:calc(var(--cw)*.12);font-size:calc(var(--cw)*.128)}
+.carton .c-vous{margin-top:calc(var(--cw)*.034);font-size:max(9.5px,calc(var(--cw)*.033))}
+.carton .c-trait{margin:calc(var(--cw)*.052) auto}
+.carton .c-aide{font-size:calc(var(--cw)*.067);bottom:calc(var(--cw)*.105)}
+.carton .c-k,.carton .c-vous,.carton .c-lieu{text-shadow:0 1px 0 rgba(255,255,255,.95)}
+.carton .c-qui{text-shadow:0 1px 0 #fff,0 -1px 1px rgba(40,15,55,.35)}
+
+/* Le sceau : entier tant qu'on ne le brise pas ; il s'enfonce sous le doigt et le papier plie avec lui */
+.carton .sceau{--s:calc(var(--cw)*.29);width:var(--s);height:var(--s);margin-left:calc(var(--s)/-2);bottom:calc(var(--cw)*.225)}
+.sceau .entiere{position:absolute;inset:0;transition:transform .5s cubic-bezier(.3,1.5,.5,1);will-change:transform}
+.sceau .entiere svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sceau .moitie{visibility:hidden}
+.sceau::before{content:"";position:absolute;inset:-5%;border-radius:50%;opacity:0;transition:opacity .4s;
+  background:radial-gradient(closest-side,rgba(70,40,20,.5) 70%,transparent)}
+.sceau.appui::before{opacity:1;transition:opacity .8s}
+.sceau.appui .entiere{transform:translateY(2px) scale(.925);transition:transform .16s ease-out}
+.sceau.brise .entiere{visibility:hidden}
+.sceau.brise .moitie{visibility:visible}
+.sceau.brise::before{opacity:0}
+.seuil-carton:has(.sceau.appui:not(.brise)):not(.parti) .carton{transform:rotate(-1.5deg) scale(.992);transition:transform .25s ease-out}
+
+/* ============================== 2. Le polaroid et les tirages ============================== */
+.hall .pola{border-radius:3px;
+  background:linear-gradient(118deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 62%,rgba(255,255,255,.4) 78%,rgba(255,255,255,0) 92%),var(--coton),#f5eddd;
+  box-shadow:inset 0 1px 0 #fff,inset 1px 0 0 rgba(255,255,255,.6),inset -1px -1px 0 rgba(120,88,40,.22),0 1px 0 #d8cbb0,0 2px 1px rgba(0,0,0,.4),
+    var(--sx,0px) var(--sy,10px) var(--sb,18px) -5px rgba(0,0,0,.5),
+    calc(var(--sx,0px)*2) calc(var(--sy,10px)*3.5) calc(var(--sb,18px)*3.6) -20px rgba(0,0,0,var(--so,.85))}
+.hall .pic{border-radius:1px;box-shadow:0 0 0 1px rgba(90,62,30,.2),0 1px 0 1px rgba(255,255,255,.85)}
+.hall .pic::after{box-shadow:inset 0 1px 3px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.1)}
+
+.carnet .photo,.livre .feuille figure{border-radius:2px;
+  background:linear-gradient(118deg,#fff 0%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 64%,rgba(255,255,255,.8) 80%,rgba(255,255,255,0) 94%),#f8f3e9;
+  box-shadow:inset 0 1px 0 #fff,inset -1px -1px 0 rgba(120,88,40,.16),0 1px 0 #d9cdb6,0 2px 2px rgba(50,30,20,.28),0 10px 16px -8px rgba(50,30,40,.35),0 34px 44px -24px rgba(50,30,40,.5)}
+.carnet .photo{position:relative;padding:14px 14px 46px}
+.carnet .photo img{box-shadow:0 0 0 1px rgba(60,40,25,.2)}
+/* la lumière rasante sur la face satinée */
+.carnet .photo::after{content:"";position:absolute;inset:14px 14px 46px;pointer-events:none;
+  background:linear-gradient(118deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 66%,rgba(255,255,255,.1) 80%,rgba(255,255,255,0) 92%);box-shadow:inset 0 1px 2px rgba(0,0,0,.28)}
+/* le carnet relié : toile bordeaux, mors, titre doré à chaud */
+.livre .couv{background-color:#6a1630;border-radius:2px 7px 7px 2px;
+  background-image:linear-gradient(90deg,rgba(0,0,0,.42) 0,rgba(0,0,0,.05) 5%,rgba(255,255,255,.1) 7%,rgba(0,0,0,.34) 9%,rgba(0,0,0,0) 13%),radial-gradient(90% 70% at 35% 15%,rgba(255,200,200,.16),transparent),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.055) 0 1px,transparent 1px 3px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset -1px -2px 2px rgba(0,0,0,.4),3px 3px 0 -1px #efe4cf,4px 5px 0 -1px #cdbd9f,0 36px 50px -18px rgba(59,24,40,.65)}
+.livre .couv b,.livre .couv small{color:#efd08f;text-shadow:0 -1px 0 rgba(40,0,10,.75),0 1px 0 rgba(255,225,190,.22)}
+.livre .feuille,.livre .dessous{background-image:linear-gradient(90deg,rgba(70,45,25,.22),rgba(70,45,25,0) 9%),var(--coton)}
+
+/* ============================== 3. Mi Español : on entre par un cahier clair ============================== */
+.portail[data-monde="langue"]{padding-left:84px;
+  background:radial-gradient(circle at 23px 23px,#5b2a86 0 4px,rgba(75,31,114,.35) 4.5px 5.5px,transparent 6px) 0 0/46px 46px repeat-y,
+    linear-gradient(90deg,rgba(90,60,30,.24),rgba(90,60,30,0) 46px),
+    linear-gradient(90deg,transparent 64px,rgba(200,60,90,.5) 64px 65.5px,transparent 65.5px),
+    repeating-linear-gradient(0deg,transparent 0 31px,rgba(91,42,134,.16) 31px 32px),var(--coton),#fff8e6}
+.portail[data-monde="langue"] h2{text-shadow:0 1px 0 #fff}
+.portail[data-monde="langue"] h2::after{content:"";display:block;height:.16em;margin:.1em auto 0;width:78%;border-radius:50% 40% 60% 30%/90% 60% 80% 50%;background:#ffd24d;transform:rotate(-1.2deg)}
+.portail[data-monde="langue"].ouvert p,.portail[data-monde="langue"].ouvert .k{opacity:1}
+/* le temps du passage est court : les mots arrivent avec le cercle */
+.portail.depart.ouvert .k,.portail.depart.ouvert p,.portail.depart.ouvert .etat{transition:opacity .35s .3s}
+.portail.depart.ouvert h2{transition:opacity .35s .22s,transform .5s .22s}
+
+/* ============================== 4. Sur le métier : châssis fermé, étiquettes cousues ============================== */
+.metier .cadre{border:solid transparent;border-width:0 11px;border-radius:4px;
+  background:repeating-linear-gradient(90deg,rgba(239,230,216,.2) 0 2px,rgba(0,0,0,.25) 2px 3px,transparent 3px 9px) padding-box,linear-gradient(#160a1f,#1f1029) padding-box,
+    var(--bois) border-box,linear-gradient(90deg,#8a5e33,#c99a66 1.5%,#7c5230 3%,#7c5230 97%,#c99a66 98.5%,#6e4726) border-box;
+  box-shadow:0 1px 0 rgba(255,255,255,.12),0 22px 36px -18px rgba(0,0,0,.85)}
+.metier .cadre::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;box-shadow:inset 5px 0 8px -4px rgba(0,0,0,.8),inset -5px 0 8px -4px rgba(0,0,0,.8),inset 0 18px 14px -10px rgba(0,0,0,.6)}
+.metier .ensouple{left:0;right:0;height:13px;border-radius:2px;background:linear-gradient(rgba(255,235,200,.5),rgba(255,235,200,0) 35%,rgba(40,15,0,.45)),var(--bois),#b98a57}
+.pas .carte{position:relative;padding:26px 24px 26px 62px;border:0;border-radius:3px 14px 14px 3px;color:#2a1d36;-webkit-backdrop-filter:none;backdrop-filter:none;
+  background:var(--coton),linear-gradient(170deg,#fbf4e7,#ecdfc9);outline:1.5px dashed rgba(91,42,134,.42);outline-offset:-9px;
+  box-shadow:var(--tranche),0 16px 26px -12px rgba(0,0,0,.75)}
+.pas .carte::before{content:"";position:absolute;left:24px;top:50%;width:13px;height:13px;margin-top:-10px;border-radius:50%;background:#1a0d24;border:4px solid #c79d57;
+  box-shadow:0 0 0 1px #8f6730,inset 1px 2px 3px #000,0 1px 2px 1px rgba(60,40,20,.5)}
+.pas .carte .k{color:#7a5c22}
+.pas .carte p:not(.k){color:#5b4766}
+.pas .carte .note{color:#6b2f8f}
+
+/* ============================== 5. Le cabinet : noyer, porte-étiquettes en laiton ============================== */
+.cabinet-defile .cabinet{--cab:min(86vw,max(380px,min(30vw,52svh)));position:relative;width:var(--cab);padding:calc(var(--cab)*.042);gap:calc(var(--cab)*.024);border-radius:5px;
+  background:linear-gradient(rgba(255,220,180,.14),rgba(0,0,0,.28)),var(--bois),#5d3a20;
+  box-shadow:inset 0 1px 0 rgba(255,225,190,.4),inset 0 -2px 3px rgba(0,0,0,.6),inset 0 0 0 calc(var(--cab)*.012) rgba(255,210,160,.05),0 0 0 calc(var(--cab)*.014) #3b2312,0 0 0 calc(var(--cab)*.017) rgba(255,215,170,.2),0 12px 18px rgba(0,0,0,.4),0 50px 70px -24px rgba(0,0,0,.85)}
+.cabinet .tiroir{background:linear-gradient(#120802,#2a170b);box-shadow:inset 0 5px 9px rgba(0,0,0,.85),0 1px 0 rgba(255,215,170,.14)}
+/* au fond du tiroir, une fiche de papier coton écrite à la main */
+.cabinet .tiroir .fond{inset:7% 7% 34%;padding:0 3px;justify-content:center;border-radius:1px;color:#2a1d36;font-size:calc(var(--cab)*.048);
+  background:var(--coton),#f6ecda;box-shadow:inset 0 1px 0 #fff,0 1px 0 #cfbf9f,0 3px 5px rgba(0,0,0,.6)}
+.cabinet .tiroir .fond small{margin-top:3px;font-size:max(7.5px,calc(var(--cab)*.0215));letter-spacing:.06em;opacity:1;color:#5b4766}
+.cabinet .tiroir .facade{background:linear-gradient(rgba(255,225,185,.26),rgba(255,225,185,0) 30%,rgba(30,10,0,.3)),var(--bois),#a06f42;
+  box-shadow:inset 0 1px 0 rgba(255,235,205,.55),inset 0 0 0 1px rgba(50,22,5,.5),inset 0 0 0 calc(var(--cab)*.011) rgba(255,220,175,.07),inset 0 -2px 3px rgba(40,15,0,.5),0 calc(var(--o,0)*14px) calc(var(--o,0)*18px) rgba(0,0,0,.6)}
+.cabinet .tiroir .facade small{top:13%;min-width:44%;padding:calc(var(--cab)*.009) 2px;border-radius:1px;text-align:center;color:#3a2348;font-size:max(7.5px,calc(var(--cab)*.021));letter-spacing:.08em;
+  background:#f6ecda;border:calc(var(--cab)*.0075) solid #b98d49;border-color:#ecd298 #a87b3c #7f5a28 #d0a662;box-shadow:0 1px 2px rgba(30,10,0,.7),inset 0 1px 2px rgba(70,40,10,.5)}
+.cabinet .tiroir .facade::after{margin-top:34%;width:17%;height:auto;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff3cf 0 6%,#e3bd75 26%,#9a6f35 62%,#5d3d16);box-shadow:0 3px 4px rgba(20,5,0,.65),0 0 0 2px rgba(60,30,8,.35)}
+
+/* ============================== 6. Fait main : vitrine fermée, vraie maille, étiquette nouée ============================== */
+.piece .socle{width:min(56vw,230px);height:min(70vw,290px);margin:34px 0 30px}
+.piece .socle::before{content:"";position:absolute;inset:-46px -42px -40px;border-radius:3px;border:11px solid transparent;
+  background:radial-gradient(75% 60% at 50% 38%,rgba(255,244,214,.2),rgba(8,16,11,.25) 100%) padding-box,linear-gradient(#33473a,#1d2a21) padding-box,
+    linear-gradient(120deg,rgba(255,235,200,.4),rgba(0,0,0,0) 25%,rgba(0,0,0,.35)) border-box,var(--bois) border-box,linear-gradient(#8a5e37,#8a5e37) border-box;
+  box-shadow:inset 0 10px 22px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.6),0 1px 0 rgba(255,230,190,.25),0 34px 50px -20px rgba(0,0,0,.8)}
+/* la vitre */
+.piece .socle::after{content:"";position:absolute;inset:-35px -31px -29px;pointer-events:none;
+  background:linear-gradient(112deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.04) 24%,transparent 24.4%,transparent 60%,rgba(255,255,255,.07) 60.4%,rgba(255,255,255,.02) 74%,transparent 74.4%)}
+.piece .tour i{background-image:linear-gradient(90deg,rgba(0,0,0,.12),rgba(255,255,255,.05),rgba(0,0,0,.12)),var(--maille);background-size:auto,12px 11px}
+.piece .sol{bottom:-16px;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent)}
+.piece .vues{inset:-6% -8%}
+.piece .fiche{position:relative;margin-top:46px;padding:24px 30px 18px;max-width:min(86vw,440px);color:#2a1d36;border-radius:3px;
+  background:var(--coton),linear-gradient(170deg,#fbf4e7,#ecdfc9);transform:rotate(-1deg);
+  box-shadow:var(--tranche),0 14px 24px -10px rgba(0,0,0,.7)}
+.piece .fiche::before{content:"";position:absolute;left:50%;top:7px;width:7px;height:7px;margin-left:-6px;border-radius:50%;background:#1c2820;border:2.5px solid #c79d57;box-shadow:inset 0 1px 2px #000,0 0 0 1px rgba(90,60,20,.5)}
+.piece .fiche::after{content:"";position:absolute;left:50%;top:-24px;width:2.5px;height:36px;margin-left:-1px;border-radius:2px;transform:rotate(3deg);background:repeating-linear-gradient(160deg,#d9c48f 0 2px,#8f7438 2px 3.5px);box-shadow:1px 2px 2px rgba(0,0,0,.5)}
+.piece .fiche b{line-height:1.05}
+.piece .fiche span{color:#5b4766;letter-spacing:.2em}
+.piece .angle{margin-top:20px}
+
+/* ============================== 7. La boutique : un passe-partout, des étiquettes de papier ============================== */
+.look .vitrine{width:min(80vw,54svh,max(520px,24vw));transform:translate(-50%,-50%) scale(calc(1 + var(--p,0)*.04))}
+.look .vitrine img{position:relative;
+  box-shadow:0 0 0 1px rgba(70,45,25,.35),0 0 0 3px #fffdf6,0 0 0 4px rgba(120,90,50,.28),0 0 0 min(4.2vw,26px) #fbf5ea,0 0 0 calc(min(4.2vw,26px) + 1px) rgba(120,90,50,.35),
+    0 10px 14px min(3vw,18px) rgba(60,38,40,.2),0 46px 60px 0 rgba(60,38,50,.42)}
+.look .detail span{padding:8px 13px 9px;border-radius:2px;background:var(--coton),#fbf5e9;box-shadow:var(--tranche),0 8px 14px -5px rgba(30,15,30,.55)}
+.look .detail::before{width:10px;height:10px;background:radial-gradient(circle at 35% 28%,#fff3cf 0 8%,#dcb56c 34%,#8a6230 80%);box-shadow:0 2px 4px rgba(0,0,0,.6),0 0 0 3px rgba(251,245,233,.85)}
+
+/* ============================== 8. Rendez-vous : l'enveloppe et la carte de correspondance ============================== */
+#ouvrir .enveloppe,.parti .enveloppe{width:min(80vw,max(330px,min(19vw,36svh)))}
+.enveloppe .env-fond{background:var(--coton),#cdb88f;box-shadow:0 2px 0 #b09a72,0 10px 14px rgba(0,0,0,.45),0 40px 56px -18px rgba(0,0,0,.95)}
+.enveloppe .lettre{background:linear-gradient(rgba(90,60,30,.12),transparent 14%),var(--coton),#fdf8ee}
+.enveloppe .poche{background:linear-gradient(150deg,rgba(255,255,255,.3),transparent 45%,rgba(90,60,20,.14)),var(--coton),#e6d8bc}
+.enveloppe .rabat{background:linear-gradient(rgba(255,255,255,.34),rgba(120,85,40,.2)),var(--coton),#decdac}
+.enveloppe .sceau{width:72px;height:72px;margin:-36px 0 0 -36px;filter:drop-shadow(0 4px 4px rgba(40,10,5,.6))}
+.enveloppe .sceau i{font-size:26px;color:#5a0c22;text-shadow:1px 1px 0 rgba(255,165,180,.5),-1px -1px 1px rgba(35,0,8,.75);
+  background:radial-gradient(closest-side,transparent 60%,rgba(45,0,12,.6) 64%,rgba(255,150,170,.28) 69%,transparent 74%),radial-gradient(30% 20% at 31% 17%,rgba(255,232,236,.85),transparent),radial-gradient(circle at 36% 28%,#c8455f 0%,#921d3b 45%,#560b20 100%);
+  box-shadow:inset 2px 3px 4px rgba(255,185,198,.5),inset -4px -5px 7px rgba(35,0,8,.65)}
+#lettre{position:relative;border-radius:2px;padding:40px 30px 34px;
+  background:var(--coton),radial-gradient(120% 60% at 25% 0%,#fffaf1,#f5ecdc);
+  box-shadow:var(--tranche),0 12px 18px -6px rgba(0,0,0,.5),0 50px 70px -24px rgba(0,0,0,.95)}
+#lettre::before{content:"";position:absolute;inset:11px;border-radius:1px;pointer-events:none;
+  box-shadow:inset 1px 1px 2px rgba(96,68,30,.32),inset -1px -1px 1px #fff,1px 1px 0 rgba(255,255,255,.9);outline:1px solid rgba(140,29,58,.38);outline-offset:-6px}
+#lettre > *{position:relative}
+/* le timbre de la Maison, dentelé, et son cachet */
+#lettre .salut{min-height:70px;padding-right:96px;filter:drop-shadow(0 1px 1px rgba(60,40,20,.4))}
+#lettre .salut::before{content:"EB";position:absolute;right:0;top:-8px;width:58px;height:70px;display:grid;place-items:center;font-size:25px;color:#f3d9a0;transform:rotate(2deg);
+  background:linear-gradient(#6a1630,#8c1d3a) center/44px 56px no-repeat,#fff;
+  -webkit-mask:linear-gradient(#000 0 0) center/50px 62px no-repeat,radial-gradient(circle,transparent 2px,#000 2.4px) -3.625px -3.5px/7.25px 7px;mask:linear-gradient(#000 0 0) center/50px 62px no-repeat,radial-gradient(circle,transparent 2px,#000 2.4px) -3.625px -3.5px/7.25px 7px}
+#lettre .salut::after{content:"";position:absolute;right:34px;top:20px;width:52px;height:52px;border-radius:50%;pointer-events:none;transform:rotate(-14deg);opacity:.6;
+  background:repeating-linear-gradient(0deg,transparent 0 6px,rgba(42,29,54,.75) 6px 7px) center/34px 20px no-repeat;border:4px double rgba(42,29,54,.8)}
+#lettre input,#lettre select{border-bottom-color:rgba(42,29,54,.45)}
+/* on écrit sur des lignes, comme sur une carte */
+#lettre textarea{padding:0 2px;line-height:32px;min-height:194px;border:0;border-radius:0;font-size:18px;
+  background:repeating-linear-gradient(transparent 0 31px,rgba(42,29,54,.3) 31px 32px) local}
+#lettre textarea:focus{background-image:repeating-linear-gradient(transparent 0 31px,rgba(140,29,58,.65) 31px 32px)}
+#lettre :is(input,select,textarea):focus-visible{outline:2px solid #8c1d3a;outline-offset:3px}
+#lettre .envoyer{min-height:48px;padding:0 22px;border-radius:3px;color:#fdebee;background:radial-gradient(60% 50% at 25% 0%,rgba(255,190,200,.4),transparent),linear-gradient(#8f1f3d,#5d1029);text-shadow:0 -1px 0 rgba(40,0,10,.7);
+  box-shadow:inset 0 1px 1px rgba(255,200,210,.55),inset 0 -2px 3px rgba(35,0,8,.5),0 2px 0 #420819,0 8px 12px -4px rgba(60,10,20,.6);transition:transform .12s,box-shadow .12s}
+#lettre .envoyer:active{transform:translateY(2px);box-shadow:inset 0 2px 4px rgba(35,0,8,.7),0 0 0 #420819,0 2px 4px rgba(60,10,20,.5)}
+
+/* ============================== 9. La porte vers le monde suivant ============================== */
+nav.suite-mondes .porte{background:var(--coton),var(--f);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 0 rgba(0,0,0,.25),0 10px 14px -6px rgba(0,0,0,.35),0 30px 40px -22px rgba(0,0,0,.6)}
+
+/* ============================== 10. Grands écrans (1800 px et plus) : les objets gardent leur présence ============================== */
+@media (min-width:1800px){
+  .js .hall:not([data-mode="tel"]) .coeur{width:clamp(96px,min(14vw,25vh),max(180px,min(10vw,18.5vh)))}
+  .js .hall[data-mode="couronne"] .monde .t{font-size:max(34px,1.8vw)}
+  .js .hall .monde .q{font-size:max(12px,.58vw)}
+  .hall .nom{font-size:max(12px,.62vw)}.hall .sous,.hall .pied,.hall .heure{font-size:max(10px,.48vw)}.hall .heure em{font-size:max(14px,.75vw)}
+  .hall .pola figcaption{font-size:max(28px,1.5vw)}
+  .haut,.monde:has(.relie){max-width:max(620px,30vw)}
+  .haut .intro,.monde:has(.relie) .intro{font-size:max(13px,.62vw);max-width:max(360px,18vw)}
+  .piece .socle,.piece .fiche{zoom:1.12}
+  .livre{width:max(340px,min(17vw,32svh))}
+  .feuille:has(#lettre){max-width:max(560px,26vw)}
+  .recit{max-width:max(1180px,62vw)}
+  .pas .carte{max-width:max(420px,21vw)}.pas .carte h2{font-size:max(40px,2.2vw)}.pas .carte p:not(.k){font-size:max(13px,.62vw)}
+}
+@media (min-width:2300px) and (min-height:1150px){.piece .socle,.piece .fiche{zoom:1.65}.look .detail{zoom:1.25}}
+@media (prefers-reduced-motion:reduce){
+  .sceau .entiere,.sceau::before,.seuil-carton .carton,#lettre .envoyer{transition:none!important}
+}
+/* Fait main : mention lisible jusque dans le coin clair du fond */
+#pieces ~ footer{color:#c9d6c5}

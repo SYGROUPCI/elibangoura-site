@@ -23,6 +23,7 @@
 <link rel="preload" href="photos/eli-polaroid.webp" as="image" data-polaroid>
 <script>document.documentElement.classList.add('js');if(window.innerWidth<600)document.documentElement.setAttribute('data-mode','tel');try{if(!localStorage.getItem('eb-carton'))document.documentElement.classList.add('avec-carton')}catch(e){}</script>
 <link rel="stylesheet" href="maison.css">
+<link rel="stylesheet" href="matieres.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Person","@id":"https://elibangoura.com/#elisabeth","name":"Elisabeth Bangoura","alternateName":"Eli Bangoura","givenName":"Elisabeth","familyName":"Bangoura","url":"https://elibangoura.com/","image":"https://elibangoura.com/photos/eli-polaroid.webp","homeLocation":{"@type":"Place","name":"Logroño, La Rioja, Espagne"},"sameAs":["https://www.instagram.com/elisaabangoura/","https://www.tiktok.com/@sunshine11751","https://www.facebook.com/elisabeth.bangoura.3"]},
@@ -44,25 +45,28 @@
       <svg class="anneau" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/></svg>
       <!-- La cire : dessinée une fois ici, utilisée par les deux moitiés ; vie.js déplace la lumière (#cire-lumiere) -->
       <svg class="cire-defs" aria-hidden="true" focusable="false"><defs>
-        <radialGradient id="cire-teinte" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#b3354f"/><stop offset=".5" stop-color="#83172f"/><stop offset="1" stop-color="#4d0a1c"/></radialGradient>
-        <filter id="cire-relief" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3" result="t"/>
-          <feDisplacementMap in="SourceGraphic" in2="t" scale="7" result="d"/>
-          <feGaussianBlur in="d" stdDeviation="2.2" result="b"/>
-          <feSpecularLighting in="b" surfaceScale="5" specularConstant=".7" specularExponent="30" lighting-color="#ffd0d8" result="s"><fePointLight id="cire-lumiere" x="35" y="25" z="70"/></feSpecularLighting>
+        <radialGradient id="cire-teinte" cx="36%" cy="28%" r="78%"><stop offset="0" stop-color="#c33a58"/><stop offset=".45" stop-color="#931c39"/><stop offset="1" stop-color="#520a1e"/></radialGradient>
+        <radialGradient id="cire-creux" cx="62%" cy="70%" r="75%"><stop offset="0" stop-color="#a5284a"/><stop offset=".6" stop-color="#84182f"/><stop offset="1" stop-color="#5d0d22"/></radialGradient>
+        <filter id="cire-relief" x="-20%" y="-20%" width="140%" height="145%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="t"/>
+          <feDisplacementMap in="SourceGraphic" in2="t" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+          <feGaussianBlur in="d" stdDeviation="3.4" result="b"/>
+          <feSpecularLighting in="b" surfaceScale="9" specularConstant=".95" specularExponent="26" lighting-color="#ffe3e8" result="s"><fePointLight id="cire-lumiere" x="35" y="25" z="70"/></feSpecularLighting>
           <feComposite in="s" in2="d" operator="in" result="s2"/>
-          <feComposite in="d" in2="s2" operator="arithmetic" k2="1" k3=".55" result="c"/>
-          <feDropShadow dx="1.5" dy="4" stdDeviation="3" flood-color="#2a0510" flood-opacity=".6"/>
+          <feComposite in="d" in2="s2" operator="arithmetic" k2="1" k3=".8" result="c"/>
+          <feDropShadow in="c" dx=".6" dy="1.4" stdDeviation=".8" flood-color="#2a0510" flood-opacity=".75" result="contact"/>
+          <feDropShadow in="contact" dx="2" dy="6" stdDeviation="4.5" flood-color="#2a0510" flood-opacity=".45"/>
         </filter>
-        <g id="cire" filter="url(#cire-relief)">
-          <circle cx="60" cy="60" r="43" fill="url(#cire-teinte)"/>
-          <circle cx="101" cy="66" r="6" fill="#7a1530"/><circle cx="90" cy="94" r="5" fill="#7a1530"/><circle cx="26" cy="92" r="5" fill="#7a1530"/><circle cx="20" cy="50" r="4" fill="#7a1530"/>
-          <circle cx="60" cy="60" r="29" fill="none" stroke="#5a0f24" stroke-width="3" opacity=".55"/>
-          <circle cx="60" cy="60" r="27" fill="#8a1c36"/>
-          <text x="60" y="72" text-anchor="middle" font-family="Instrument Serif,serif" font-style="italic" font-size="34" fill="#4d0a1c">EB</text>
+        <g id="cire">
+          <path filter="url(#cire-relief)" fill="url(#cire-teinte)" d="M60 12c12-2 22 4 30 10 9 6 17 14 18 25 0 6 5 10 5 17 0 8-7 10-9 17-4 12-14 19-25 23-7 2-11 6-19 5-8 0-12-5-20-7-12-4-22-12-26-24-2-7-6-11-5-19 0-7 3-11 5-18 4-11 12-18 22-23 8-4 15-5 24-6z"/>
+          <circle cx="60" cy="60" r="31" fill="url(#cire-creux)"/>
+          <path d="M33.5 76A31 31 0 0 1 83 39" fill="none" stroke="#36040f" stroke-opacity=".75" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M86.5 44A31 31 0 0 1 37 81" fill="none" stroke="#ff9db0" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="26.5" fill="none" stroke="#4d0a1c" stroke-opacity=".6" stroke-width=".8"/>
+          <g text-anchor="middle" font-family="Instrument Serif,serif" font-style="italic" font-size="35"><text x="59.2" y="72.6" fill="#ff9db0" fill-opacity=".7">EB</text><text x="57.6" y="70.8" fill="#36040f">EB</text><text x="58.4" y="71.7" fill="#6d1129">EB</text></g>
         </g>
       </defs></svg>
-      <span class="moitie g" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#cire"/></svg></span><span class="moitie d" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#cire"/></svg></span>
+      <span class="entiere" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#cire"/></svg></span><span class="moitie g" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#cire"/></svg></span><span class="moitie d" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#cire"/></svg></span>
     </button>
     <p class="c-aide">Maintenez le sceau</p>
   </div>
@@ -95,7 +99,7 @@
     Les fils se recalculent tout seuls.
   -->
   <nav class="mondes" id="mondes" aria-label="Les mondes de la Maison">
-    <a class="monde ouvert" href="https://sygroupci.github.io/mi-espanol/" data-fond="#4b1f72" data-encre="#ffe08a" data-p="Un peu d'espagnol chaque jour, même cinq minutes.">
+    <a class="monde ouvert" href="https://sygroupci.github.io/mi-espanol/" data-monde="langue" data-fond="#fff8e6" data-encre="#4b1f72" data-p="Un peu d'espagnol chaque jour, même cinq minutes.">
       <span class="noeud" aria-hidden="true"></span><span class="k">La langue</span><span class="t">Mi Español</span><span class="q">j'apprends l'espagnol</span>
     </a>
     <a class="monde ouvert" href="sur-le-metier/" data-monde="metier" data-fond="#1f1029" data-encre="#ead3a0" data-p="Les chantiers en cours, tissés rang après rang.">
