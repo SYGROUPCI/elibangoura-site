@@ -8,7 +8,7 @@
 :root{
   --nuit:#110916;--ivoire:#f3ece2;--or:#c9a86a;--or-clair:#ead3a0;--brume:#a596b2;--violet:#5b2a86;
   --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .9  0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  --velours:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='v'><feTurbulence type='fractalNoise' baseFrequency='.008 .05' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 .6  0 0 0 0 .45  0 0 0 0 .7  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23v)'/></svg>");
+  --velours:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='v' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.008 .05' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .6  0 0 0 0 .45  0 0 0 0 .7  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23v)'/></svg>");
   --noise-clair:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32  0 0 0 0 .22  0 0 0 0 .12  0 0 0 .11 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -151,7 +151,6 @@ html.js[data-mode="tel"] body{overflow:visible}
   font-size:9px;letter-spacing:.34em;padding-left:.34em;text-transform:uppercase;color:var(--or)}
 .js[data-mode="tel"] .monde.cote-d{max-width:calc(100vw - 70px)}
 .js[data-mode="tel"] .monde .t{font-size:clamp(28px,8.4vw,36px)}
-.js[data-mode="tel"] .monde .k{font-size:9px}
 .js[data-mode="tel"] .pied{display:none}
 @media (prefers-reduced-motion:reduce){.js[data-mode="tel"] .suivre::after{animation:none}}
 
@@ -313,3 +312,48 @@ html.js[data-mode="tel"] body{overflow:visible}
 .monde.neuf .noeud::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px rgba(234,211,160,.6);animation:neuf-onde 2.8s ease-out infinite;will-change:transform,opacity}
 @keyframes neuf-onde{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(2.1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.monde.neuf .noeud::after{animation:none;opacity:.9}}
+
+/* ========== Relecture Unvibe (16/12/2026) ==========
+   Son nom se voit en premier, rien à lire sous 12 px, des phrases au lieu des petites capitales, quatre états pour tout ce qui se touche. */
+/* Mondes à venir : pâles mais lisibles, même en plein jour */
+.monde.futur .t{color:rgba(243,236,226,.6)}
+::selection{background:#c9a86a;color:#1a0d24}
+.nom{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(26px,min(11.4vw,6.4svh),60px);line-height:1;letter-spacing:-.01em;padding:0;text-transform:none}
+.sous,.pied{font-size:12px;letter-spacing:.03em;padding:0;text-transform:none;line-height:1.3}
+.sous{margin-top:8px}
+.heure{margin-top:6px;font-family:"Instrument Serif",serif;font-size:16px;line-height:1.2;letter-spacing:.01em;padding:0;text-transform:none}
+.heure em{font-size:1em}
+.heure.vue{opacity:1}
+.js .marque{top:calc(28px + env(safe-area-inset-top))}
+.monde .k{font-size:0;letter-spacing:0;padding:0}
+.monde .q,.js .monde .q{font-size:12px}
+.js[data-mode="tel"] .monde .q{font-size:13px}
+.js[data-mode="tel"] .bio{font-family:"Instrument Serif",serif;font-size:19px;line-height:1.35;text-wrap:pretty}
+.js[data-mode="tel"] .suivre{margin-top:6px;min-height:44px;font-size:14px;letter-spacing:0;text-transform:none;color:var(--or-clair);text-align:left}
+.js[data-mode="tel"] .suivre::after{margin-top:6px;animation-iteration-count:3}
+.js[data-mode="tel"] .titre-mondes{font-family:"Instrument Serif",serif;font-style:italic;font-size:22px;line-height:1;letter-spacing:0;padding:0;text-transform:none}
+/* Le clou de laiton d'où pend le fil, sur téléphone */
+.js[data-mode="tel"] .hall::before{content:"";position:absolute;z-index:2;left:var(--clou-x,-20px);top:var(--clou-y,-20px);width:9px;height:9px;margin:-5px 0 0 -4.5px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff3d0 0%,#c79d57 45%,#6f4d20 100%);box-shadow:1px 3px 4px rgba(0,0,0,.6)}
+/* Le carton */
+.carton .c-k,.carton .c-lieu,.carton .c-vous{font-size:max(12px,calc(var(--cw)*.036))!important;letter-spacing:.04em;padding:0;text-transform:none}
+.sans-ceremonie{min-height:44px;padding:10px 16px;font-size:13px;letter-spacing:.02em;text-transform:none;color:#cdbfd8;opacity:1}
+/* Le passage */
+.portail .k{display:none}
+.portail h2{margin-top:0;text-wrap:balance}
+.portail p{font-size:16px;line-height:1.6;max-width:460px;text-wrap:balance}
+.portail .etat{font-size:14px;letter-spacing:.02em;text-transform:none}
+.portail button{min-height:44px;font-size:14px;letter-spacing:.02em;text-transform:none}
+/* Sous le doigt */
+.monde .noeud{transition:scale .15s ease-out}
+.monde:active .noeud{scale:.8}
+.monde:active .t{color:var(--or-clair)}
+.suivre:active,.sans-ceremonie:active,.portail button:active{translate:0 1px;color:var(--or-clair)}
+.portail button:active{color:inherit;background:rgba(128,110,140,.22)}
+@media (hover:hover){.suivre:hover,.sans-ceremonie:hover{color:var(--ivoire)}.portail button:hover{background:rgba(128,110,140,.14)}}
+.suivre:focus-visible,.sans-ceremonie:focus-visible{outline:1px solid var(--or);outline-offset:3px}
+.portail button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+/* « nouveau » : trois ondes quand le monde apparaît, puis le calme */
+.monde.neuf .noeud::after{animation:none;opacity:0}
+html:not(.avec-carton) .hall.pret .monde.neuf:not(.pas-noue) .noeud::after{animation:neuf-onde 2.8s ease-out 3}
+@media (prefers-reduced-motion:reduce){html .hall.pret .monde.neuf:not(.pas-noue) .noeud::after{animation:none!important;opacity:.9}}

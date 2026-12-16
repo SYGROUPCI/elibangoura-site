@@ -65,7 +65,7 @@
     var cx = W / 2, cy = mode === "tel" ? H * 0.42 : (mode === "colonnes" ? H * 0.54 : H * 0.5);
     if (mode === "tel") {
       var basMarque = document.querySelector(".marque").getBoundingClientRect().bottom - hall.getBoundingClientRect().top;
-      cy = Math.max(cy, basMarque + 30 + hC * 0.66); // la pince ne mord jamais sur l'en-tête
+      cy = Math.max(cy, basMarque + 40 + hC * 0.66); // la pince ne mord jamais sur l'en-tête
     }
     coeur.style.left = cx + "px";
     coeur.style.top = cy + "px";
@@ -81,9 +81,9 @@
     var basEntete = document.querySelector(".marque .sous").getBoundingClientRect().bottom - hautHall;
     if (mode === "couronne") {
       // Le monde du haut (nom au-dessus du nœud) reste sous l'en-tête ; ceux du bas restent au-dessus de l'heure.
-      ry = Math.max(60, Math.min(ry, cy - basEntete - hM + 1, (H - 63 - hM - cy) / 0.91 - 4));
+      ry = Math.max(60, Math.min(ry, cy - basEntete - hM + 1, (H - 84 - hM - cy) / 0.91 - 4));
     }
-    var debutCol = Math.max(H * 0.24, basEntete + 10 + hM / 2), etendueCol = Math.max(0, Math.min(H * 0.56, H - 80 - hM / 2 - debutCol));
+    var debutCol = Math.max(H * 0.24, basEntete + 10 + hM / 2), etendueCol = Math.max(0, Math.min(H * 0.56, H - 96 - hM / 2 - debutCol));
     if (mode === "colonnes" && etendueCol / Math.max(1, Math.ceil(n / 2) - 1) < hM + 6) return disposeAvec(true);
     // Téléphone : les mondes commencent sous la photo et son texte, et gardent toujours un étage chacun ;
     // si l'écran est trop bas pour tout tenir, la page s'allonge au lieu de les tasser.
@@ -145,7 +145,8 @@
       // Un seul fil continu : il tombe du haut jusqu'à la pince, passe derrière la photo,
       // glisse vers le bord gauche et descend en nouant chaque monde.
       var pince = rel(coeur.querySelector(".pince"));
-      extras[0].o = [pince[0] - 6, -12]; extras[0].e = [pince[0], pince[1] - 8]; extras[0].c = null; extras[0].vertical = true;
+      // Le fil part d'un petit clou sous l'en-tête : il ne traverse plus ni le nom ni l'heure
+      extras[0].o = [pince[0] - 3, basMarque + 12]; hall.style.setProperty("--clou-x", (pince[0] - 3) + "px"); hall.style.setProperty("--clou-y", (basMarque + 12) + "px"); extras[0].e = [pince[0], pince[1] - 8]; extras[0].c = null; extras[0].vertical = true;
       mondes.forEach(function (m, i) {
         var f = fils[i];
         f.e = rel(m.querySelector(".noeud"));

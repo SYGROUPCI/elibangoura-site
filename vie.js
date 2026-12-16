@@ -31,7 +31,7 @@
     hall.setAttribute("data-lumiere", moment);
     ombre(h, s);
     var hh = Math.floor(h), mm = Math.floor((h - hh) * 60);
-    ligne.innerHTML = "Logroño · " + t.jour + " · " + hh + " h " + (mm < 10 ? "0" : "") + mm + " · <em>" + PHRASE[moment] + "</em>";
+    ligne.innerHTML = t.jour.charAt(0).toUpperCase() + t.jour.slice(1) + ", " + hh + " h " + (mm < 10 ? "0" : "") + mm + " à Logroño : <em>" + PHRASE[moment] + "</em>";
     ligne.classList.add("vue");
   }
   // L'ombre du polaroid suit le soleil : longue le matin et le soir, courte à midi, simple veilleuse la nuit
