@@ -26,10 +26,9 @@ html,body{overflow-x:clip}
 body{background:radial-gradient(70% 55% at 50% 40%,#3d5242 0%,#2f3f33 55%,#1c2820 100%) fixed,#2f3f33;color:#e8efe2;font-family:"DM Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .haut{padding:calc(26px + env(safe-area-inset-top)) 22px 0;max-width:620px;margin:0 auto}
-.retour{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#b9c8b6;text-decoration:none}
-.kick{margin-top:34px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#d9c48f}
-h1{margin-top:8px;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(64px,19vw,120px);line-height:.86}
-.intro{margin-top:14px;font-size:12px;line-height:1.7;color:#b9c8b6;max-width:360px}
+.retour{color:#b9c8b6}
+h1{margin-top:34px;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(64px,19vw,120px);line-height:.86}
+.intro{margin-top:18px;color:#b9c8b6}
 
 /* Une pièce = une scène : elle fait un tour complet pendant qu'on fait défiler.
    Avec des photos (data-images : 24 vues prises en tournant autour), on montre la vue de l'angle ;
@@ -48,22 +47,20 @@ h1{margin-top:8px;font-family:"Instrument Serif",serif;font-style:italic;font-we
 .sol{position:absolute;left:50%;bottom:-24px;width:120%;height:30px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent)}
 .fiche{margin-top:58px;text-align:center;padding:0 22px}
 .fiche b{display:block;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:34px}
-.fiche span{display:block;margin-top:6px;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#b9c8b6}
-.angle{margin-top:14px;font-size:9px;letter-spacing:.3em;color:#d9c48f}
-footer{padding:40px 22px calc(50px + env(safe-area-inset-bottom));text-align:center;font-size:10.5px;color:#b9c8b6}
+.fiche span{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:#b9c8b6}
+.angle{margin-top:14px;font-size:14px;font-variant-numeric:tabular-nums;color:#d9c48f}
+footer{padding:40px 22px calc(50px + env(safe-area-inset-bottom));text-align:center;color:#b9c8b6}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.piece{height:auto}.scene{position:static;height:auto;padding:40px 0}}
 
-/* Zones à toucher : 44 points au moins (règle d'Apple) */
-.retour{display:inline-flex;align-items:center;min-height:44px}
 </style>
 <link rel="stylesheet" href="../matieres.css">
 </head>
 <body>
+<main>
 <header class="haut">
   <a class="retour" href="../">← Revenir au hall</a>
-  <p class="kick">Les pièces</p>
   <h1>Fait main</h1>
-  <p class="intro">Ce qui sort de ses dix doigts. Faites défiler : chaque pièce fait un tour sur elle-même.</p>
+  <p class="intro">Ce qui sort de ses dix doigts. Faites défiler : chaque pièce fait un tour sur elle-même.</p>
 </header>
 
 <!--
@@ -76,13 +73,15 @@ footer{padding:40px 22px calc(50px + env(safe-area-inset-bottom));text-align:cen
 <section class="piece" data-scrub data-images="">
   <div class="scene">
     <div class="socle"><div class="tour"></div><div class="vues"></div><span class="sol"></span></div>
-    <p class="fiche"><b>La première pièce</b><span>Sur les aiguilles · Logroño</span></p>
+    <p class="fiche"><b>La première pièce</b><span>Sur les aiguilles, à Logroño</span></p>
     <p class="angle">0°</p>
   </div>
 </section>
 </div>
 
-<footer>© 2026 Eli Bangoura · fait main</footer>
+</main>
+
+<footer>© 2026 Eli Bangoura</footer>
 
 <script>
 (function () {

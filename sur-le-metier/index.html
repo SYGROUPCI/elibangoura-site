@@ -33,11 +33,10 @@ a{color:inherit}
 /* ---------- Ouverture ---------- */
 .ouverture{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:calc(26px + env(safe-area-inset-top)) 22px 34px;
   background:radial-gradient(120% 70% at 50% 0%,#2e1742 0%,var(--nuit) 62%)}
-.retour{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--doux);text-decoration:none}
-.kick{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--or)}
-h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;font-size:clamp(64px,18vw,150px);line-height:.86;letter-spacing:-.02em;margin-top:10px}
-.invite{font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--doux);display:flex;align-items:center;gap:12px}
-.invite::after{content:"";width:1px;height:38px;background:linear-gradient(var(--or),transparent);animation:respire 2.6s ease-in-out infinite}
+.retour{color:var(--doux)}
+h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;font-size:clamp(64px,18vw,150px);line-height:.86;letter-spacing:-.02em;}
+.invite{font-size:16px;color:var(--doux);display:flex;align-items:center;gap:12px}
+.invite::after{content:"";width:1px;height:38px;background:linear-gradient(var(--or),transparent);animation:respire 2.6s ease-in-out 3}
 @keyframes respire{50%{transform:translateY(6px);opacity:.5}}
 
 /* ---------- 1. Scroll-scrub : la pelote se dévide au rythme du pouce ---------- */
@@ -55,8 +54,7 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
 .phrases{position:absolute;left:22px;right:22px;bottom:calc(14svh + env(safe-area-inset-bottom))}
 .phrase{position:absolute;left:0;right:0;bottom:0;font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(34px,9vw,64px);line-height:1;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .6s;text-shadow:0 0 3px var(--nuit),0 2px 22px var(--nuit),0 0 40px var(--nuit)}
 .phrase.vue{opacity:1;transform:none}
-.phrase small{display:block;margin-bottom:10px;font-family:"DM Mono",monospace;font-style:normal;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--or)}
-.compteur{position:absolute;right:22px;top:calc(26px + env(safe-area-inset-top));font-size:9.5px;letter-spacing:.24em;color:var(--doux)}
+.compteur{position:absolute;right:22px;top:calc(26px + env(safe-area-inset-top));font-size:14px;color:var(--doux);font-variant-numeric:tabular-nums}
 
 /* ---------- 2. Scrollytelling : le métier reste, les chantiers défilent ---------- */
 .recit{position:relative;display:grid;grid-template-columns:1fr}
@@ -76,7 +74,7 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
   background:linear-gradient(#e2c08a,#9b6a3a);box-shadow:0 2px 5px rgba(0,0,0,.6)}
 .lecture{display:flex;align-items:baseline;justify-content:space-between;margin-top:12px;gap:10px}
 .lecture b{font-family:"Instrument Serif",serif;font-weight:400;font-size:44px;line-height:1}
-.lecture span{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--doux)}
+.lecture span{font-size:14px;line-height:1.4;text-align:right;color:var(--doux)}
 .etapes{display:flex;gap:6px;margin-top:10px}
 .etapes i{flex:1;height:3px;border-radius:2px;background:rgba(239,230,216,.14);transition:background .5s}
 .etapes i.on{background:var(--or)}
@@ -86,15 +84,18 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
 .carte{max-width:420px;padding:22px 20px;background:rgba(26,13,36,.9);border:1px solid rgba(217,181,106,.2);border-radius:3px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   opacity:.35;transition:opacity .5s}
 .pas.actif .carte{opacity:1}
-.carte .k{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--or)}
-.carte h2{margin-top:8px;font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;line-height:1}
-.carte p{margin-top:10px;font-size:12px;line-height:1.7;color:var(--doux)}
+.carte .k{margin-top:8px;font-size:14px;color:var(--or)}
+.carte h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;line-height:1}
+.carte p:not(.k){margin-top:12px;font-size:16px;line-height:1.55;color:var(--doux)}
 .carte .note{display:block;margin-top:12px;font-family:"Reenie Beanie",cursive;font-size:22px;color:var(--or-clair);transform:rotate(-2deg)}
 
-.fin{padding:70px 22px calc(60px + env(safe-area-inset-bottom));text-align:center}
-.fin p{font-size:10.5px;line-height:2;color:#b9a8c9;max-width:520px;margin:0 auto}
-.fin em{font-style:normal;color:var(--or-clair)}
-.fin a{display:inline-block;margin-top:28px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;border:1px solid var(--or);padding:12px 18px;color:var(--or-clair)}
+.fin{padding:40px 22px calc(60px + env(safe-area-inset-bottom));text-align:center}
+/* Les mots du métier : ce que veut dire chaque étape */
+.lexique{max-width:560px;margin:0 auto;padding:88px 22px 24px}
+.lexique h2{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;font-size:34px;line-height:1.05}
+.lexique dl{display:grid;grid-template-columns:max-content 1fr;gap:12px 24px;margin-top:20px;font-size:16px;line-height:1.5}
+.lexique dt{color:var(--or-clair)}.lexique dd{color:var(--doux)}
+@media (max-width:379px){.lexique dl{grid-template-columns:1fr;gap:0}.lexique dd{margin-bottom:12px}}
 
 /* Grand écran : le métier à droite, les chantiers à gauche */
 @media (min-width:860px){
@@ -105,17 +106,15 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
 }
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.invite::after{animation:none}.phrase,.carte,.etoffe{transition:none}}
 
-/* Zones à toucher : 44 points au moins (règle d'Apple) */
-.retour{display:inline-flex;align-items:center;min-height:44px}
 </style>
 <link rel="stylesheet" href="../matieres.css">
 </head>
 <body>
 
+<main>
 <header class="ouverture">
   <a class="retour" href="../">← Revenir au hall</a>
   <div>
-    <p class="kick">L'atelier</p>
     <h1>Sur le métier</h1>
   </div>
   <p class="invite">Faites défiler, le fil suit</p>
@@ -145,9 +144,9 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
     </svg>
     <p class="compteur" id="metres">0,0 m de fil</p>
     <div class="phrases">
-      <p class="phrase" data-de="0" data-a=".34"><small>Un</small>Tout commence en pelote.</p>
-      <p class="phrase" data-de=".34" data-a=".68"><small>Deux</small>On tire le fil, sans se presser.</p>
-      <p class="phrase" data-de=".68" data-a="1.01"><small>Trois</small>Et rang après rang, ça devient quelque chose.</p>
+      <p class="phrase" data-de="0" data-a=".34">Tout commence en pelote.</p>
+      <p class="phrase" data-de=".34" data-a=".68">On tire le fil, sans se presser.</p>
+      <p class="phrase" data-de=".68" data-a="1.01">Et rang après rang, ça devient quelque chose.</p>
     </div>
   </div>
 </section>
@@ -163,24 +162,33 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
   <!-- Les chapitres viennent de l'atelier (base D1) : le worker remplace le contenu de .chapitres -->
   <div class="chapitres">
   <article class="pas" data-fait="38" data-c="#5b2a86" data-etape="2">
-    <div class="carte"><p class="k">Chantier 01 · Sur les aiguilles</p><h2>Mi Español</h2>
+    <div class="carte"><h2>Mi Español</h2><p class="k">Sur les aiguilles</p>
       <p>Une phrase de plus chaque jour, et la série tient bon. Le métier en est au trente-huitième rang.</p><span class="note">cinq minutes suffisent</span></div>
   </article>
   <article class="pas" data-fait="18" data-c="#8c1d3a" data-etape="1">
-    <div class="carte"><p class="k">Chantier 02 · Mailles montées</p><h2>Ce site</h2>
+    <div class="carte"><h2>Ce site</h2><p class="k">Mailles montées</p>
       <p>Le premier fil est tendu. Les autres pièces viendront une à une, chacune dans son monde.</p><span class="note">vous êtes dessus</span></div>
   </article>
   <article class="pas" data-fait="0" data-c="#b8913f" data-etape="0">
-    <div class="carte"><p class="k">Chantier 03 · Pelote</p><h2>Le prochain</h2>
+    <div class="carte"><h2>Le prochain</h2><p class="k">Pelote</p>
       <p>Une place libre sur le métier, en attendant la première maille.</p><span class="note">bientôt</span></div>
   </article>
   </div>
 </section>
 
-<footer class="fin">
-  <p style="margin-bottom:18px;font-size:10.5px;letter-spacing:.06em;color:#b9a8c9">© 2026 Eli Bangoura · l'atelier</p>
-  <p><em>Pelote</em> : ça me trotte dans la tête · <em>Mailles montées</em> : je m'y mets · <em>Sur les aiguilles</em> : ça avance · <em>Au repos</em> : ça attend son tour · <em>Rabattu</em> : c'est fini</p>
-</footer>
+<section class="lexique">
+  <h2>Les mots du métier</h2>
+  <dl>
+    <dt>Pelote</dt><dd>ça me trotte dans la tête</dd>
+    <dt>Mailles montées</dt><dd>je m'y mets</dd>
+    <dt>Sur les aiguilles</dt><dd>ça avance</dd>
+    <dt>Au repos</dt><dd>ça attend son tour</dd>
+    <dt>Rabattu</dt><dd>c'est fini</dd>
+  </dl>
+</section>
+</main>
+
+<footer class="fin">© 2026 Eli Bangoura</footer>
 
 <script>
 (function () {
@@ -239,7 +247,7 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
       metier.style.setProperty("--tisse", (fait / 100 * (calme ? 1 : loc)).toFixed(4));
       metier.style.setProperty("--va", (Math.abs(((n % 2) ? 1 : 0) - (loc * fait % 1))).toFixed(3)); // la navette fait l'aller-retour à chaque rang
       rangs.textContent = n;
-      etape.textContent = fait ? n + " rangs sur 100 · " + ETAPES[+actif.dataset.etape] : ETAPES[0] + " · pas encore commencé";
+      etape.textContent = fait ? "rangs sur 100, " + ETAPES[+actif.dataset.etape].toLowerCase() : "rang, pas encore commencé";
       points.forEach(function (i, k) { i.classList.toggle("on", k <= +actif.dataset.etape && fait > 0); });
     }
   }

@@ -27,10 +27,9 @@
 html,body{overflow-x:clip}
 body{background:var(--papier);color:var(--encre);font-family:"DM Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased}
 .haut{padding:calc(26px + env(safe-area-inset-top)) 22px 0;max-width:620px;margin:0 auto}
-.retour{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#6b5a78;text-decoration:none}
-.kick{margin-top:34px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#7a5c22}
-h1{margin-top:8px;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(56px,17vw,112px);line-height:.88}
-.intro{margin-top:14px;font-size:12px;line-height:1.7;color:#6b5a78;max-width:360px}
+.retour{color:#6b5a78}
+h1{margin-top:34px;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(56px,17vw,112px);line-height:.88}
+.intro{margin-top:18px;color:#6b5a78}
 
 /* La table lumineuse : la bande de film passe, le crayon rouge choisit, le tirage s'agrandit */
 .planche{position:relative;height:420svh;margin-top:34px}
@@ -47,9 +46,8 @@ h1{margin-top:8px;font-family:"Instrument Serif",serif;font-style:italic;font-we
 .vue{position:relative;margin:0 0 30px}
 .vue:last-child{margin-bottom:0}
 .vue img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
-.vue .num{position:absolute;left:-24px;top:50%;transform:translateY(-50%) rotate(-90deg);font-size:8px;letter-spacing:.24em;color:var(--ambre);white-space:nowrap}
-.vue .marque{position:absolute;right:-25px;top:12%;writing-mode:vertical-rl;font-size:7px;letter-spacing:.3em;color:var(--ambre);opacity:.8}
-.vue .num::after{content:" ▸";font-size:7px}
+/* le numéro de vue, imprimé entre deux images */
+.vue .num{position:absolute;left:0;top:100%;font-size:12px;line-height:30px;letter-spacing:.08em;color:var(--ambre);white-space:nowrap}
 .crayon{position:absolute;inset:-18px -22px;width:calc(100% + 44px);height:calc(100% + 36px);overflow:visible;pointer-events:none}
 .crayon path{fill:none;stroke:var(--rouge);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;opacity:.92;filter:drop-shadow(0 0 .6px rgba(120,20,15,.6))}
 .choix{position:absolute;right:-6px;bottom:-34px;font-family:"Reenie Beanie",cursive;font-size:30px;color:var(--rouge);transform:rotate(-8deg);opacity:var(--choix,0);white-space:nowrap}
@@ -59,68 +57,62 @@ h1{margin-top:8px;font-family:"Instrument Serif",serif;font-style:italic;font-we
 .tirage img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
 .tirage::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(10,8,8,.65))}
 .legende{position:absolute;left:22px;right:22px;bottom:calc(34px + env(safe-area-inset-bottom));z-index:4;color:#f4ede2;opacity:var(--lo,0);transform:translateY(calc((1 - var(--lo,0)) * 14px))}
-.legende small{display:block;font-size:9px;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
-.legende b{display:block;margin-top:8px;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(40px,12vw,72px);line-height:.92}
-.indice{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#7a5c22;opacity:calc(1 - var(--p,0) * 8)}
+.legende small{display:block;margin-top:10px;font-size:16px}
+.legende b{display:block;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(40px,12vw,72px);line-height:.92}
+.indice{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:14px;color:#7a5c22;opacity:calc(1 - var(--p,0) * 8)}
 
 /* Le récit, sous la planche */
 .recit{max-width:560px;margin:0 auto;padding:56px 22px 20px}
-.recit .k{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#7a5c22}
-.recit h2{margin-top:10px;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(44px,13vw,76px);line-height:.9}
-.recit .lieu{margin-top:14px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#6b5a78}
+.recit h2{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(28px,9vw,52px);line-height:1.05}.recit h2 span{white-space:nowrap}
 .mot{margin-top:22px;font-family:"Instrument Serif",serif;font-style:italic;font-size:22px;line-height:1.4;color:#3b1859}
-.suite{margin-top:18px;font-size:10px;letter-spacing:.2em;text-transform:uppercase}.suite a{color:#7a5c22;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
-.a-remplir{margin-top:22px;padding:16px 16px;border:1px dashed rgba(59,24,89,.35);font-family:"Reenie Beanie",cursive;font-size:23px;line-height:1.25;color:#6b5a78;background:rgba(255,255,255,.25)}
+.suite{margin-top:18px;font-size:16px}.suite a{color:#7a5c22}
 .vues{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:30px;padding:10px 10px;background:var(--film)}
 .vues img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
 .vues img.elue{outline:2px solid var(--rouge);outline-offset:2px}
-footer{padding:40px 22px calc(50px + env(safe-area-inset-bottom));text-align:center;font-size:10.5px;color:#6b5a78}
-footer a{color:inherit;text-decoration:none}
-.x-maquette{position:fixed;top:calc(8px + env(safe-area-inset-top));right:8px;z-index:10;font-size:8px;letter-spacing:.2em;text-transform:uppercase;background:var(--encre);color:#f3ece2;padding:5px 8px;border-radius:2px}
+footer{padding:40px 22px calc(50px + env(safe-area-inset-bottom));text-align:center;color:#6b5a78}
+footer a{font-size:14px;color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.planche{height:auto}.scene{position:relative;height:auto;padding:40px 0}.bande{position:relative;left:auto;margin:0 auto;transform:none}.tirage,.legende,.indice{display:none}}
 
-/* Zones à toucher : 44 points au moins (règle d'Apple) */
-.retour{display:inline-flex;align-items:center;min-height:44px}.suite a{display:inline-flex;align-items:center;min-height:44px;border-bottom:0;text-decoration:underline;text-underline-offset:4px}footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.suite a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 </style>
 <link rel="stylesheet" href="../../matieres.css">
 </head>
 <body>
+<main>
 <header class="haut">
   <a class="retour" href="../">← Tous les carnets</a>
-  <p class="kick">Le journal · Carnet N° 1</p>
-  <h1>Carnets</h1>
-  <p class="intro">Une séance, quatre vues. Faites défiler : la bande passe sur la table lumineuse, et le crayon choisit.</p>
+  <h1>Sur le pont</h1>
+  <p class="intro">Une séance, quatre vues. Faites défiler : la bande passe sur la table lumineuse, et le crayon choisit.</p>
 </header>
 
 <section class="planche" data-scrub>
   <div class="scene" id="scene">
     <div class="bande" id="bande">
-      <figure class="vue"><img src="../../photos/pont/pont-2-p.webp" alt=""><span class="num">VUE 11</span><span class="marque">EB · 400</span></figure>
-      <figure class="vue"><img src="../../photos/pont/pont-3-p.webp" alt=""><span class="num">VUE 12</span><span class="marque">EB · 400</span></figure>
-      <figure class="vue"><img src="../../photos/pont/pont-5-p.webp" alt=""><span class="num">VUE 13</span><span class="marque">EB · 400</span></figure>
-      <figure class="vue" id="elue"><img src="../../photos/pont/pont-4-p.webp" alt=""><span class="num">VUE 14</span><span class="marque">EB · 400</span>
+      <figure class="vue"><img src="../../photos/pont/pont-2-p.webp" alt="Elisabeth Bangoura sur le pont, vue 11"><span class="num">VUE 11</span></figure>
+      <figure class="vue"><img src="../../photos/pont/pont-3-p.webp" alt="Elisabeth Bangoura sur le pont, vue 12"><span class="num">VUE 12</span></figure>
+      <figure class="vue"><img src="../../photos/pont/pont-5-p.webp" alt="Elisabeth Bangoura sur le pont, vue 13"><span class="num">VUE 13</span></figure>
+      <figure class="vue" id="elue"><img src="../../photos/pont/pont-4-p.webp" alt="Elisabeth Bangoura sur le pont, vue 14"><span class="num">VUE 14</span>
         <svg class="crayon" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="trait" pathLength="1" d="M58 4 C88 3 98 22 97 50 C96 80 84 97 52 97 C18 98 3 82 3 52 C3 22 16 5 46 3 C60 2 70 6 74 9"/></svg>
         <span class="choix" id="choix">celle-là ✓</span>
       </figure>
     </div>
     <div class="tirage" id="tirage"><img src="../../photos/pont/pont-4.webp" alt="Elisabeth Bangoura sur le pont Alassane-Ouattara, en noir et blanc"></div>
-    <p class="legende" id="legende"><small>Abidjan · vue 14</small><b>Sur le pont</b></p>
+    <p class="legende" id="legende"><b>Sur le pont</b><small>Abidjan, vue 14</small></p>
     <p class="indice">Faites défiler</p>
   </div>
 </section>
 
 <article class="recit">
-  <p class="k">Carnet N° 1</p>
-  <h2>Sur le pont</h2>
-  <p class="lieu">Pont Alassane-Ouattara · Abidjan</p>
+  <h2><span>Pont Alassane-Ouattara,</span> Abidjan</h2>
   <p class="mot">Une séance à la lumière de fin de journée, quatre vues sur la même bande. Une seule est tirée, en noir et blanc.</p>
-  <p class="suite"><a href="../../maison/">Le look de ce jour-là, pièce par pièce →</a></p>
+  <p class="suite"><a href="../../maison/">Le look, pièce par pièce →</a></p>
   <div class="vues" aria-label="Les quatre vues de la séance">
     <img src="../../photos/pont/pont-2-p.webp" alt=""><img src="../../photos/pont/pont-3-p.webp" alt=""><img src="../../photos/pont/pont-5-p.webp" alt=""><img class="elue" src="../../photos/pont/pont-4-p.webp" alt="">
   </div>
 </article>
+</main>
 
-<footer><a href="../../">elibangoura.com</a> · © 2026 Eli Bangoura · le journal</footer>
+<footer><p><a href="../../">← Revenir au hall</a></p><p>© 2026 Eli Bangoura</p></footer>
 
 <script>
 (function () {

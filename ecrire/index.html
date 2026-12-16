@@ -32,10 +32,9 @@ html,body{overflow-x:clip}
 body{background:radial-gradient(70% 50% at 50% 30%,#1c1a24 0%,var(--nuit) 70%) fixed,var(--nuit);color:var(--or);font-family:"DM Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .haut{position:relative;z-index:6;padding:calc(26px + env(safe-area-inset-top)) 22px 0;max-width:620px;margin:0 auto}
-.retour{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#a596b2;text-decoration:none}
-.kick{margin-top:34px;font-size:10px;letter-spacing:.26em;text-transform:uppercase}
-h1{margin-top:26px;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(64px,19vw,120px);line-height:.86;color:#f3ece2} /* de la place pour l'accent du É */
-.intro{margin-top:14px;font-size:12px;line-height:1.7;color:#a596b2;max-width:360px}
+.retour{color:#a596b2}
+h1{margin-top:44px;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(64px,19vw,120px);line-height:.86;color:#f3ece2} /* de la place pour l'accent du É */
+.intro{margin-top:18px;color:#a596b2}
 
 /* L'enveloppe : au défilement, le sceau se brise, le rabat s'ouvre, la lettre sort et devient le formulaire */
 .ouvrir{position:relative;height:190svh}
@@ -45,7 +44,7 @@ h1{margin-top:26px;font-family:"Instrument Serif",serif;font-style:italic;font-w
 .lettre{position:absolute;z-index:1;left:6%;right:6%;height:92%;bottom:4%;overflow:hidden;background:var(--papier) var(--noise);padding:9%;color:var(--encre);border-radius:2px;
   transform:translateY(calc(var(--s2,0) * -78%));box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .lettre b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:24px}
-.lettre p{margin-top:8px;font-size:10px;line-height:1.7;color:var(--doux)}
+.lettre p{margin-top:8px;font-size:12px;line-height:1.6;color:var(--doux)}
 .poche{position:absolute;inset:0;z-index:2;background:#e2d2b5 var(--noise);border-radius:3px;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
 .rabat{position:absolute;left:0;right:0;top:0;height:62%;z-index:3;background:#d9c7a7 var(--noise);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;
   transform:rotateX(calc(var(--s1,0) * 180deg))}
@@ -55,29 +54,30 @@ h1{margin-top:26px;font-family:"Instrument Serif",serif;font-style:italic;font-w
   font-family:"Instrument Serif",serif;font-style:italic;font-size:24px;color:#6e1530;text-shadow:1px 1px 0 rgba(255,170,185,.35)}
 .sceau i.g{clip-path:polygon(0 0,52% 0,44% 30%,55% 52%,46% 74%,53% 100%,0 100%);transform:translate(calc(var(--s0,0) * -16px),calc(var(--s0,0) * 14px)) rotate(calc(var(--s0,0) * -24deg));opacity:calc(1 - var(--s0,0))}
 .sceau i.d{clip-path:polygon(52% 0,100% 0,100% 100%,53% 100%,46% 74%,55% 52%,44% 30%);transform:translate(calc(var(--s0,0) * 16px),calc(var(--s0,0) * 16px)) rotate(calc(var(--s0,0) * 21deg));opacity:calc(1 - var(--s0,0))}
-.indice{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#a596b2;opacity:calc(1 - var(--s2,0))}
+.indice{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:14px;color:#a596b2;opacity:calc(1 - var(--s2,0))}
 
 /* Le formulaire : la même feuille, en grand */
 .feuille{position:relative;z-index:5;max-width:560px;margin:-30svh auto 0;padding:0 16px calc(60px + env(safe-area-inset-bottom))}
 form{background:var(--papier) var(--noise);color:var(--encre);border-radius:3px;padding:28px 22px 26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.9)}
 form .salut{font-family:"Instrument Serif",serif;font-style:italic;font-size:32px}
-label{display:block;margin-top:18px;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#7a5c22}
-input,select,textarea{display:block;width:100%;margin-top:6px;padding:10px 0;border:0;border-bottom:1px solid rgba(42,29,54,.25);background:none;border-radius:0;
-  font:16px/1.5 "Instrument Serif",Georgia,serif;color:var(--encre);-webkit-appearance:none;appearance:none}
+label{display:block;margin-top:22px;font-size:14px;color:#7a5c22}
+input,select,textarea{display:block;width:100%;margin-top:2px;padding:8px 0;border:0;border-bottom:1px solid rgba(42,29,54,.25);background:none;border-radius:0;
+  font:20px/1.4 "Instrument Serif",Georgia,serif;color:var(--encre);-webkit-appearance:none;appearance:none}
 textarea{min-height:150px;resize:vertical;border:1px solid rgba(42,29,54,.18);padding:10px;margin-top:8px;background:rgba(255,255,255,.4)}
 input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
 .piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.envoyer{margin-top:24px;display:inline-flex;align-items:center;gap:12px;padding:12px 18px;border:0;border-radius:2px;background:#6a1630;color:#f6dfe2;cursor:pointer;
-  font:10px "DM Mono",monospace;letter-spacing:.26em;text-transform:uppercase}
+.envoyer{margin-top:24px;min-width:min(100%,256px);display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 18px;border:0;border-radius:2px;background:#6a1630;color:#f6dfe2;cursor:pointer;
+  font:16px "DM Mono",monospace}
 .envoyer:disabled{opacity:.6}
-.erreur{margin-top:14px;font-size:11px;color:#8c1d3a;min-height:1em}
-.mention{margin-top:16px;font-size:9.5px;line-height:1.6;color:var(--doux)}
+.erreur{margin-top:10px;font-size:14px;line-height:1.5;color:#8c1d3a}.erreur:empty{display:none}
+[aria-invalid=true]{border-color:#8c1d3a!important}
+.mention{margin-top:18px;font-size:14px;line-height:1.6;color:var(--doux)}
 /* Ou ailleurs : ses réseaux, pour un mot plus court */
 .ailleurs{margin-top:44px;text-align:center}
-.ailleurs .k{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--or);opacity:.8;margin-bottom:10px}
+.ailleurs h2{margin-bottom:10px;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:30px;line-height:1.1;color:#f3ece2}
 .ailleurs a{display:flex;align-items:baseline;justify-content:space-between;gap:14px;max-width:340px;margin:0 auto;padding:14px 4px;border-bottom:1px solid rgba(201,168,106,.2);text-decoration:none;color:var(--or-clair);transition:color .3s,padding .3s}
 .ailleurs a b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:26px;line-height:1}
-.ailleurs a small{font-size:10px;letter-spacing:.08em;color:var(--or);opacity:.85}
+.ailleurs a small{font-size:14px;color:var(--or)}
 .ailleurs a:focus-visible{outline:1px solid var(--or);outline-offset:3px}
 @media (hover:hover){.ailleurs a:hover{color:#fff;padding-left:12px}}
 
@@ -95,22 +95,21 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
 .parti .mot{opacity:0;transition:opacity .8s 2.7s}
 .parti.la .mot{opacity:1}
 .parti .mot b{display:block;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(34px,9vw,54px);color:var(--or-clair)}
-.parti .mot small{display:block;margin-top:8px;font-size:9px;letter-spacing:.3em;text-transform:uppercase}
-.parti a{margin-top:6px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;opacity:0;transition:opacity .8s 3s}
+.parti .mot small{display:block;margin-top:10px;font-size:16px;line-height:1.5}
+.parti a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;text-underline-offset:4px;opacity:0;transition:opacity .8s 3s}
 .parti.la a{opacity:1}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.ouvrir{height:auto}.scene{position:static;height:auto;padding:40px 0}.feuille{margin-top:0}.parti *{transition:none!important}}
 
-/* Zones à toucher : 44 points au moins (règle d'Apple) */
-.retour{display:inline-flex;align-items:center;min-height:44px}.envoyer{min-height:44px}
+.envoyer{min-height:44px}
 </style>
 <link rel="stylesheet" href="../matieres.css">
 </head>
 <body>
+<main>
 <header class="haut">
   <a class="retour" href="../">← Revenir au hall</a>
-  <p class="kick">Rendez-vous</p>
   <h1>Écrire</h1>
-  <p class="intro">Collaborations, presse, invitations : la lettre arrive directement chez Eli.</p>
+  <p class="intro">Collaborations, presse, invitations : la lettre arrive directement chez Eli.</p>
 </header>
 
 <section class="ouvrir" id="ouvrir" aria-hidden="true">
@@ -130,7 +129,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
   <form id="lettre" novalidate>
     <p class="salut">Chère Eli,</p>
     <label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name" maxlength="80" required>
-    <label for="email">Votre e-mail, pour la réponse</label><input id="email" name="email" type="email" autocomplete="email" maxlength="160" required>
+    <label for="email">Votre e-mail, pour la réponse</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" required>
     <label for="sujet">C'est pour</label>
     <select id="sujet" name="sujet"><option>Collaboration</option><option>Presse</option><option>Invitation</option><option>Autre chose</option></select>
     <label for="texte">Votre mot</label><textarea id="texte" name="texte" maxlength="4000" required></textarea>
@@ -140,12 +139,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
     <p class="mention">Votre mot et votre adresse ne servent qu'à vous répondre. Rien n'est partagé ni revendu.</p>
   </form>
   <nav class="ailleurs" aria-label="Écrire à Eli sur ses réseaux">
-    <p class="k">Ou écrivez-lui directement</p>
+    <h2>Ou écrivez-lui directement</h2>
     <a href="https://ig.me/m/elisaabangoura" rel="noopener" target="_blank"><b>Instagram</b><small>message privé</small></a>
     <a href="https://m.me/elisabeth.bangoura.3" rel="noopener" target="_blank"><b>Messenger</b><small>message privé</small></a>
     <a href="https://www.tiktok.com/@sunshine11751" rel="me noopener" target="_blank"><b>TikTok</b><small>@sunshine11751</small></a>
   </nav>
 </div>
+</main>
 
 <div class="parti" id="parti" role="status" aria-live="polite">
   <div class="enveloppe">
@@ -195,10 +195,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     err.textContent = "";
+    // chaque erreur s'affiche juste sous le champ à corriger
+    [form.nom, form.email, form.texte].forEach(function (c) { c.removeAttribute("aria-invalid"); c.removeAttribute("aria-describedby"); });
+    bouton.after(err);
+    function corrige(c, mot) { c.after(err); c.setAttribute("aria-invalid", "true"); c.setAttribute("aria-describedby", "erreur"); err.textContent = mot; c.focus(); }
     var d = { nom: form.nom.value, email: form.email.value, sujet: form.sujet.value, texte: form.texte.value, site: form.site.value };
-    if (!d.nom.trim()) { err.textContent = "Dites-moi votre nom."; form.nom.focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(d.email.trim())) { err.textContent = "Cette adresse e-mail ne semble pas complète."; form.email.focus(); return; }
-    if (d.texte.trim().length < 10) { err.textContent = "Le message est un peu court."; form.texte.focus(); return; }
+    if (!d.nom.trim()) { corrige(form.nom, "Dites-moi votre nom."); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(d.email.trim())) { corrige(form.email, "Cette adresse e-mail ne semble pas complète."); return; }
+    if (d.texte.trim().length < 10) { corrige(form.texte, "Le message est un peu court : dix lettres au moins."); return; }
     bouton.disabled = true; bouton.textContent = "Envoi…";
     fetch("/api/ecrire", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(d) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
