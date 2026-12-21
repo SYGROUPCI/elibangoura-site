@@ -191,7 +191,7 @@ nav.suite-mondes .porte{background:var(--coton),var(--f);box-shadow:inset 0 1px 
 /* ============================== 11. Les mondes parlent d'une même voix (relecture Unvibe, 16/12/2026) ==============================
    Le titre se suffit : pas d'intitulé au-dessus, pas de capitales espacées, pas de « · ». Rien à lire sous 12 px, 16 px pour un texte courant. */
 .retour{display:inline-flex;align-items:center;min-height:44px;padding-right:12px;font-size:14px;text-decoration:none}
-.haut .intro,.monde:has(.relie) .intro{font-size:16px;line-height:1.6;max-width:44ch;text-wrap:pretty}
+.haut .intro,main.monde .intro{font-size:16px;line-height:1.6;max-width:44ch;text-wrap:pretty}
 :is(.haut,.ouverture,.monde,.carte,.lexique,.recit,.fiche) :is(h1,h2){text-wrap:balance}
 body:has(.retour) footer{font-size:13px}
 .carnet .texte,.recit .mot,.carte p{text-wrap:pretty}
@@ -208,8 +208,8 @@ body:has(.retour) ::selection{background:#5b2a86;color:#f3ece2}
   .js .hall .monde .q{font-size:max(13px,.62vw)}
   .hall .nom{font-size:min(3.1vw,6.2svh)}.hall .sous,.hall .pied{font-size:max(13px,.6vw)}.hall .heure{font-size:max(17px,.85vw)}
   .hall .pola figcaption{font-size:max(28px,1.5vw)}
-  .haut,.monde:has(.relie){max-width:max(620px,30vw)}
-  .haut .intro,.monde:has(.relie) .intro{font-size:max(17px,.74vw)}
+  .haut,main.monde{max-width:max(620px,30vw)}
+  .haut .intro,main.monde .intro{font-size:max(17px,.74vw)}
   .retour,.suite-mondes .hall,body:has(.retour) footer{font-size:max(14px,.6vw)}
   .piece .socle,.piece .fiche{zoom:1.12}
   .livre{width:max(340px,min(17vw,32svh))}
@@ -278,10 +278,7 @@ html:not(.js) .hall>.langues{position:relative;right:auto;top:auto;margin:18px a
 @media (min-width:2300px) and (min-height:1150px){:is(body,.hall)>.langues{transform:scale(1.5);transform-origin:100% 0}}
 @media (prefers-reduced-motion:reduce){.langues a,:is(main:not(.hall),.hall :is(.marque,.mondes,.seuil)){transition:none}}
 
-/* Carnets : le début de chaque récit, puis sa page */
-.carnet h2 a{display:inline-block;min-height:44px;padding:2px 0;color:inherit;text-decoration:none}
-@media (hover:hover){.carnet h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}}
-.carnet a.photo{display:block}
+/* La page d'un carnet */
 .monde.seul h1{font-size:clamp(46px,13vw,84px);line-height:.95;margin-top:28px;overflow-wrap:break-word}
 .monde.seul .carnet .date{margin-top:16px}
 .monde.seul .carnet .photo{margin-top:34px}
@@ -296,12 +293,6 @@ html:not(.js) .hall>.langues{position:relative;right:auto;top:auto;margin:18px a
 :is(.partage,.prevenir,.geste) button:focus-visible{outline:2px solid #3b1859;outline-offset:3px}
 .prevenir button:disabled{opacity:.6;cursor:default}
 @media (hover:hover){.partage button:hover{background:rgba(122,92,34,.1)}:is(.prevenir,.geste) button:not(:disabled):hover{background:#4b1f72}}
-.voisins{margin-top:56px;display:grid;gap:4px;border-top:1px solid rgba(59,24,89,.22);padding-top:14px}
-.voisins a{display:block;min-height:44px;padding:10px 0;color:#3b1859;text-decoration:none}
-.voisins small{display:block;font-size:14px;color:#6b5a78}
-.voisins b{display:block;margin-top:4px;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:28px;line-height:1.1}
-.voisins a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-@media (hover:hover){.voisins a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}}
 .prevenir{margin-top:72px;border-top:1px solid rgba(59,24,89,.22);padding-top:34px}
 .prevenir h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(32px,8vw,40px);line-height:1.05;color:#3b1859}
 .prevenir>p{margin-top:10px;font-size:16px;line-height:1.6;max-width:44ch}
@@ -322,3 +313,250 @@ html:not(.js) .hall>.langues{position:relative;right:auto;top:auto;margin:18px a
    La page change alors sans fondu ; le fil des langues, lui, reste. */
 @media (max-height:500px) and (min-width:600px){@view-transition{navigation:none}}
 .planche .indice{color:#64491a}
+
+/* ============================== 13. La pile de carnets (21/12/2026) ==============================
+   Une couverture par histoire : on glisse, on touche, elle s'ouvre. Sans script, c'est une rangée qui défile et des liens. */
+.pile{--l:max(156px,min(66vw,min(300px,42svh)));margin:22px calc(50% - 50vw) 0;text-align:center}
+.pile h2{margin:0 22px 6px;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:italic;font-size:clamp(34px,9vw,46px);line-height:1;color:#3b1859}
+.pile.fin{margin-top:64px}
+.rayon{list-style:none;display:flex;gap:0;margin:0;padding:34px calc(50% - var(--l) / 2) 46px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;perspective:1300px;cursor:grab;outline:0}
+.rayon::-webkit-scrollbar{display:none}
+.rayon.tenu{cursor:grabbing;scroll-snap-type:none}
+.rayon li{flex:none;width:var(--l);scroll-snap-align:center;scroll-snap-stop:always;transform:translateX(calc(var(--e,0) * -26%)) rotate(calc(var(--e,0) * 3deg)) scale(calc(1 - var(--a,0) * .14));transform-origin:50% 100%;z-index:calc(10 - var(--rang,0))}
+.cahier{position:relative;display:block;aspect-ratio:3/4;text-decoration:none;color:#efd08f;-webkit-tap-highlight-color:transparent;-webkit-user-drag:none;-webkit-touch-callout:none}
+/* les pages, qu'on voit sur la tranche et quand la couverture s'ouvre */
+.dedans{position:absolute;inset:3px -5px 3px 6px;border-radius:2px 5px 5px 2px;background:var(--coton),#f7f1e6;box-shadow:inset -3px 0 0 #e4d8c2,inset -4px 0 0 #fbf7ef,inset 10px 0 14px -8px rgba(70,45,25,.35),0 24px 34px -16px rgba(40,20,50,.6)}
+.plat{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:13% 12% 11% 15%;border-radius:2px 7px 7px 2px;transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,.04) 6%,rgba(255,255,255,.09) 8%,rgba(0,0,0,.12) 10%,transparent 15%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),var(--toile);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.22),inset 0 -2px 3px rgba(0,0,0,.35),0 2px 3px rgba(40,20,50,.3);transition:transform .56s cubic-bezier(.45,0,.25,1)}
+.plat b{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;flex:none;max-width:100%;font-size:min(calc(var(--l) * .125),40px);line-height:1.04;text-wrap:balance;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;padding:0 .06em .16em;text-shadow:0 -1px 0 rgba(0,0,0,.6),0 1px 0 rgba(255,225,190,.2)}
+/* un titre long s'écrit plus petit, pour tenir en entier */
+.plat.long b{font-size:min(calc(var(--l) * .092),28px);-webkit-line-clamp:8}
+.plat.long img{width:52%}
+.plat small{flex:none;font-size:13px;color:#f3e3c0}
+/* la photo, collée sur la couverture comme une étiquette */
+.plat img{display:block;width:70%;flex:0 1 auto;min-height:0;margin-top:auto;object-fit:cover;aspect-ratio:4/3;object-position:50% 25%;background:#fbf8f2;border:5px solid #fbf8f2;border-bottom-width:14px;box-shadow:0 5px 10px -3px rgba(0,0,0,.55);transform:rotate(-2deg)}
+/* déjà lu : le marque-page dépasse */
+.signet{position:absolute;left:20%;top:-9px;padding:18px 7px 14px;font-style:normal;font-size:12px;line-height:1;color:#fff6ea;background:#8c1d3a;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 7px),0 100%)}
+.signet[hidden]{display:none}
+.cahier:focus-visible{outline:2px solid #3b1859;outline-offset:8px;border-radius:3px}
+@media (hover:hover){.pile:not(.bouge) li.ici .cahier:hover .plat{transform:rotateY(-14deg)}}
+.cahier:active .plat{transform:rotateY(-7deg)}
+/* on ouvre : la couverture tourne, le papier prend l'écran */
+.rayon.ouvre li:not(.ici){opacity:0;transition:opacity .25s}
+.cahier.ouvert{z-index:3;transform:scale(1.07);transition:transform .56s cubic-bezier(.45,0,.25,1)}
+.cahier.ouvert .plat{transform:rotateY(-158deg)!important}
+.plat>*{transition:opacity .1s}
+.cahier.ouvert .plat>*{opacity:0;transition:opacity .08s .2s}
+.tourne{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:-20px}
+.tourne button{width:48px;height:48px;border:1px solid #7a5c22;border-radius:50%;background:none;color:#3b1859;font:20px/1 "DM Mono",ui-monospace,monospace;cursor:pointer;transition:background .15s,opacity .2s}
+.tourne button:disabled{opacity:.35;cursor:default}
+.tourne button:focus-visible{outline:2px solid #3b1859;outline-offset:3px}
+.tourne button:active:not(:disabled){transform:translateY(1px)}
+@media (hover:hover){.tourne button:not(:disabled):hover{background:rgba(122,92,34,.12)}}
+.tourne .ou{min-width:86px;font-size:14px;color:#6b5a78}
+.pile .mode{margin:14px 22px 0;text-wrap:balance;font-size:14px;line-height:1.5;color:#6b5a78}
+/* sans script : pas de boutons morts */
+.pile:not(.vit) .tourne{display:none}
+@media (min-width:1200px) and (min-height:700px){.pile{--l:min(330px,40svh)}}
+@media (min-width:2300px) and (min-height:1150px){.pile{--l:460px}.pile .mode,.tourne .ou,.plat small{font-size:17px}.plat b{font-size:54px}.plat.long b{font-size:40px}}
+@media (prefers-reduced-motion:reduce){.rayon li{transform:none!important}.plat,.cahier.ouvert,.rayon.ouvre li{transition:none!important}.rayon{scroll-behavior:auto!important}}
+
+/* ============================== 14. Jour, nuit, ou l'heure de Logroño (21/12/2026) ==============================
+   Une lentille de verre sur un rail ; la lumière s'ouvre en cercle depuis elle. Voir lumiere.js. */
+.lumiere{--p:1;position:relative;display:none;width:138px;height:44px;border-radius:22px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab;
+  background:linear-gradient(rgba(20,8,30,.34),rgba(20,8,30,.16));box-shadow:inset 0 1px 3px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.12),0 1px 0 rgba(255,255,255,.1)}
+.lumiere.vit{display:flex}
+.lumiere.tenu{cursor:grabbing}
+.lumiere button{position:relative;flex:1;height:44px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lumiere button:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:22px}
+/* les trois repères du rail : un soleil, un anneau d'éclipse, un croissant */
+.lumiere i{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px;border-radius:50%;opacity:.75}
+.p-soleil{background:#f0d9a2}
+.p-eclipse{box-shadow:inset 0 0 0 1.5px #f0d9a2}
+.p-lune{box-shadow:inset -3.5px 1px 0 0 #e6dcee}
+/* la lentille : du verre épais, qui prend la lumière sur sa tranche et brouille ce qu'elle couvre */
+.lentille{position:absolute;left:1px;top:1px;width:44px;height:42px;border-radius:21px;pointer-events:none;transform:translateX(calc(var(--p) * 46px));
+  -webkit-backdrop-filter:blur(3px) saturate(1.7) brightness(1.25);backdrop-filter:blur(3px) saturate(1.7) brightness(1.25);
+  background:radial-gradient(70% 60% at 30% 12%,rgba(255,255,255,.6),transparent 60%),radial-gradient(80% 60% at 72% 100%,rgba(255,214,140,.3),transparent 65%),rgba(255,255,255,.13);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.85),inset 0 -1px 2px rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.28),0 5px 12px -3px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.35);transition:scale .2s cubic-bezier(.2,.8,.2,1)}
+.lumiere.tenu .lentille{scale:1.1 1.06}
+.lentille svg{position:absolute;inset:0;width:100%;height:100%}
+.astre-halo{fill:#ffd980;filter:drop-shadow(0 0 3px rgba(255,205,100,.9))}
+.astre-ombre{fill:#2a1638}
+.astre-rayons{stroke:#ffd980;stroke-width:1.8;stroke-linecap:round;fill:none}
+.lumiere .dit{position:absolute;left:0;right:0;top:50px;font:12px/1.3 "DM Mono",ui-monospace,monospace;text-align:center;white-space:nowrap}
+/* la lumière qui s'ouvre */
+.lumiere-va::view-transition-old(root),.lumiere-va::view-transition-new(root){animation:none!important;mix-blend-mode:normal}
+.lumiere-va::view-transition-new(root){z-index:2}
+
+/* Sa place. Hall au téléphone : à côté du fil des langues. Ailleurs : en haut à gauche du hall, en bas des carnets, ou sous le fil pendu (ordinateur). */
+.seuil .lumiere{margin:14px 0 0 -8px;color:#cdbfd8}
+.hall>.lumiere{position:absolute;z-index:6;left:calc(28px + env(safe-area-inset-left));top:calc(26px + env(safe-area-inset-top));color:#cdbfd8}
+@media (max-width:599px){.js[data-mode="tel"] .hall>.lumiere{display:none}}
+@media (min-width:600px){.seuil .lumiere{display:none}}
+@media (min-width:600px) and (max-width:1000px) and (min-height:560px){.hall>.lumiere{top:calc(92px + env(safe-area-inset-top))}}
+.seuil-carton .lumiere{display:none}
+/* Dans un monde : après la porte, au bas de la page ; sur ordinateur, en haut à gauche */
+:is(body,main)>.lumiere{margin:26px auto 44px;color:inherit}
+@media (min-width:1200px) and (min-height:700px){:is(body,main)>.lumiere{position:absolute;z-index:20;left:44px;top:30px;margin:0}
+  /* Sur le métier, le lien de retour est déjà dans le coin */
+  body:has(.devide)>.lumiere{left:250px}}
+@media (min-width:2300px) and (min-height:1150px){:is(body,main)>.lumiere,.hall>.lumiere{transform:scale(1.5);transform-origin:0 0}}
+@media (prefers-reduced-motion:reduce){.lentille{transition:none}}
+
+/* ---------- Le hall de jour : le velours devient un mur de chaux, l'encre remplace l'ivoire ---------- */
+html[data-theme="jour"]:has(main.hall){--nuit:#ece2d0}
+html[data-theme="jour"] body:has(main.hall){background:#ece2d0}
+[data-theme="jour"] main.hall{--ivoire:#3b1859;--or:#5c4210;--or-clair:#553a0a;--brume:#4a3a58;--velours:var(--coton);color:#3b1859;
+  --spot:rgba(255,252,240,.95);--fond-1:#f4ecdd;--fond-2:#eadfcb;--fond-3:#e4d8c2;--lueur:rgba(234,190,110,.22)}
+[data-theme="jour"] main.hall[data-lumiere="aube"]{--spot:rgba(255,232,222,.95);--fond-1:#f5e8de;--lueur:rgba(226,150,140,.28)}
+[data-theme="jour"] main.hall[data-lumiere="doree"]{--spot:rgba(255,226,170,.9);--fond-1:#f5e4c6;--lueur:rgba(226,140,60,.38)}
+[data-theme="jour"] main.hall[data-lumiere="nuit"]{--spot:rgba(255,248,232,.9);--fond-1:#f1e8da;--lueur:rgba(150,110,190,.16)}
+[data-theme="jour"] main.hall::after{border-color:rgba(122,92,34,.34)}
+[data-theme="jour"] main.hall :is(.monde .q,.bio,.seuil .bio){color:#4d3d5b}
+[data-theme="jour"] main.hall .monde.futur .t{color:rgba(59,24,89,.8)}
+[data-theme="jour"] main.hall .monde.futur .q{color:#4a3a58}
+[data-theme="jour"] main.hall :is(.langues,.lumiere){color:#4d3d5b}
+[data-theme="jour"] main.hall :is(.heure em,.neuf-mot,.suivre,.titre-mondes){color:#553a0a}
+[data-theme="jour"] main.hall .fils .yp-ombre{stroke-opacity:.2}
+[data-theme="jour"] main.hall .voile{background:rgba(236,226,208,.35)}
+[data-theme="jour"] main.hall .pola{--so:.35}
+[data-theme="jour"] :is(main.hall,body) .lumiere{background:linear-gradient(rgba(70,45,25,.3),rgba(70,45,25,.16));box-shadow:inset 0 1px 3px rgba(70,45,25,.45),inset 0 0 0 1px rgba(122,92,34,.3),0 1px 0 rgba(255,255,255,.7)}
+[data-theme="jour"] .p-soleil{background:#fff3d0}[data-theme="jour"] .p-eclipse{box-shadow:inset 0 0 0 1.5px #fff3d0}[data-theme="jour"] .p-lune{box-shadow:inset -3.5px 1px 0 0 #fff}
+[data-theme="jour"] :is(.astre-halo){fill:#f2b53c}[data-theme="jour"] .astre-rayons{stroke:#d9952a}
+
+/* de nuit en pleine journée, le mur est plus clair : l'heure et les petits textes montent d'un ton */
+[data-theme="nuit"] main.hall{--brume:#c3b5cf;--or:#dcbf84}
+
+/* ---------- Les carnets de nuit : le même papier, à la lueur d'une lampe ---------- */
+html[data-theme="nuit"]:has(main.monde){--papier:#1c1226;--encre:#efe0c4;--texte:#ddd0c4;--doux:#b5a4c2;--or:#d6b678}
+[data-theme="nuit"] body:has(main.monde){background:radial-gradient(90% 60% at 50% 0%,#2f1f3d 0%,#1c1226 65%) no-repeat,#1c1226;color:#ddd0c4}
+[data-theme="nuit"] :is(.pile h2,.prevenir h2,.partage button,.tourne button){color:#efe0c4}
+[data-theme="nuit"] :is(.pile .mode,.tourne .ou,.prevenir label,.prevenir .mention,.flux a,.original){color:#b5a4c2}
+[data-theme="nuit"] :is(.partage button,.tourne button){border-color:#a98a4e}
+[data-theme="nuit"] body:has(main.monde) :is(.prevenir){border-color:rgba(239,224,196,.2)}
+[data-theme="nuit"] body:has(main.monde) .prevenir input[type=email]{background:#120a19;border-color:#8a7796;color:#efe0c4}
+[data-theme="nuit"] body:has(main.monde) :is(.prevenir .etat){color:#efe0c4}
+[data-theme="nuit"] body:has(main.monde) .prevenir .etat.rate{color:#f0a8b6}
+[data-theme="nuit"] body:not(:has(main.hall)) :is(.lumiere,.langues){color:#d8c9e2}
+[data-theme="nuit"] :is(.cahier,.tourne button,.partage button):focus-visible{outline-color:#efe0c4}
+[data-theme="nuit"] .carnet .photo,[data-theme="nuit"] .plat img{filter:brightness(.92)}
+[data-theme="nuit"] .cahier .dedans{filter:brightness(.8)}
+
+/* ---------- Les autres mondes : seule la pièce change de lumière, les objets gardent leur matière ---------- */
+/* Sur le métier, de jour : le mur de chaux, l'encre aubergine */
+html[data-theme="jour"]:has(.devide){--nuit:#ece2d0;--lin:#2a1638;--doux:#4a3a58;--or:#5c4210;--or-clair:#553a0a}
+[data-theme="jour"] body:has(.devide) .ouverture{background:radial-gradient(120% 70% at 50% 0%,#faf4e8 0%,#ece2d0 62%)}
+[data-theme="jour"] .metier::after{background:linear-gradient(#ece2d0,rgba(236,226,208,0))}
+[data-theme="jour"] .etapes i{background:rgba(42,22,56,.2)}[data-theme="jour"] .etapes i.on{background:#7a5c22}
+[data-theme="jour"] .devide .yp-ombre{stroke-opacity:.2}
+[data-theme="jour"] .metier .cadre{box-shadow:0 1px 0 rgba(255,255,255,.6),0 22px 32px -18px rgba(70,45,25,.6)}
+[data-theme="jour"] .pas .carte{box-shadow:var(--tranche),0 14px 22px -12px rgba(70,45,25,.55)}
+/* Coups de cœur, de jour : poudre de rose */
+[data-theme="jour"] body:has(.cabinet-defile){background:radial-gradient(80% 60% at 50% 40%,#fbeeec 0%,#f3dfdf 60%,#e8cbcd 100%) fixed,#f3dfdf;color:#5e1428}
+[data-theme="jour"] body:has(.cabinet-defile) :is(.retour,.intro,footer,.inventaire dd){color:#732c3d}
+[data-theme="jour"] .cabinet-defile .cabinet{box-shadow:inset 0 1px 0 rgba(255,225,190,.4),inset 0 -2px 3px rgba(0,0,0,.6),0 0 0 calc(var(--cab)*.014) #3b2312,0 0 0 calc(var(--cab)*.017) rgba(255,215,170,.2),0 12px 18px rgba(90,30,40,.28),0 50px 60px -24px rgba(90,30,40,.5)}
+/* Fait main, de jour : un atelier vert pâle */
+[data-theme="jour"] body:has(#pieces){background:radial-gradient(70% 55% at 50% 40%,#f1f5ec 0%,#dfe7da 55%,#cbd7c6 100%) fixed,#dfe7da;color:#24352a}
+[data-theme="jour"] body:has(#pieces) :is(.retour,.intro,footer){color:#3f5344}
+[data-theme="jour"] body:has(#pieces) .angle{color:#553a0a}
+/* Écrire, de jour : un bureau clair, près de la fenêtre */
+html[data-theme="jour"]:has(#ouvrir){--or:#5c4210;--or-clair:#553a0a}
+[data-theme="jour"] body:has(#ouvrir){background:radial-gradient(70% 50% at 50% 30%,#f8f5ee 0%,#e6e0d6 70%) fixed,#e6e0d6;color:#5c4210}
+[data-theme="jour"] body:has(#ouvrir) :is(h1,.ailleurs h2){color:#2a1d36}
+[data-theme="jour"] body:has(#ouvrir) :is(.retour,.intro,.indice){color:#4a3a58}
+[data-theme="jour"] .ailleurs a{border-color:rgba(92,66,16,.28)}
+@media (hover:hover){[data-theme="jour"] .ailleurs a:hover{color:#2a1d36}}
+[data-theme="jour"] .parti{background:rgba(236,231,221,.97)}
+[data-theme="jour"] .enveloppe .env-fond{box-shadow:0 2px 0 #b09a72,0 10px 14px rgba(70,45,25,.25),0 40px 50px -18px rgba(70,45,25,.55)}
+[data-theme="jour"] #lettre{box-shadow:var(--tranche),0 12px 18px -6px rgba(70,45,25,.3),0 50px 60px -24px rgba(70,45,25,.55)}
+/* Maison, de nuit : la boutique fermée, une lampe sur la vitrine */
+[data-theme="nuit"] body:has(#looks){background:radial-gradient(80% 60% at 50% 30%,#33233f 0%,#1c1226 70%) fixed,#1c1226;color:#efe0c4}
+[data-theme="nuit"] body:has(#looks) :is(.retour,.intro,.fiche .lieu,footer){color:#b5a4c2}
+[data-theme="nuit"] .look .detail{color:#2a1d36}
+[data-theme="nuit"] .look .vitrine img{filter:brightness(.93)}
+/* Sur le pont, de nuit : la chambre noire, seule la table lumineuse éclaire */
+html[data-theme="nuit"]:has(.planche){--papier:#17100f;--encre:#efe0c4}
+[data-theme="nuit"] body:has(.planche) :is(.retour,.intro,footer){color:#bfae9f}
+[data-theme="nuit"] body:has(.planche) .mot{color:#efe0c4}[data-theme="nuit"] body:has(.planche) .suite a{color:#d6b678}
+[data-theme="nuit"] body:has(.planche) .scene{filter:brightness(.94)}
+/* le carton d'entrée, de jour */
+[data-theme="jour"] .seuil-carton{background:var(--coton),radial-gradient(60% 50% at 50% 45%,#faf4e8 0%,#e4d8c2 75%)}
+[data-theme="jour"] .seuil-carton :is(.langues,.sans-ceremonie){color:#4a3a58}
+/* le passage : la couleur du monde tel qu'on va le trouver */
+[data-theme="jour"] .portail[data-monde="metier"]{--fond:#ece2d0!important;--encre:#2a1638!important}
+[data-theme="jour"] .portail[data-monde="coeur"]{--fond:#f3dfdf!important;--encre:#5e1428!important}
+[data-theme="jour"] .portail[data-monde="piece"]{--fond:#dfe7da!important;--encre:#24352a!important}
+[data-theme="jour"] .portail[data-monde=""]{--fond:#e6e0d6!important;--encre:#2a1d36!important}
+[data-theme="nuit"] .portail:is([data-monde="look"],[data-monde="carnets"]){--fond:#1c1226!important;--encre:#efe0c4!important}
+
+/* ============================== 15. Le mouvement des mondes (21/12/2026, d'après la maquette de la session « motion design ») ==============================
+   Ne bougent que transform et opacity, une seule fois. Tout attend la classe « mv » (mouvement.js) : sans script ou avec
+   « réduire les animations », la page est complète et immobile. */
+/* ---------- 1. Le titre se pose, mot par mot, comme on monte des mailles ---------- */
+.mv h1{opacity:0}
+.mv h1.mv-pret{opacity:1}
+/* le cache laisse la place aux jambages et au penché de l'italique : rien n'est rogné une fois posé */
+.mv-mot{display:inline-block;overflow:clip;overflow-clip-margin:0;vertical-align:top;
+  padding:.16em .14em .22em .06em;margin:-.16em -.14em -.22em -.06em}
+.mv-mot>span{display:inline-block;transform:translateY(118%) rotate(4deg);transform-origin:0 100%}
+.mv-pret .mv-mot>span{animation:mv-pose .95s cubic-bezier(.19,.86,.22,1) calc(.12s + var(--i,0) * .085s) both}
+@keyframes mv-pose{to{transform:none}}
+
+/* ---------- 3. Ce qui entoure le titre arrive après lui ---------- */
+.mv:not(.mv-la) :is(.monde.seul .photo,.retour,.intro,.invite,.monde.seul .date,.monde.seul .texte){opacity:0}
+.mv.mv-la .retour{animation:mv-parait .5s ease backwards}
+.mv.mv-la :is(.intro,.invite,.monde.seul .date,.monde.seul .texte){animation:mv-monte .8s cubic-bezier(.2,.7,.2,1) var(--d,.5s) backwards}
+.mv.mv-la .monde.seul .texte{animation-delay:calc(var(--d,.5s) + .12s)}
+@keyframes mv-parait{from{opacity:0}}
+@keyframes mv-monte{from{opacity:0;transform:translateY(16px)}}
+
+/* ---------- 4. Au défilement : chaque bloc monte une fois, puis ne bouge plus ---------- */
+/* `backwards` : une fois l'entrée finie, l'élément retrouve ses propres règles (survol, rotation du polaroid…) */
+.mv .mv-r{opacity:0}
+.mv .mv-r.mv-vu{opacity:1;animation:mv-leve .75s cubic-bezier(.2,.7,.2,1) calc(var(--j,0) * .07s) backwards}
+@keyframes mv-leve{from{opacity:0;transform:translateY(22px)}}
+/* la photo d'un carnet se pose comme un tirage qu'on lâche sur la table */
+.mv.mv-la .monde.seul .carnet .photo{animation:mv-tirage .9s cubic-bezier(.2,.7,.2,1) var(--d,.5s) backwards}
+@keyframes mv-tirage{from{opacity:0;transform:translateY(26px) rotate(2.5deg) scale(1.02)}}
+
+/* ---------- 5. Les flèches répondent au doigt et à la souris ---------- */
+.mv-fl{display:inline-block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.mv-fl.g{margin-right:1ch}.mv-fl.d{margin-left:1ch}
+@media (hover:hover){
+  a:hover>.mv-fl.g,a:hover .mv-fl.g{transform:translateX(-4px)}
+  a:hover>.mv-fl.d,a:hover .mv-fl.d{transform:translateX(4px)}
+  .mv .carnet .photo{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .mv .carnet .photo:hover{transform:rotate(-.3deg) translateY(-3px)}
+}
+a:active .mv-fl.g{transform:translateX(-2px)}
+a:active .mv-fl.d{transform:translateX(2px)}
+
+/* ---------- 6. La porte « monde suivant » : le cercle du hall, repris entre les mondes ---------- */
+.mv-portail{position:fixed;z-index:9999;left:0;top:0;width:120px;height:120px;border-radius:50%;pointer-events:none;
+  transform:translate(-50%,-50%) scale(0);will-change:transform}
+.mv-portail.ouvre{transform:translate(-50%,-50%) scale(var(--gros,20));transition:transform .62s cubic-bezier(.7,0,.2,1)}
+.mv .suite-mondes .porte.mv-part :is(.t,.q,.fleche){opacity:0;transition:opacity .2s}
+
+/* ---------- 7. D'une page à l'autre : l'ancienne recule, la nouvelle s'avance ---------- */
+@media (prefers-reduced-motion:no-preference){
+  ::view-transition-old(root){animation:mv-sort .26s ease both}
+  ::view-transition-new(root){animation:mv-entre .5s cubic-bezier(.2,.7,.2,1) both}
+}
+@keyframes mv-sort{to{opacity:0;transform:scale(.985)}}
+@keyframes mv-entre{from{opacity:0;transform:translateY(10px)}}
+
+/* Ceinture et bretelles : si le réglage change en cours de visite, tout est montré, immobile */
+@media (prefers-reduced-motion:reduce){
+  .mv h1,.mv :is(.retour,.intro,.invite,.monde.seul .date,.monde.seul .texte),.mv .mv-r{opacity:1!important;animation:none!important}
+  .mv-mot>span{transform:none!important;animation:none!important}
+  .mv-fl,.mv-portail{transition:none!important}
+}
+
+/* la porte et son cercle prennent la lumière du monde où l'on va */
+[data-theme="jour"] .porte[href$="sur-le-metier/"]{--f:#e6dac4!important;--e:#2a1638!important;--o:#5c4210!important}
+[data-theme="jour"] .porte[href$="coups-de-coeur/"]{--f:#efd6d7!important;--e:#5e1428!important;--o:#5c4210!important}
+[data-theme="jour"] .porte[href$="fait-main/"]{--f:#d5e0cf!important;--e:#24352a!important;--o:#553a0a!important}
+[data-theme="jour"] .porte[href$="ecrire/"]{--f:#ddd6c9!important;--e:#2a1d36!important;--o:#5c4210!important}
+[data-theme="nuit"] .porte:is([href$="maison/"],[href$="carnets/"]){--f:#2a1c36!important;--e:#efe0c4!important;--o:#d6b678!important}

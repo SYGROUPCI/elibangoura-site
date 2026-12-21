@@ -31,7 +31,6 @@ body{min-height:100vh;background:var(--papier) var(--noise);color:var(--texte);f
 .retour{color:var(--doux)}
 h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:italic;font-size:clamp(64px,19vw,110px);line-height:.86;letter-spacing:-.02em;margin-top:34px;color:var(--encre)}
 .intro{margin-top:18px;color:var(--doux)}
-#carnets-liste{margin-top:56px;display:flex;flex-direction:column;gap:96px}
 .carnet{position:relative}
 .carnet .date{margin-top:8px;font-size:14px;color:var(--or)}
 .carnet h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(32px,8vw,44px);line-height:1.02;color:var(--encre)}
@@ -44,34 +43,6 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:itali
 footer{margin-top:40px;text-align:center;color:var(--doux)}
 .monde .suite-mondes{padding:0}
 
-/* Le carnet relié : la couverture s'ouvre et les pages tournent au fil du défilement,
-   une page par récit (sa date, son titre, sa photo scotchée). Le texte complet suit en dessous. */
-.relie{position:relative;height:calc((var(--n,1) + 1.4) * 70svh);margin:8px calc(50% - 50vw) 0}
-#livre-pages{display:contents}
-.relie .scene{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.livre{position:relative;width:min(78vw,340px);aspect-ratio:3/4;perspective:1400px}
-.couv,.feuille,.dessous{position:absolute;inset:0;border-radius:2px 6px 6px 2px}
-.couv,.feuille{transform-origin:left center;transform:rotateY(calc(var(--t,0) * -178deg));will-change:transform}
-.couv>*,.couv::after,.feuille>*{opacity:calc((.5 - var(--t,0)) * 20)}
-.dessous{background:#f7f1e6 var(--noise);box-shadow:0 30px 50px -20px rgba(59,24,89,.55),inset 6px 0 10px -6px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12%}
-.dessous p{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:28px;color:var(--encre)}
-.couv{z-index:50;background:#6a1630;background-image:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 8%,rgba(255,255,255,.06) 9%,rgba(0,0,0,0) 14%);
-  box-shadow:0 30px 50px -20px rgba(59,24,89,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e8c98a;text-align:center}
-.couv b{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:46px;line-height:1}
-.couv small{margin-top:14px;font-size:13px}
-.couv::after{content:"";position:absolute;right:22%;top:-6px;width:12px;height:38%;background:#c0425f;clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%)}
-.feuille{display:flex;flex-direction:column;gap:10px;overflow:hidden;padding:10% 10%;text-decoration:none;color:inherit;
-  background:#fbf7ef var(--noise);box-shadow:inset 6px 0 10px -6px rgba(0,0,0,.2),0 2px 4px rgba(59,24,89,.12)}
-.feuille .date{margin-top:-4px;font-size:13px;color:var(--or)}
-.feuille h3{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:30px;line-height:1.02;color:var(--encre)}
-.feuille .lire{margin-top:auto;font-size:14px;color:var(--doux)}
-.feuille figure{position:relative;align-self:center;width:62%;margin-top:4px;background:#fff;padding:5px 5px 16px;box-shadow:0 6px 12px -4px rgba(0,0,0,.35);
-  transform:translateX(calc((1 - var(--g,1)) * 150%)) rotate(calc(3deg - var(--g,1) * 5deg))}
-.feuille figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.feuille figure::before{content:"";position:absolute;left:50%;top:-8px;width:46px;height:16px;margin-left:-23px;background:rgba(201,168,106,.6);transform:rotate(-4deg)}
-.indice{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:14px;color:var(--doux)}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.relie{height:auto}.relie .scene{position:static;height:auto;padding:30px 0}}
-
 /* Zones à toucher : 44 points au moins (règle d'Apple) */
 .planche-lien a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 </style>
@@ -82,65 +53,10 @@ footer{margin-top:40px;text-align:center;color:var(--doux)}
   <a class="retour" href="../">← Revenir au hall</a>
   <h1>Carnets</h1>
   <p class="intro">Récits, images et coulisses, au fil des jours.</p>
-  <!-- Le carnet relié : une page par récit, insérées par le programme du site (#livre-pages) -->
-  <section class="relie" id="relie" aria-label="Le carnet">
-    <div class="scene">
-      <div class="livre">
-        <div class="dessous"><p>À suivre…</p></div>
-        <div id="livre-pages"></div>
-        <div class="couv"><b>Carnets</b><small>Eli Bangoura, 2026</small></div>
-      </div>
-      <p class="indice">Faites défiler pour tourner les pages</p>
-    </div>
-  </section>
-  <!-- Les carnets sont insérés ici par le programme du site, à partir de l'atelier. -->
-  <div id="carnets-liste"><p class="vide">Le premier carnet s'écrit en ce moment.</p></div>
+  <!-- La pile : une couverture par carnet, posée par le programme du site (htmlPile) à partir de l'atelier. Voir pile.js. -->
+  <div id="carnets-pile"><p class="vide">Le premier carnet s'écrit en ce moment.</p></div>
   </main>
 <footer>© 2026 Eli Bangoura</footer>
-<script>
-(function () {
-  "use strict";
-  var relie = document.getElementById("relie"); if (!relie) return;
-  var calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var couv = relie.querySelector(".couv"), feuilles = [].slice.call(relie.querySelectorAll(".feuille"));
-  var n = feuilles.length; relie.style.setProperty("--n", n);
-  // la première page est au-dessus des suivantes
-  feuilles.forEach(function (f, i) { f.style.zIndex = 40 - i; });
-  var seg = function (p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); };
-  // Lissage : la scène rattrape le défilement en douceur au lieu de sauter à chaque cran de molette
-  var memoire = {}, prochain = 0;
-  function lisse(cle, cible) {
-    if (calme) return cible;
-    var a = memoire[cle];
-    if (a == null) a = cible;
-    else {
-      a += (cible - a) * 0.14;
-      if (Math.abs(cible - a) < 0.0005) a = cible;
-      else if (!prochain) prochain = requestAnimationFrame(function () { prochain = 0; rendu(); });
-    }
-    memoire[cle] = a;
-    return a;
-  }
-  function rendu() {
-    var r = relie.getBoundingClientRect(), H = innerHeight;
-    var p = calme ? 0 : lisse("p", seg(-r.top / Math.max(1, r.height - H), 0, 1));
-    var pas = 1 / (n + 1); // la couverture, puis chaque page
-    var tc = seg(p, 0, pas * .8);
-    couv.style.setProperty("--t", tc.toFixed(3));
-    couv.style.zIndex = tc > .5 ? 1 : 50; // une fois tournée, la couverture passe sous les pages
-    feuilles.forEach(function (f, i) {
-      var a = pas * (i + 1);
-      f.style.setProperty("--g", seg(p, a - pas * .45, a - pas * .05).toFixed(3)); // la photo arrive avant que la page tourne
-      var t = i === n - 1 ? 0 : seg(p, a, a + pas * .8);
-      f.style.setProperty("--t", t.toFixed(3));
-      f.style.zIndex = t > .5 ? 2 + i : 40 - i;
-    });
-  }
-  var att = 0;
-  addEventListener("scroll", function () { if (!att) att = requestAnimationFrame(function () { att = 0; rendu(); }); }, { passive: true });
-  addEventListener("resize", rendu);
-  rendu();
-})();
-</script>
+<script src="/pile.js"></script>
 </body>
 </html>
