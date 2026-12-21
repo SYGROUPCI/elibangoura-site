@@ -305,8 +305,6 @@ html:not(.js) .hall>.langues{position:relative;right:auto;top:auto;margin:18px a
 .prevenir .etat:empty{display:none}
 .prevenir .etat.rate{color:#8c1d3a}
 .prevenir .mention{margin-top:16px;font-size:14px;line-height:1.6;color:#6b5a78}
-.flux{margin-top:34px;font-size:14px}
-.flux a{display:inline-flex;align-items:center;min-height:44px;color:#6b5a78;text-underline-offset:4px}
 @media (prefers-reduced-motion:reduce){:is(.partage,.prevenir,.geste) button{transition:none}}
 
 /* Téléphone couché : arriver au hall avec le fondu entre pages fait planter certains Safari (moteur d'essai WebKit, 21/12/2026).
@@ -433,7 +431,7 @@ html[data-theme="jour"] body:has(main.hall){background:#ece2d0}
 html[data-theme="nuit"]:has(main.monde){--papier:#1c1226;--encre:#efe0c4;--texte:#ddd0c4;--doux:#b5a4c2;--or:#d6b678}
 [data-theme="nuit"] body:has(main.monde){background:radial-gradient(90% 60% at 50% 0%,#2f1f3d 0%,#1c1226 65%) no-repeat,#1c1226;color:#ddd0c4}
 [data-theme="nuit"] :is(.pile h2,.prevenir h2,.partage button,.tourne button){color:#efe0c4}
-[data-theme="nuit"] :is(.pile .mode,.tourne .ou,.prevenir label,.prevenir .mention,.flux a,.original){color:#b5a4c2}
+[data-theme="nuit"] :is(.pile .mode,.tourne .ou,.prevenir label,.prevenir .mention,.original){color:#b5a4c2}
 [data-theme="nuit"] :is(.partage button,.tourne button){border-color:#a98a4e}
 [data-theme="nuit"] body:has(main.monde) :is(.prevenir){border-color:rgba(239,224,196,.2)}
 [data-theme="nuit"] body:has(main.monde) .prevenir input[type=email]{background:#120a19;border-color:#8a7796;color:#efe0c4}

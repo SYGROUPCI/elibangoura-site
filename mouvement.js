@@ -52,7 +52,7 @@
   function leves() {
     var cibles = tous([
       ".lexique h2", ".lexique dt", ".lexique dd", "section.fiche > *",
-      ".prevenir", ".flux", ".partage", ".pile",
+      ".prevenir", ".partage", ".pile",
       ".recit > h2", ".recit > .mot", ".recit > .suite", ".recit > .vues",
       "div.feuille > form", ".ailleurs h2", ".ailleurs a",
       ".suite-mondes .porte", ".suite-mondes .hall", "footer"
