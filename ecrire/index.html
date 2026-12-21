@@ -131,7 +131,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
     <label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name" maxlength="80" required>
     <label for="email">Votre e-mail, pour la réponse</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" required>
     <label for="sujet">C'est pour</label>
-    <select id="sujet" name="sujet"><option>Collaboration</option><option>Presse</option><option>Invitation</option><option>Autre chose</option></select>
+    <select id="sujet" name="sujet"><option value="Collaboration">Collaboration</option><option value="Presse">Presse</option><option value="Invitation">Invitation</option><option value="Autre chose">Autre chose</option></select>
     <label for="texte">Votre mot</label><textarea id="texte" name="texte" maxlength="4000" required></textarea>
     <div class="piege" aria-hidden="true"><label for="site">Ne pas remplir</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
     <button class="envoyer" type="submit">Cacheter et envoyer</button>
@@ -204,7 +204,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(d.email.trim())) { corrige(form.email, "Cette adresse e-mail ne semble pas complète."); return; }
     if (d.texte.trim().length < 10) { corrige(form.texte, "Le message est un peu court : dix lettres au moins."); return; }
     bouton.disabled = true; bouton.textContent = "Envoi…";
-    fetch("/api/ecrire", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(d) })
+    fetch("/api/ecrire", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.assign({ langue: document.documentElement.lang }, d)) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {
         if (!x.ok || !x.j.ok) throw new Error(x.j && x.j.erreur || "L'envoi n'a pas marché.");

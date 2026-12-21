@@ -243,7 +243,7 @@
     document.getElementById("portail-k").textContent = m.querySelector(".k").textContent;
     document.getElementById("portail-titre").textContent = m.querySelector(".t").textContent;
     document.getElementById("portail-p").textContent = m.dataset.p || "";
-    document.getElementById("portail-etat").textContent = futur ? "Bientôt" : "Entrée…";
+    document.getElementById("portail-etat").textContent = (futur ? { es: "Pronto", en: "Soon" } : { es: "Entrando…", en: "Stepping in…" })[document.documentElement.lang] || (futur ? "Bientôt" : "Entrée…");
     portail.classList.toggle("depart", !futur);
     fils[i].cible = 1;
     portail.setAttribute("aria-hidden", "false");
