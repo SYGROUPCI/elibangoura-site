@@ -78,6 +78,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
 .ailleurs a{display:flex;align-items:baseline;justify-content:space-between;gap:14px;max-width:340px;margin:0 auto;padding:14px 4px;border-bottom:1px solid rgba(201,168,106,.2);text-decoration:none;color:var(--or-clair);transition:color .3s,padding .3s}
 .ailleurs a b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:26px;line-height:1}
 .ailleurs a small{font-size:14px;color:var(--or)}
+.maille-lien{margin-top:30px;text-align:center;font-size:14px;line-height:1.6}.maille-lien a{display:inline-flex;align-items:center;min-height:44px;color:var(--or-clair);text-underline-offset:4px}
 .ailleurs a:focus-visible{outline:1px solid var(--or);outline-offset:3px}
 @media (hover:hover){.ailleurs a:hover{color:#fff;padding-left:12px}}
 
@@ -144,6 +145,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
     <a href="https://m.me/elisabeth.bangoura.3" rel="noopener" target="_blank"><b>Messenger</b><small>message privé</small></a>
     <a href="https://www.tiktok.com/@sunshine11751" rel="me noopener" target="_blank"><b>TikTok</b><small>@sunshine11751</small></a>
   </nav>
+  <p class="maille-lien"><a href="../echarpe/">Ou laissez simplement une maille à l'écharpe des visiteurs</a></p>
 </div>
 </main>
 
@@ -204,7 +206,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(d.email.trim())) { corrige(form.email, "Cette adresse e-mail ne semble pas complète."); return; }
     if (d.texte.trim().length < 10) { corrige(form.texte, "Le message est un peu court : dix lettres au moins."); return; }
     bouton.disabled = true; bouton.textContent = "Envoi…";
-    fetch("/api/ecrire", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.assign({ langue: document.documentElement.lang }, d)) })
+    jeton().then(function (j) { d.jeton = j; return fetch("/api/ecrire", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.assign({ langue: document.documentElement.lang }, d)) }); })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {
         if (!x.ok || !x.j.ok) throw new Error(x.j && x.j.erreur || "L'envoi n'a pas marché.");
@@ -214,9 +216,23 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
         form.reset();
       })
       .catch(function (e2) { err.textContent = (e2 && e2.message && !/fetch|JSON|network/i.test(e2.message) ? e2.message : "L'envoi n'a pas marché.") + " Vous pouvez aussi écrire à contact@elibangoura.com."; })
-      .then(function () { bouton.disabled = false; bouton.textContent = "Cacheter et envoyer"; });
+      .then(function () { bouton.disabled = false; bouton.textContent = "Cacheter et envoyer"; if (window.turnstile && garde != null) turnstile.reset(garde); });
   });
 })();
+</script>
+<div id="garde"></div>
+<script>
+  // Vérification anti-robot invisible (Cloudflare Turnstile), seulement sur le vrai site : le visiteur ne voit rien
+  var garde = null, attente = null;
+  function jeton() {
+    return new Promise(function (ok) {
+      if (!window.turnstile || garde == null) return ok("");
+      var t = turnstile.getResponse(garde); if (t) return ok(t);
+      attente = ok; turnstile.execute(garde); setTimeout(function () { if (attente) { attente(""); attente = null; } }, 8000);
+    });
+  }
+  window.gardeOk = function () { garde = turnstile.render("#garde", { sitekey: "0x4AAAAAAG7KhzYDmKJxqrLP", callback: function (t) { if (attente) { attente(t); attente = null; } } }); };
+  if (location.hostname === "elibangoura.com") { var g = document.createElement("script"); g.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=gardeOk"; g.async = true; document.head.appendChild(g); }
 </script>
 </body>
 </html>

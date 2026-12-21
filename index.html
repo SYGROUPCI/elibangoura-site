@@ -131,6 +131,21 @@
   <span class="cran cran-1" aria-hidden="true"></span><span class="cran cran-2" aria-hidden="true"></span>
 
   <p class="pied">Touchez un monde pour y entrer</p>
+  <a class="vers-echarpe" href="echarpe/">L'écharpe des visiteurs</a>
+  <script>
+  // Téléphone : la ligne de l'écharpe se pose juste sous le dernier monde
+  (function () {
+    var a = document.querySelector(".vers-echarpe");
+    function place() {
+      if (document.documentElement.getAttribute("data-mode") !== "tel" || !a.offsetParent) { a.style.top = ""; return; }
+      var b = 0, o = a.offsetParent.getBoundingClientRect().top;
+      document.querySelectorAll(".monde").forEach(function (m) { b = Math.max(b, m.getBoundingClientRect().bottom - o); });
+      if (b) a.style.top = Math.round(b + 14) + "px";
+    }
+    addEventListener("load", function () { place(); setTimeout(place, 1500); });
+    addEventListener("resize", place);
+  })();
+  </script>
 </main>
 
 <div class="portail" id="portail" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="portail-titre">

@@ -1,0 +1,4 @@
+Contact: https://elibangoura.com/ecrire/
+Expires: 2027-12-21T00:00:00.000Z
+Preferred-Languages: fr, es, en
+Canonical: https://elibangoura.com/.well-known/security.txt

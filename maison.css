@@ -152,6 +152,11 @@ html.js[data-mode="tel"] body{overflow:visible}
 .js[data-mode="tel"] .monde.cote-d{max-width:calc(100vw - 70px)}
 .js[data-mode="tel"] .monde .t{font-size:clamp(28px,8.4vw,36px)}
 .js[data-mode="tel"] .pied{display:none}
+/* L'écharpe des visiteurs : une ligne discrète, en bas à droite sur ordinateur, en bas du second écran sur téléphone */
+.vers-echarpe{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;min-height:44px;font-size:12px;color:var(--brume);text-underline-offset:4px;text-shadow:0 0 6px rgba(13,10,20,.9),0 1px 2px rgba(13,10,20,.9)}
+.js .vers-echarpe{position:absolute;right:28px;bottom:calc(18px + env(safe-area-inset-bottom))}
+.js[data-mode="tel"] .vers-echarpe{right:0;left:0;bottom:auto;top:calc(200svh - 58px - env(safe-area-inset-bottom))}
+@media (hover:hover){.vers-echarpe:hover{color:var(--or-clair)}}
 @media (prefers-reduced-motion:reduce){.js[data-mode="tel"] .suivre::after{animation:none}}
 
 /* ========== La vie du hall ==========

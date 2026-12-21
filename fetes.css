@@ -72,3 +72,23 @@
   .js[data-mode="tel"] .grappe{right:clamp(0px,calc((100vw - 667px)*.2),24px);bottom:158px;width:122px}.js[data-mode="tel"] .grappe img{width:112px}
 }
 @media (prefers-reduced-motion:reduce){.raisins[open],.r-fin>*,.r-onde.va,.grappe.minuit img{animation:none}.grappe img,.r-grappe>*{transition:none}}
+
+/* La trace d'une saison vue en entier, écrite à la main sur le bord du polaroid */
+.pola .trace{position:absolute;right:6%;bottom:1.2%;font-family:"Reenie Beanie",cursive;font-size:17px;line-height:1;color:#5a3f6b;transform:rotate(-2deg);opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+.pola .trace.vue{opacity:1}
+@media (prefers-reduced-motion:reduce){.pola .trace{transition:none}}
+
+/* La saison dans le hall : les fils des mondes changent de laine, le fond se teinte à peine. L'hiver garde le violet de la Maison.
+   Âmes des fils au moins 3:1 sur le fond du jour comme sur celui de la nuit. Les fils des mondes à venir restent gris. */
+.hall[data-saison="printemps"]{--s-ame:#b4557a;--s-duvet:#e3a6bb;--s-torsade:#6e2a47;--s-reflet:#f6d2de;--s-clair:#f0b8cb;--s-teinte:rgba(232,150,178,.10)}
+.hall[data-saison="ete"]{--s-ame:#a87a12;--s-duvet:#e8c45a;--s-torsade:#5e420a;--s-reflet:#f7e3a0;--s-clair:#f3d77a;--s-teinte:rgba(240,196,80,.09)}
+.hall[data-saison="automne"]{--s-ame:#a4481b;--s-duvet:#d98a4a;--s-torsade:#521f0c;--s-reflet:#f0c08a;--s-clair:#eda36a;--s-teinte:rgba(214,110,50,.10)}
+.hall[data-saison="hiver"]{--s-teinte:rgba(200,214,240,.06)}
+.hall[data-saison]:not([data-saison="hiver"]) .yp-ame:not(.futur-fil *){stroke:var(--s-ame)}
+.hall[data-saison]:not([data-saison="hiver"]) .yp-duvet:not(.futur-fil *){stroke:var(--s-duvet)}
+.hall[data-saison]:not([data-saison="hiver"]) .yp-torsade:not(.futur-fil *){stroke:var(--s-torsade)}
+.hall[data-saison]:not([data-saison="hiver"]) .yp-reflet:not(.futur-fil *){stroke:var(--s-reflet)}
+.hall[data-saison]:not([data-saison="hiver"]) .monde.ouvert .noeud{background:radial-gradient(circle at 35% 30%,var(--s-clair) 0%,var(--s-ame) 48%,var(--s-torsade) 100%)}
+.hall[data-saison] .neige{background:radial-gradient(70% 55% at 50% 42%,var(--s-teinte),transparent 72%)}
+/* De jour, les objets clairs (pétales, aigrettes, flocons) gardent une ombre douce pour se détacher du fond crème */
+.hall:is([data-lumiere="jour"],[data-lumiere="aube"]):is([data-saison="printemps"],[data-saison="ete"],[data-saison="hiver"]) .neige .flocon:not(.pose){filter:drop-shadow(0 1px 1.5px rgba(70,38,80,.42)) drop-shadow(0 0 .5px rgba(70,38,80,.5))}

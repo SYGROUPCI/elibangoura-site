@@ -60,7 +60,7 @@
     return R;
   }
   // Le fil défait garde le pli des mailles : il ondule, et ne se tend jamais tout à fait
-  function brin(x, P, de, e, k) {
+  function brin(x, P, de, e, k, col) {
     var n = P.length - de, i, tour, Q = []; if (n < 3) return;
     for (i = de; i < P.length; i++) Q.push([P[i][0], P[i][1]]);
     for (tour = 0; tour < 3; tour++) { var av = Q[0]; for (i = 1; i < n - 1; i++) { var ici = Q[i]; Q[i] = [(av[0] + 2 * ici[0] + Q[i + 1][0]) / 4, (av[1] + 2 * ici[1] + Q[i + 1][1]) / 4]; av = ici; } }
@@ -77,31 +77,65 @@
     function trait(l, c) { x.lineWidth = l; x.strokeStyle = c; x.beginPath(); C.forEach(function (q, i) { x[i ? "lineTo" : "moveTo"](q[0], q[1]); }); x.stroke(); }
     function torsion(l, c, dec) { x.lineWidth = l; x.strokeStyle = c; x.beginPath(); for (var i = dec; i < C.length; i += 2) { var q = C[i], h = e * .36, z = e * .34; x.moveTo(q[0] + q[3] * h - q[2] * z, q[1] - q[2] * h - q[3] * z); x.lineTo(q[0] - q[3] * h + q[2] * z, q[1] + q[2] * h + q[3] * z); } x.stroke(); }
     x.lineCap = x.lineJoin = "round";
-    x.shadowColor = "rgba(28,12,36,.5)"; x.shadowBlur = 3 * k; x.shadowOffsetY = 2.5 * k; trait(e, "#d3cabd"); x.shadowColor = "transparent"; x.shadowBlur = x.shadowOffsetY = 0;
-    trait(e * 1.75, "rgba(240,233,221,.16)"); trait(e, "#d8d0c4"); x.lineCap = "butt"; torsion(e * .34, "rgba(255,253,247,.95)", 0); torsion(e * .16, "rgba(108,92,98,.42)", 1);
+    x.shadowColor = "rgba(28,12,36,.5)"; x.shadowBlur = 3 * k; x.shadowOffsetY = 2.5 * k; trait(e, col[0]); x.shadowColor = "transparent"; x.shadowBlur = x.shadowOffsetY = 0;
+    trait(e * 1.75, "rgba(240,233,221,.16)"); trait(e, col[1]); x.lineCap = "butt"; torsion(e * .34, "rgba(255,253,247,.95)", 0); torsion(e * .16, "rgba(108,92,98,.42)", 1);
   }
 
-  function laNeige() {
-    var R = hasard(2026), fils = MODELES.map(maille), images = [];
-    MODELES.forEach(function (_, m) { image("flocon" + m).then(function (i) { images[m] = i; }); });
+  /* ================= 1. Ce qui tombe, ce qui monte : la saison en laine ================= */
+  // Chaque saison est au crochet, d'un seul fil, et se détricote au toucher. Les ouvrages sont rendus d'avance (maquettes/saisons/rendu).
+  var SAISONS = {
+    hiver: { vole: ["flocon0", "flocon1", "flocon2"], pose: ["flocon1", "flocon0", "flocon2"], fil: ["#d3cabd", "#d8d0c4"], t: [26, 60], sens: 1, v: 1 },
+    printemps: { vole: ["petale", "petale", "petale", "fleur"], pose: ["fleur", "petale", "fleur"], fil: ["#e2c3c9", "#ecd3d8"], t: [24, 50], sens: 1, v: .8, vole2: "pétale" },
+    ete: { vole: ["aigrette"], pose: ["tournesol", "tournesol", "aigrette"], fil: ["#e6dfcd", "#efe9da"], t: [34, 62], sens: -1, v: .5 },
+    automne: { vole: ["feuille0", "feuille1"], pose: ["feuille1", "feuille0"], fil: ["#d2883a", "#dd9a4c"], t: [32, 66], sens: 1, v: .9 }
+  };
+  // Le calendrier se refait seul chaque année : équinoxes et solstices (Meeus, Astronomical Algorithms, chap. 27)
+  function bascule(an, k) {
+    var Y = (an - 2000) / 1000, J = [2451623.80984 + 365242.37404 * Y + .05169 * Y * Y - .00411 * Y * Y * Y - .00057 * Y * Y * Y * Y, 2451716.56767 + 365241.62603 * Y + .00325 * Y * Y + .00888 * Y * Y * Y - .0003 * Y * Y * Y * Y, 2451810.21715 + 365242.01767 * Y - .11575 * Y * Y + .00337 * Y * Y * Y + .00078 * Y * Y * Y * Y, 2451900.05952 + 365242.74049 * Y - .06223 * Y * Y - .00823 * Y * Y * Y + .00032 * Y * Y * Y * Y][k];
+    var T = (J - 2451545) / 36525, W = (35999.373 * T - 2.47) * Math.PI / 180, dl = 1 + .0334 * Math.cos(W) + .0007 * Math.cos(2 * W), S = 0;
+    [[485, 324.96, 1934.136], [203, 337.23, 32964.467], [199, 342.08, 20.186], [182, 27.85, 445267.112], [156, 73.14, 45036.886], [136, 171.52, 22518.443], [77, 222.54, 65928.934], [74, 296.72, 3034.906], [70, 243.58, 9037.513], [58, 119.81, 33718.147], [52, 297.17, 150.678], [50, 21.02, 2281.226], [45, 247.54, 29929.562], [44, 325.15, 31555.956], [29, 60.93, 4443.417], [18, 155.12, 67555.328], [17, 288.79, 4562.452], [16, 198.04, 62894.029], [14, 199.76, 31436.921], [12, 95.39, 14577.848], [12, 287.11, 31931.756], [12, 320.81, 34777.259], [9, 227.73, 1222.114], [8, 15.45, 16859.074]].forEach(function (c) { S += c[0] * Math.cos((c[1] + c[2] * T) * Math.PI / 180); });
+    return (J + .00001 * S / dl - 2440587.5) * 864e5 - 69e3; // en temps universel (TT moins ~69 s)
+  }
+  function saisonDu(t) {
+    var a = new Date(t).getUTCFullYear(), b = [0, 1, 2, 3].map(function (k) { return bascule(a, k); });
+    return t < b[0] ? "hiver" : t < b[1] ? "printemps" : t < b[2] ? "ete" : t < b[3] ? "automne" : "hiver";
+  }
+  var choix = location.hostname === "localhost" && (location.search.match(/[?&]saison=(\w+)/) || [])[1], saison = SAISONS[choix] ? choix : neige ? "hiver" : saisonDu(la()); // les fêtes (21 décembre au 6 janvier) sont toujours l'hiver
+  window.__saison = { nom: saison, bascules: [0, 1, 2, 3].map(function (k) { return new Date(bascule(new Date(la()).getUTCFullYear(), k)).toISOString(); }) };
+
+  var FILS = { fleur: ["#e2c3c9", "#ecd3d8"], petale: ["#e6c9ce", "#efd8dc"], tournesol: ["#d9a52a", "#e6b83c"], aigrette: ["#e6dfcd", "#efe9da"], feuille0: ["#d2883a", "#dd9a4c"], feuille1: ["#a33a45", "#b54d57"] };
+  function laSaison() {
+    var S = SAISONS[saison], R = hasard(2026 + new Date(la()).getUTCFullYear()), noms = [], fils = {}, images = {}, rep = saison === "hiver" ? "/fetes/" : "/saisons/";
+    S.vole.concat(S.pose).forEach(function (n) { if (noms.indexOf(n) < 0) noms.push(n); });
+    noms.forEach(function (n, i) {
+      image(n).then(function (v) { images[n] = v; });
+      if (saison === "hiver") fils[n] = maille(MODELES[+n.slice(-1)]);
+      else fetch(rep + n + ".json").then(function (r) { return r.json(); }).then(function (P) { fils[n] = P; }).catch(function () {});
+    });
+    function image(n) { return new Promise(function (r) { var i = new Image(); i.onload = function () { r(i); }; i.onerror = function () { r(null); }; i.src = rep + n + ".webp"; }); }
+    hall.setAttribute("data-saison", saison); // les fils et le fond prennent la teinte de la saison (fetes.css)
     var couche = document.createElement("div"); couche.className = "neige"; couche.setAttribute("aria-hidden", "true");
     hall.insertBefore(couche, hall.firstChild);
     var tel = innerWidth < 600, vivants = [];
-    function flocon(t, modele) {
-      var e = document.createElement("i"); e.className = "flocon"; e.style.width = e.style.height = t + "px"; e.style.backgroundImage = "url(/fetes/flocon" + modele + ((devicePixelRatio || 1) * t > 110 ? "" : "-p") + ".webp)";
-      var f = { e: e, t: t, m: modele, x: 0, y: 0, a: R() * 360 }; vivants.push(f); return f;
+    function objet(t, n) {
+      var e = document.createElement("i"); e.className = "flocon"; e.style.width = e.style.height = t + "px"; e.style.backgroundImage = "url(" + rep + n + ((devicePixelRatio || 1) * t > 110 ? "" : "-p") + ".webp)";
+      var f = { e: e, t: t, m: n, x: 0, y: 0, a: saison === "automne" || saison === "ete" ? (R() - .5) * 50 : R() * 360 }; f.a0 = f.a; vivants.push(f); return f;
     }
-    function retire(f) { f.e.remove(); var i = vivants.indexOf(f); if (i >= 0) vivants.splice(i, 1); }
+    function retire(f) { f.e.remove(); var i = vivants.indexOf(f); if (i >= 0) vivants.splice(i, 1); if (reste === 0 && !vivants.some(function (v) { return !v.pose; })) suite(true); }
 
     // Ceux qui se sont déjà posés, au bas du hall ; un seul est resté accroché au polaroid
     (tel ? [[9, 30, 0], [18, 22, 1], [80, 24, 2], [89, 32, 1]] : [[3.4, 34, 1], [6.1, 46, 0], [9.6, 30, 2], [13, 24, 1], [22, 26, 0], [77, 28, 2], [81, 26, 0], [92, 42, 1], [95.4, 32, 2]]).forEach(function (p) {
-      var f = flocon(p[1], p[2]); f.pose = true; f.e.classList.add("pose");
-      f.e.style.left = p[0] + "%"; f.e.style.transform = "translate(-50%,0) rotate(" + Math.round(f.a) + "deg)"; f.e.style.bottom = (15 - p[1] * .16) + "px"; couche.appendChild(f.e);
+      var g = saison === "hiver" ? 1 : 1.25, f = objet(Math.round(p[1] * g), S.pose[p[2] % S.pose.length]); f.pose = true; f.e.classList.add("pose");
+      f.e.style.left = p[0] + "%"; f.e.style.transform = "translate(-50%,0) rotate(" + Math.round(f.a) + "deg)"; f.e.style.bottom = (15 - f.t * .16) + "px"; couche.appendChild(f.e);
     });
     var pola = document.querySelector(".pola");
-    if (pola) { var g = flocon(tel ? 40 : 34, 0); g.pose = true; g.a = 14; g.e.classList.add("accroche"); pola.appendChild(g.e); }
+    // Qui a vu toute une saison garde une trace : la saison suivante, devinée, accrochée au polaroid
+    var SUITE = { hiver: ["printemps", "fleur"], printemps: ["ete", "tournesol"], ete: ["automne", "feuille0"], automne: ["hiver", "flocon0"] }, cle = "eb-vu-" + saison + "-" + new Date(la()).getUTCFullYear(), vu = false;
+    try { vu = localStorage.getItem(cle) === "1"; } catch (_) {}
+    function devine(e) { var n = SUITE[saison][1]; e.style.backgroundImage = "url(" + (n.indexOf("flocon") ? "/saisons/" : "/fetes/") + n + "-p.webp)"; }
+    if (pola) { var g = objet(tel ? 40 : 34, S.pose[0]); if (vu) devine(g.e); g.pose = true; g.a = 14; g.e.classList.add("accroche"); pola.appendChild(g.e); }
 
-    // Les textes : un flocon qui passe derrière s'efface, on lit toujours
+    // Les textes : un objet qui passe derrière s'efface, on lit toujours
     var textes = [];
     function mesure() {
       var o = hall.getBoundingClientRect(); textes = [];
@@ -111,34 +145,59 @@
     }
     function gene(f) { var m = f.t * .5; return textes.some(function (r) { return f.x > r[0] - m && f.x < r[2] + m && f.y > r[1] - m && f.y < r[3] + m; }); }
 
-    // La chute : une seule averse, puis le calme
-    var reste = tel ? 18 : 30, prochain = 0, avant = 0, premier = true;
+    // Le jeu, sans le dire : chaque averse ne vient que si l'on a joué avec la précédente, et son pas n'est jamais le même.
+    // Rien ne tourne sans fin : qui ne touche rien voit une averse, puis le calme.
+    var VAGUES = [{ n: tel ? 18 : 30, pas: 1 }, { n: tel ? 9 : 14, pas: .5 }, { n: tel ? 5 : 7, pas: .2 }, { n: tel ? 12 : 18, pas: 1.9, vent: 1 }, { n: tel ? 10 : 16, pas: 1 }];
+    var vague = 0, reste = VAGUES[0].n, defaits = 0, rythme = 1, vent = 0, prochain = 0, avant = 0, premier = true, roule = false;
+    window.__jeu = function () { return { vague: vague, defaits: defaits, rythme: +rythme.toFixed(2), reste: reste, vivants: vivants.filter(function (f) { return !f.pose; }).length }; };
     function chute() {
-      var f = flocon(Math.round((tel ? 26 : 30) + Math.pow(R(), 1.6) * (tel ? 24 : 34)), Math.floor(R() * 3));
-      f.x0 = 20 + R() * (hall.clientWidth - 40); f.o = 0; f.v = 34 + f.t * .75 + R() * 14; f.ph = R() * 7; f.b = 10 + R() * 22; f.va = (R() - .5) * 26;
-      f.y = premier ? scrollY + R() * innerHeight * .55 : (scrollY > innerHeight * .6 ? scrollY : 0) - 40;
+      var mi = S.t[0], ma = S.t[1], f = objet(Math.round((tel ? mi * .9 : mi) + Math.pow(R(), 1.6) * (ma - mi)), S.vole[Math.floor(R() * S.vole.length)]);
+      f.x0 = 20 + R() * (hall.clientWidth - 40); f.o = 0; f.v = (34 + f.t * .75 + R() * 14) * S.v; f.ph = R() * 7; f.b = 10 + R() * 22; f.va = (R() - .5) * 26;
+      var h = innerHeight;
+      if (S.sens > 0) f.y = premier ? scrollY + R() * h * .55 : (scrollY > h * .6 ? scrollY : 0) - 40;
+      else f.y = premier ? scrollY + h * (.45 + R() * .55) : Math.min(hall.clientHeight, scrollY + h) + 40; // les aigrettes montent du bas
       couche.appendChild(f.e); return f;
     }
     function tourne(t) {
-      var dt = Math.min(.05, (t - (avant || t)) / 1000); avant = t; prochain -= dt;
+      var dt = Math.min(.05, (t - (avant || t)) / 1000); avant = t;
+      var V = VAGUES[vague % VAGUES.length]; rythme += (V.pas - rythme) * Math.min(1, dt * 1.6); vent += ((V.vent || 0) - vent) * Math.min(1, dt * .8);
+      prochain -= dt * Math.max(.35, rythme);
       if (premier) { mesure(); for (var i = 0; i < (tel ? 5 : 9); i++) { chute(); reste--; } premier = false; prochain = 1; }
-      if (prochain <= 0 && reste > 0) { chute(); reste--; prochain = .7 + R() * 1.3; }
-      var bas = hall.clientHeight, encore = false;
+      if (prochain <= 0 && reste > 0) { chute(); if (!--reste) suite(); prochain = (.7 + R() * 1.3) * (V.pas > 1.5 ? .45 : 1); }
+      var bas = hall.clientHeight, encore = false, d = dt * rythme;
       vivants.slice().forEach(function (f) {
         if (f.pose) return; encore = true;
-        f.y += f.v * dt; f.a += f.va * dt; f.x = f.x0 + Math.sin(f.y / 95 + f.ph) * f.b;
-        var but = f.y > bas - 60 ? 0 : gene(f) ? .13 : .96; f.o += (but - f.o) * Math.min(1, dt * 4.5);
+        f.y += f.v * d * S.sens; f.x0 += vent * 140 * d * (.6 + f.t / 90);
+        if (saison === "automne") { var u = f.y / 70 + f.ph; f.x = f.x0 + Math.sin(u) * f.b * 2.4; f.a = f.a0 + Math.cos(u) * 34; }  // la feuille se balance, et penche du côté où elle glisse
+        else if (saison === "ete") { f.x = f.x0 + Math.sin(f.y / 140 + f.ph) * f.b * 1.6; f.a = f.a0 + Math.sin(f.y / 90 + f.ph) * 9; }
+        else { f.a += f.va * d * (saison === "printemps" ? 2.2 : 1); f.x = f.x0 + Math.sin(f.y / 95 + f.ph) * f.b; }
+        var fin = S.sens > 0 ? f.y > bas - 60 : f.y < scrollY - 20 && f.y < 60, but = fin ? 0 : gene(f) ? .13 : .96; f.o += (but - f.o) * Math.min(1, dt * 4.5);
         f.e.style.opacity = f.o.toFixed(3);
         f.e.style.transform = "translate3d(" + (f.x - f.t / 2).toFixed(1) + "px," + (f.y - f.t / 2).toFixed(1) + "px,0) rotate(" + f.a.toFixed(1) + "deg)";
-        if (f.y > bas - 10) retire(f);
+        if (S.sens > 0 ? f.y > bas - 10 : f.y < -f.t || (f.o < .02 && fin) || f.x < -80 || f.x > hall.clientWidth + 80) retire(f);
       });
-      if (encore || reste > 0) requestAnimationFrame(tourne);
+      if (encore || reste > 0) requestAnimationFrame(tourne); else roule = false;
     }
-    function commence() { if (racine.classList.contains("avec-carton")) return setTimeout(commence, 500); mesure(); if (!calme.matches) requestAnimationFrame(tourne); }
+    function relance() { if (!roule && !calme.matches) { roule = true; avant = 0; requestAnimationFrame(tourne); } }
+    // Une averse finie et trois ouvrages défaits : la suivante arrive, à un autre pas
+    var MOTS = { fr: { hiver: "L'hiver est passé par ici", printemps: "Le printemps est passé par ici", ete: "L'été est passé par ici", automne: "L'automne est passé par ici" }, es: { hiver: "El invierno pasó por aquí", printemps: "La primavera pasó por aquí", ete: "El verano pasó por aquí", automne: "El otoño pasó por aquí" }, en: { hiver: "Winter came this way", printemps: "Spring came this way", ete: "Summer came this way", automne: "Autumn came this way" } };
+    function souvenir() {
+      try { localStorage.setItem(cle, "1"); } catch (_) {}
+      if (!pola || pola.querySelector(".trace")) return; var m = document.createElement("span"); m.className = "trace"; m.textContent = MOTS[L][saison]; pola.appendChild(m);
+      setTimeout(function () { m.classList.add("vue"); if (g && g.e.isConnected) devine(g.e); }, 600);
+    }
+    function joue() { defaits++; suite(); }
+    var attente = false;
+    function suite(calme) { // appelé à chaque ouvrage défait, quand l'averse a fini de tomber, et quand le ciel est vide (calme : personne n'a joué, la saison continue quand même)
+      if (attente || reste > 0 || (defaits < 3 && !calme)) return;
+      if (defaits >= 3 && vague % VAGUES.length === VAGUES.length - 1) souvenir(); // une saison vue en entier : une trace douce, jamais une obligation
+      attente = true; defaits = 0; vague++; setTimeout(function () { attente = false; reste = VAGUES[vague % VAGUES.length].n; prochain = 0; relance(); }, 900);
+    }
+    function commence() { if (racine.classList.contains("avec-carton")) return setTimeout(commence, 500); mesure(); relance(); }
     setTimeout(commence, 700);
     addEventListener("resize", function () { setTimeout(mesure, 400); }); addEventListener("load", mesure);
 
-    // Au toucher, le flocon se détricote. Les liens gardent toujours la priorité.
+    // Au toucher, l'ouvrage se détricote. Les liens gardent toujours la priorité.
     function sous(ev) {
       if (ev.target.closest && ev.target.closest("a,button,.langues,.lumiere")) return null;
       var mieux = null, dm = 1e9;
@@ -147,20 +206,20 @@
     }
     var appui = null;
     addEventListener("pointerdown", function (ev) { var f = hall.contains(ev.target) && sous(ev); appui = f ? { f: f, x: ev.clientX, y: ev.clientY } : null; if (f && f.e.classList.contains("accroche")) ev.stopPropagation(); }, true);
-    addEventListener("pointerup", function (ev) { if (appui && Math.hypot(ev.clientX - appui.x, ev.clientY - appui.y) < 14 && vivants.indexOf(appui.f) >= 0) detricote(appui.f); appui = null; }, true);
+    addEventListener("pointerup", function (ev) { if (appui && Math.hypot(ev.clientX - appui.x, ev.clientY - appui.y) < 14 && vivants.indexOf(appui.f) >= 0) { detricote(appui.f); joue(); } appui = null; }, true);
     if (matchMedia("(hover:hover)").matches) hall.addEventListener("pointermove", function (ev) { hall.classList.toggle("sur-flocon", !!sous(ev)); });
 
     function detricote(f) {
-      var r = f.e.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, s = f.t * 70 / 168, a = f.a * Math.PI / 180, vue = images[f.m];
-      retire(f); if (calme.matches || !vue) return;
+      var r = f.e.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, s = f.t * 70 / 168, a = f.a * Math.PI / 180, vue = images[f.m], N0 = fils[f.m];
+      retire(f); if (calme.matches || !vue || !N0) return;
       if (navigator.vibrate) try { navigator.vibrate(8); } catch (_) {}
       var k = Math.min(2, devicePixelRatio || 1), c = toile(innerWidth * k, innerHeight * k), x = c.getContext("2d"); c.className = "brin-libre"; document.body.appendChild(c); x.scale(k, k);
       cx += 4 / 168 * f.t * Math.sin(a); cy -= 4 / 168 * f.t * Math.cos(a);
       var reste = toile(Math.ceil(f.t * k * 1.5)), y = reste.getContext("2d"), dr = f.t * .75;
-      var N0 = fils[f.m], N = N0.map(function (p) { var X = cx + (p[0] * Math.cos(a) - p[1] * Math.sin(a)) * s, Y = cy + (p[0] * Math.sin(a) + p[1] * Math.cos(a)) * s; return [X, Y, X, Y]; });
-      var l = Math.hypot(N[1][0] - N[0][0], N[1][1] - N[0][1]) * 2, n = N.length, t0 = 0, e = Math.max(1.7, f.t * .034);
+      var N = N0.map(function (p) { var X = cx + (p[0] * Math.cos(a) - p[1] * Math.sin(a)) * s, Y = cy + (p[0] * Math.sin(a) + p[1] * Math.cos(a)) * s; return [X, Y, X, Y]; });
+      var l = Math.hypot(N[1][0] - N[0][0], N[1][1] - N[0][1]) * 2, n = N.length, t0 = 0, e = Math.max(1.7, f.t * .034), duree = saison === "hiver" ? 1.25 : 1.6;
       requestAnimationFrame(function va(t) {
-        t0 = t0 || t; var s1 = (t - t0) / 1000, p = Math.min(1, s1 / 1.25), front = Math.floor(n * (1 - p * p * (3 - 2 * p))), i;
+        t0 = t0 || t; var s1 = (t - t0) / 1000, p = Math.min(1, s1 / duree), front = Math.floor(n * (1 - p * p * (3 - 2 * p))), i;
         for (var tour = 0; tour < 2; tour++) {
           for (i = front; i < n; i++) { var q = N[i], vx = (q[0] - q[2]) * .965, vy = (q[1] - q[3]) * .965; q[2] = q[0]; q[3] = q[1]; q[0] += vx + Math.sin(i * .35 + s1 * 5) * .018; q[1] += vy + .085; }
           for (var w = 0; w < 14; w++) for (i = Math.max(1, front); i < n; i++) {
@@ -169,14 +228,14 @@
             if (m < 0) continue; var libre = i - 1 >= front; B[0] -= dx * m * (libre ? .5 : 1); B[1] -= dy * m * (libre ? .5 : 1); if (libre) { A[0] += dx * m * .5; A[1] += dy * m * .5; }
           }
         }
-        x.clearRect(0, 0, innerWidth, innerHeight); 
+        x.clearRect(0, 0, innerWidth, innerHeight);
         if (front > 1) { // ce qui tient encore : l'ouvrage, découpé le long du fil qui reste
           y.setTransform(1, 0, 0, 1, 0, 0); y.globalCompositeOperation = "source-over"; y.clearRect(0, 0, reste.width, reste.height); y.setTransform(k, 0, 0, k, dr * k, dr * k); y.rotate(a);
-          y.lineCap = y.lineJoin = "round"; y.lineWidth = .15 * s; y.beginPath(); for (i = 0; i < front; i++) y[i ? "lineTo" : "moveTo"](N0[i][0] * s, N0[i][1] * s); y.stroke();
+          y.lineCap = y.lineJoin = "round"; y.lineWidth = .17 * s; y.beginPath(); for (i = 0; i < front; i++) y[i ? "lineTo" : "moveTo"](N0[i][0] * s, N0[i][1] * s); y.stroke();
           y.globalCompositeOperation = "source-in"; y.drawImage(vue, -f.t / 2, -f.t * 80 / 168, f.t, f.t); x.shadowColor = "rgba(28,12,36,.45)"; x.shadowBlur = 3 * k; x.shadowOffsetY = 3 * k; x.drawImage(reste, cx - dr, cy - dr, dr * 2, dr * 2); x.shadowColor = "transparent";
         }
-        x.globalAlpha = Math.max(0, Math.min(1, (2.5 - s1) / .7)); brin(x, N, Math.max(0, front - 1), e, k); x.globalAlpha = 1;
-        if (s1 < 2.5) requestAnimationFrame(va); else c.remove();
+        x.globalAlpha = Math.max(0, Math.min(1, (duree + 1.25 - s1) / .7)); brin(x, N, Math.max(0, front - 1), e, k, FILS[f.m] || S.fil); x.globalAlpha = 1;
+        if (s1 < duree + 1.25) requestAnimationFrame(va); else c.remove();
       });
     }
   }
@@ -400,5 +459,5 @@
   }
 
   if (raisins) lesRaisins();
-  if (neige) laNeige();
+  laSaison(); // toute l'année : la saison du moment
 })();
