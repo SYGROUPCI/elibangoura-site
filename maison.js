@@ -187,7 +187,8 @@
   // et noue les mondes un par un (on découvre le dessin de haut en bas).
   function devide() {
     if (mode !== "tel") { svg.style.clipPath = ""; mondes.forEach(function (m) { m.classList.remove("pas-noue"); }); return; }
-    var H = hauteurVue(), haut = parseFloat(hall.style.getPropertyValue("--bas-photo")) || H * 0.6, fin = finHall || 2 * H;
+    var H = hauteurVue(), haut = (parseFloat(hall.style.getPropertyValue("--bas-photo")) || H * 0.6) - 100, fin = finHall || 2 * H;
+    // Le bout du fil attend 100 px derrière la photo : même quand elle se balance fort, on ne le voit pas coupé
     var p = calme.matches ? 1 : Math.max(0, Math.min(1, window.scrollY / ((fin - H) * 0.92)));
     var y = haut + p * (fin + 40 - haut);
     svg.style.clipPath = "inset(0 0 " + Math.max(0, hall.clientHeight - y).toFixed(0) + "px 0)";

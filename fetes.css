@@ -1,0 +1,74 @@
+/* elibangoura.com · Les fêtes dans le hall (fetes.js) */
+
+/* ---------- La neige en laine : derrière les fils, jamais devant un texte ---------- */
+.neige{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.flocon{position:absolute;left:0;top:0;display:block;background:center/contain no-repeat;pointer-events:none;will-change:transform}
+.flocon.pose{top:auto;will-change:auto;filter:drop-shadow(0 2px 2px rgba(28,12,36,.35))}
+.flocon.accroche{left:auto;top:-5%;right:-7%;transform:rotate(14deg);z-index:4;will-change:auto;filter:drop-shadow(0 3px 3px rgba(28,12,36,.45))}
+.hall.sur-flocon{cursor:pointer}
+.brin-libre{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
+
+/* ---------- La grappe, dans le hall ---------- */
+.grappe{position:absolute;z-index:3;right:calc(46px + env(safe-area-inset-right));bottom:calc(66px + env(safe-area-inset-bottom));width:150px;padding:0;border:0;background:none;color:var(--ivoire);font:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.grappe img{display:block;width:132px;height:132px;filter:drop-shadow(0 7px 8px rgba(24,10,30,.42));margin:0 auto;transform-origin:50% 4%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.grappe .quand{display:block;margin-top:8px;font-family:"Instrument Serif",serif;font-style:italic;font-size:18px;line-height:1.2;font-variant-numeric:tabular-nums}
+@media (hover:hover){.grappe:hover img{transform:rotate(-4deg)}}
+.grappe:active img{transform:scale(.96)}
+.grappe:focus-visible{outline:1px solid var(--or);outline-offset:4px}
+.grappe.minuit img{animation:grappe-sonne 1.1s ease-in-out 3}
+@keyframes grappe-sonne{25%{transform:rotate(7deg)}75%{transform:rotate(-7deg)}}
+.js[data-mode="tel"] .grappe{right:-10px;bottom:34px;width:min(122px,calc(100vw - 254px))}
+.js[data-mode="tel"] .grappe img{width:min(112px,100%);height:auto;aspect-ratio:1}
+.js[data-mode="tel"] .grappe .quand{font-size:17px;margin-top:4px}
+.avec-carton :is(.grappe,.neige,.flocon){opacity:0}
+
+/* ---------- La scène de minuit ---------- */
+.raisins{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;overflow:hidden auto;color:#f3ece2;
+  background-color:#120a19;background-image:var(--grain),var(--velours),radial-gradient(60% 46% at 50% 44%,rgba(255,226,160,.17),rgba(255,226,160,0)),radial-gradient(120% 90% at 50% 30%,#2a1638 0%,#170c20 55%,#0b0610 100%)}
+.raisins::backdrop{background:#120a19}
+.raisins [hidden]{display:none!important}
+.raisins[open]{animation:raisins-entre .5s ease both}
+@keyframes raisins-entre{from{opacity:0}}
+.r-corps,.r-fin{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6svh,28px);text-align:center;
+  padding:calc(24px + env(safe-area-inset-top)) calc(22px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(22px + env(safe-area-inset-left))}
+.raisins h2,.r-an{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(40px,10.5vw,76px);line-height:1}
+.r-dit{margin:12px auto 0;max-width:38ch;min-height:3.1em;font-size:15px;line-height:1.55;color:#d8c9e2;text-wrap:balance}
+.r-grappe{position:relative;width:min(86vw,50svh,480px);aspect-ratio:1;flex:none}
+.r-bois{pointer-events:none;position:absolute;inset:0;width:100%;height:100%}
+.r-onde{position:absolute;inset:4%;border:1px solid #ead3a0;border-radius:50%;opacity:0;pointer-events:none}
+.r-onde.va{animation:r-onde 1.9s cubic-bezier(.15,.6,.3,1) 1}
+@keyframes r-onde{0%{opacity:.75;transform:scale(.5)}100%{opacity:0;transform:scale(1.75)}}
+.grain-r{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;min-width:44px;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.grain-r canvas{display:block;width:100%;height:100%}
+.r-grappe>*{transition:opacity .4s}.r-grappe.attend :is(.grain-r,.r-bois){opacity:0}
+.grain-r:focus{outline:0}
+.r-anneau{position:absolute;z-index:30;transform:translate(-50%,-50%);aspect-ratio:1;border:1.5px solid #ead3a0;border-radius:50%;opacity:0;pointer-events:none}
+.clavier .r-grappe:has(.grain-r:focus) .r-anneau{opacity:1}
+.grain-r.mange{visibility:hidden;transition:visibility 0s .11s;pointer-events:none}
+.r-compte{font-family:"Instrument Serif",serif;font-style:italic;font-size:30px;line-height:1.1;color:#ead3a0;font-variant-numeric:tabular-nums}
+.r-boutons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.raisins .r-retour{font:inherit;font-size:14px;min-height:44px;padding:12px 18px;color:#f3ece2;background:none;border:1px solid rgba(201,168,106,.55);border-radius:2px;cursor:pointer}
+@media (hover:hover){.raisins .r-retour:hover{color:#ead3a0;border-color:#ead3a0}}
+.raisins .r-retour:active{background:rgba(201,168,106,.14)}
+.raisins .r-retour:focus-visible{outline:1px solid #ead3a0;outline-offset:4px}
+:is(.r-or,.r-jus){z-index:50;position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.r-an{font-size:clamp(60px,17vw,150px);line-height:.95;color:#ead3a0;text-wrap:balance}
+.r-voeu{max-width:34ch;font-size:16px;line-height:1.6;text-wrap:balance}
+.r-autres{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;font-family:"Instrument Serif",serif;font-style:italic;font-size:26px;color:#d8c9e2}
+.r-fin{position:relative;z-index:2}
+.r-fin>*{animation:r-monte .9s cubic-bezier(.2,.7,.2,1) both}
+.r-fin>:nth-child(1){animation-delay:.35s}.r-fin>:nth-child(2){animation-delay:.8s}.r-fin>:nth-child(3){animation-delay:1.15s}.r-fin>:nth-child(4){animation-delay:1.5s}
+.r-fin.vite>*{animation-delay:0s}
+@keyframes r-monte{from{opacity:0;transform:translateY(16px)}}
+
+@media (max-height:639px) and (max-width:559px){.r-grappe{width:min(86vw,37svh)}.r-corps{gap:10px;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}.r-boutons{margin-top:10px}}
+
+/* Téléphone couché, écran bas : la grappe à gauche, les mots à droite */
+@media (max-height:559px) and (min-width:560px){
+  .r-corps{display:grid;grid-template-columns:auto minmax(240px,340px);grid-template-rows:1fr 1fr;justify-content:center;gap:8px 40px}
+  .r-grappe{grid-row:1/3;grid-column:1;width:min(44vw,82svh)}.r-tete{grid-column:2;align-self:end}.r-pied{grid-column:2;align-self:start}
+  .raisins h2{font-size:38px}.r-dit{font-size:14px;margin-top:8px}.r-an{font-size:64px}
+  .grappe{width:118px;right:calc(30px + env(safe-area-inset-right));bottom:20px}.grappe img{width:84px;height:84px}.grappe .quand{font-size:15px;margin-top:4px}
+  .js[data-mode="tel"] .grappe{right:clamp(0px,calc((100vw - 667px)*.2),24px);bottom:158px;width:122px}.js[data-mode="tel"] .grappe img{width:112px}
+}
+@media (prefers-reduced-motion:reduce){.raisins[open],.r-fin>*,.r-onde.va,.grappe.minuit img{animation:none}.grappe img,.r-grappe>*{transition:none}}
