@@ -229,7 +229,8 @@ body:has(#pieces) footer{color:#c9d6c5}
 :is(.langues,.fil-voyage){--laine:#5b2a86;--clair:#a77fd0;--creux:#2a0f42;--duvet:#8d5bb8}
 :is(.langues,.fil-voyage)[data-l="es"]{--laine:#97213f;--clair:#d9607c;--creux:#4f0c1f;--duvet:#cf6a83}
 :is(.langues,.fil-voyage)[data-l="en"]{--laine:#2f4a7a;--clair:#7f9dd1;--creux:#142544;--duvet:#6d8bc0}
-.langues{position:relative;display:flex;flex:none;width:138px;height:52px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+:is(.langues,.fil-voyage)[data-l="sus"]{--laine:#1f6b4a;--clair:#6cc39a;--creux:#0b3322;--duvet:#58a883}
+.langues{position:relative;display:flex;flex:none;width:184px;height:52px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .langues a{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;width:46px;height:44px;font:14px "DM Mono",ui-monospace,monospace;text-decoration:none;color:inherit;-webkit-user-drag:none;transition:color .15s}
 .langues a[aria-current]{cursor:default}
 .langues a.dessus-laine,.langues:not(.vivant) a[aria-current]{color:#fffaf0}
@@ -270,7 +271,7 @@ html:not(.js) .hall>.langues{position:relative;right:auto;top:auto;margin:18px a
 @media (max-height:680px){.seuil-carton .langues{position:absolute;margin:0;right:calc(20px + env(safe-area-inset-right));top:calc(16px + env(safe-area-inset-top))}}
 /* Ordinateur : le fil pend du bord de l'écran, la pelote y descend */
 @media (min-width:1200px) and (min-height:700px){
-  :is(body,.hall)>.langues{flex-direction:column;width:52px;height:138px;top:52px;right:44px;touch-action:none}
+  :is(body,.hall)>.langues{flex-direction:column;width:52px;height:184px;top:52px;right:44px;touch-action:none}
   :is(body,.hall)>.langues a{width:44px;height:46px}
   :is(body,.hall)>.langues .pelote{left:5px;top:6px;transform:translateY(calc(var(--k) * 46px)) rotate(var(--tour,0deg))}
 }

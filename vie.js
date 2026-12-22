@@ -12,20 +12,21 @@
   // Lever et coucher du soleil à Logroño, heure locale, mois par mois (à la demi-heure près, ça suffit)
   var SOLEIL = [[8.8, 18.1], [8.4, 18.75], [7.9, 19.6], [8.0, 20.85], [7.35, 21.35], [7.0, 21.75],
                 [7.25, 21.7], [7.75, 21.15], [8.25, 20.35], [8.5, 19.2], [8.3, 18.0], [8.75, 17.85]];
-  var LANGUE = { es: 1, en: 1 }[racine.lang] ? racine.lang : "fr";
+  var LANGUE = { es: 1, en: 1, sus: 1 }[racine.lang] ? racine.lang : "fr";
   var PHRASE = {
     fr: { aube: "le jour se lève", jour: "portes ouvertes", doree: "l'heure dorée", nuit: "la Maison veille" },
     es: { aube: "amanece", jour: "puertas abiertas", doree: "la hora dorada", nuit: "la Maison vela" },
-    en: { aube: "the day is breaking", jour: "doors open", doree: "golden hour", nuit: "the Maison keeps watch" }
+    en: { aube: "the day is breaking", jour: "doors open", doree: "golden hour", nuit: "the Maison keeps watch" },
+    sus: { aube: "kuye iba", jour: "dɛe rabixi", doree: "nunmare xɛma", nuit: "Banxi a kɔɛ" }
   }[LANGUE];
   var forcee = null, essai = (location.search.match(/[?&]lumiere=(aube|jour|doree|nuit)/) || [])[1]; // ?lumiere=doree pour essayer
   var ligne = document.getElementById("heure");
 
   function maintenantLogrono() {
     var p = {};
-    new Intl.DateTimeFormat({ fr: "fr-FR", es: "es-ES", en: "en-GB" }[LANGUE], { timeZone: "Europe/Madrid", weekday: "long", hour: "2-digit", minute: "2-digit", month: "numeric", hourCycle: "h23" })
+    new Intl.DateTimeFormat({ fr: "fr-FR", es: "es-ES", en: "en-GB", sus: "en-GB" }[LANGUE], { timeZone: "Europe/Madrid", weekday: "long", hour: "2-digit", minute: "2-digit", month: "numeric", hourCycle: "h23" })
       .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-    return { jour: p.weekday, h: +p.hour + (+p.minute) / 60, mois: +p.month - 1 };
+    return { jour: LANGUE === "sus" ? { Monday: "Tɛnɛn", Tuesday: "Talata", Wednesday: "Arabaa", Thursday: "Alamisa", Friday: "Arijuma", Saturday: "Sibiti", Sunday: "Lahadi" }[p.weekday] : p.weekday, h: +p.hour + (+p.minute) / 60, mois: +p.month - 1 };
   }
   function lumiere() {
     var t = maintenantLogrono(), h = forcee == null ? t.h : forcee, s = SOLEIL[t.mois], moment;
@@ -37,7 +38,7 @@
     ombre(h, s);
     var hh = Math.floor(h), mm = Math.floor((h - hh) * 60);
     var deux = (mm < 10 ? "0" : "") + mm, debut = t.jour.charAt(0).toUpperCase() + t.jour.slice(1) + ", ";
-    ligne.innerHTML = debut + { fr: hh + " h " + deux + " à Logroño : ", es: hh + ":" + deux + " en Logroño: ", en: hh + ":" + deux + " in Logroño: " }[LANGUE] + "<em>" + PHRASE[moment] + "</em>";
+    ligne.innerHTML = debut + { fr: hh + " h " + deux + " à Logroño : ", es: hh + ":" + deux + " en Logroño: ", en: hh + ":" + deux + " in Logroño: ", sus: hh + ":" + deux + " Logroño: " }[LANGUE] + "<em>" + PHRASE[moment] + "</em>";
     ligne.classList.add("vue");
   }
   // L'ombre du polaroid suit le soleil : longue le matin et le soir, courte à midi, simple veilleuse la nuit
@@ -208,7 +209,7 @@
     if (!k) return;
     var mot = document.createElement("span");
     mot.className = "neuf-mot";
-    mot.textContent = { es: "nuevo", en: "new" }[document.documentElement.lang] || "nouveau";
+    mot.textContent = { es: "nuevo", en: "new", sus: "nɛnɛ" }[document.documentElement.lang] || "nouveau";
     k.appendChild(mot);
     m.classList.add("neuf");
     m.addEventListener("click", function () { try { localStorage.setItem(cle, date); } catch (_) {} });
