@@ -265,6 +265,7 @@
     document.getElementById("portail-p").textContent = m.dataset.p || "";
     document.getElementById("portail-etat").textContent = (futur ? { es: "Pronto", en: "Soon", sus: "A mu buma" } : { es: "Entrando…", en: "Stepping in…", sus: "Wo so…" })[document.documentElement.lang] || (futur ? "Bientôt" : "Entrée…");
     portail.classList.toggle("depart", !futur);
+    document.dispatchEvent(new CustomEvent("eli-porte", { detail: { futur: futur } })); // porte.js : le son de la porte
     fils[i].cible = 1;
     if (!futur) try { localStorage.setItem("eli-brin", JSON.stringify({ h: m.getAttribute("href"), t: Date.now() })); } catch (e) {}
     portail.setAttribute("aria-hidden", "false");

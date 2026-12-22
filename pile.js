@@ -17,7 +17,7 @@
 
   [].forEach.call(document.querySelectorAll(".pile"), function (pile) {
     var rayon = pile.querySelector(".rayon"), places = [].slice.call(rayon.children), ou = pile.querySelector(".ou span");
-    var boutons = [].slice.call(pile.querySelectorAll(".tourne button")), ici = 0, prevu = 0, parti = false;
+    var livres = [].slice.call(pile.querySelectorAll(".reliure")), boutons = [].slice.call(pile.querySelectorAll(".tourne button")), ici = 0, prevu = 0, parti = false;
     pile.classList.add("vit");
     function marque() { var l = lus(); places.forEach(function (p) { var a = p.firstElementChild; p.querySelector(".signet").hidden = l.indexOf(a.getAttribute("data-id")) < 0; }); }
 
@@ -30,6 +30,7 @@
         p.style.setProperty("--e", e.toFixed(3)); p.style.setProperty("--a", Math.min(1, Math.abs(e)).toFixed(3));
         p.style.setProperty("--rang", Math.min(9, Math.abs(i - ici))); p.classList.toggle("ici", i === ici);
       });
+      livres.forEach(function (a, i) { a.classList.toggle("sorti", i === ici); if (i === ici) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
       if (ou) ou.textContent = ici + 1;
       if (boutons.length) { boutons[0].disabled = ici === 0; boutons[1].disabled = ici === places.length - 1; }
     }
@@ -67,6 +68,14 @@
         e.preventDefault(); parti = true; var a = p.firstElementChild;
         rayon.classList.add("ouvre"); a.classList.add("ouvert");
         setTimeout(function () { location.href = a.href; }, 520);
+      });
+    });
+    /* L'étagère : toucher une tranche amène ce carnet devant ; la toucher encore l'ouvre */
+    livres.forEach(function (a, i) {
+      a.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button || i === ici) return;
+        e.preventDefault(); va(i);
+        if (rayon.getBoundingClientRect().top < 0) rayon.scrollIntoView({ block: "start", behavior: calme.matches ? "auto" : "smooth" });
       });
     });
     addEventListener("pageshow", function (e) { marque(); if (e.persisted) { parti = false; rayon.classList.remove("ouvre"); places.forEach(function (p) { p.firstElementChild.classList.remove("ouvert"); }); } });

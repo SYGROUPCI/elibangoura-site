@@ -119,7 +119,7 @@
     hall.insertBefore(couche, hall.firstChild);
     var tel = innerWidth < 600, vivants = [];
     function objet(t, n) {
-      var e = document.createElement("i"); e.className = "flocon"; e.style.width = e.style.height = t + "px"; e.style.backgroundImage = "url(" + rep + n + ((devicePixelRatio || 1) * t > 110 ? "" : "-p") + ".webp)";
+      var e = document.createElement("i"); e.className = "flocon"; e.style.width = e.style.height = t + "px"; e.style.backgroundImage = "url(" + rep + n + ((devicePixelRatio || 1) * t > 90 || window.ebFin ? "" : "-p") + ".webp)";
       var f = { e: e, t: t, m: n, x: 0, y: 0, a: saison === "automne" || saison === "ete" ? (R() - .5) * 50 : R() * 360 }; f.a0 = f.a; vivants.push(f); return f;
     }
     function retire(f) { f.e.remove(); var i = vivants.indexOf(f); if (i >= 0) vivants.splice(i, 1); if (reste === 0 && !vivants.some(function (v) { return !v.pose; })) suite(true); }

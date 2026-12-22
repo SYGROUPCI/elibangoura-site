@@ -38,7 +38,10 @@
     ombre(h, s);
     var hh = Math.floor(h), mm = Math.floor((h - hh) * 60);
     var deux = (mm < 10 ? "0" : "") + mm, debut = t.jour.charAt(0).toUpperCase() + t.jour.slice(1) + ", ";
-    ligne.innerHTML = debut + { fr: hh + " h " + deux + " à Logroño : ", es: hh + ":" + deux + " en Logroño: ", en: hh + ":" + deux + " in Logroño: ", sus: hh + ":" + deux + " Logroño: " }[LANGUE] + "<em>" + PHRASE[moment] + (MOT && MOT[CIEL] ? ", " + MOT[CIEL] : "") + "</em>";
+    var tete = debut + { fr: hh + " h " + deux + " à Logroño : ", es: hh + ":" + deux + " en Logroño: ", en: hh + ":" + deux + " in Logroño: ", sus: hh + ":" + deux + " Logroño: " }[LANGUE], ciel = MOT && MOT[CIEL];
+    ligne.innerHTML = tete + "<em>" + PHRASE[moment] + (ciel ? ", " + ciel : "") + "</em>";
+    // Petit téléphone : si la phrase dépasse, on ne garde que le temps qu'il fait
+    if (ciel) { var place = document.createRange(); place.selectNodeContents(ligne); place = place.getBoundingClientRect(); if (place.left < 6 || place.right > racine.clientWidth - 6) ligne.innerHTML = tete + "<em>" + ciel + "</em>"; }
     ligne.classList.add("vue");
   }
   // L'ombre du polaroid suit le soleil : longue le matin et le soir, courte à midi, simple veilleuse la nuit
@@ -54,6 +57,7 @@
   if (essai) { var s0 = SOLEIL[maintenantLogrono().mois]; forcee = { aube: s0[0] + 0.3, jour: (s0[0] + s0[1]) / 2, doree: s0[1] - 0.6, nuit: 23.4 }[essai]; }
   lumiere();
   setInterval(lumiere, 30000);
+  addEventListener("resize", lumiere); if (document.fonts && document.fonts.ready) document.fonts.ready.then(lumiere);
 
   /* ---------- 2. Le polaroid suspendu ---------- */
   var lustre = document.createElement("span");
@@ -215,7 +219,7 @@
       gouttes.push(g);
     }
     function dessine() {
-      var w = pic.clientWidth, h = pic.clientHeight, d = Math.min(2, window.devicePixelRatio || 1);
+      var w = pic.clientWidth, h = pic.clientHeight, d = Math.min(3, window.devicePixelRatio || 1);
       if (!w || !img.naturalWidth) return;
       cv.width = Math.round(w * d); cv.height = Math.round(h * d);
       var x = cv.getContext("2d"); x.scale(d, d);
@@ -257,7 +261,7 @@
     var cv = document.createElement("canvas"), A, pince = pola.querySelector(".pince");
     cv.className = "neige-pola"; cv.setAttribute("aria-hidden", "true"); pola.appendChild(cv);
     function dessine() {
-      var w = pola.clientWidth, h = pola.clientHeight, d = Math.min(2, window.devicePixelRatio || 1), H = Math.max(7, w * 0.055), m = H * 2;
+      var w = pola.clientWidth, h = pola.clientHeight, d = Math.min(3, window.devicePixelRatio || 1), H = Math.max(7, w * 0.055), m = H * 2;
       if (!w) return;
       A = alea(6121);
       cv.style.top = -m + "px"; cv.style.height = (h + m) + "px";

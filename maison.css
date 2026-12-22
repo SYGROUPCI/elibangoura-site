@@ -136,7 +136,7 @@ a{color:inherit}
 .seuil,.bio,.suivre,.titre-mondes,.cran{display:none}
 html.js[data-mode="tel"]{scroll-snap-type:y mandatory}
 html.js[data-mode="tel"] body{overflow:visible}
-.js[data-mode="tel"] .hall{position:relative;inset:auto;height:200svh;min-height:0;padding:0}
+.js[data-mode="tel"] .hall{position:relative;inset:auto;height:200svh;min-height:0;padding:0;overflow-x:clip}
 .js[data-mode="tel"] .coeur{width:min(54vw,230px);top:max(42svh,calc(99px + env(safe-area-inset-top) + min(54vw,230px) * .96))}
 .js[data-mode="tel"] .cran{display:block;position:absolute;left:0;width:1px;height:100svh;scroll-snap-align:start}
 .js[data-mode="tel"] .cran-1{top:0}
@@ -379,3 +379,58 @@ main.hall .marque p.retour.vue{opacity:.95}
 @media (prefers-reduced-motion:reduce){.retour{transition:none}}
 /* Fenêtre d'ordinateur basse : pas de place pour le mot sans serrer les mondes, on le garde pour une prochaine fois */
 @media (min-width:700px) and (max-height:680px){main.hall .marque p.retour{display:none}}
+
+/* ---------- La lampe du soir (22/12/2026) : rendue en 3D (maquettes/lampe-3d), voir lampe.js ----------
+   --l : largeur de l'abat-jour ; l'image fait 96 x 170, le bord avant du galon est à 155 */
+.lampe{--l:96px;--tire:0px;position:absolute;z-index:3;left:calc(190px + env(safe-area-inset-left));top:0;width:var(--l);height:calc(var(--l)*2.15);padding:0;border:0;background:none;cursor:pointer;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.lampe:focus-visible{outline:2px solid #e5c98f;outline-offset:-2px;border-radius:12px}
+.lampe .corps{position:absolute;inset:0;transform-origin:50% 0;pointer-events:none}
+.lampe i{position:absolute;left:0;top:0;width:100%;height:calc(var(--l)*1.7708);background:url(lampe/eteinte.webp) 50% 100%/100% auto no-repeat}
+.lampe .allumee{background-image:url(lampe/allumee.webp);opacity:0;transition:opacity .35s ease}
+.lampe[aria-pressed="true"] .allumee{opacity:1}
+.lampe .chaine{left:60%;top:calc(var(--l)*1.625);width:calc(var(--l)*.1875);height:calc(var(--l)*.6);overflow:hidden;background:none}
+.lampe .chaine::before{content:"";position:absolute;left:0;bottom:calc(var(--l)*.12);width:100%;height:calc(var(--l)*.896);background:url(lampe/chaine.webp) 0 0/100% 100% no-repeat;transform:translateY(var(--tire));transition:transform .28s cubic-bezier(.3,1.7,.5,1)}
+.lampe.tenue .chaine::before{transition:none}
+.halo-lampe{position:absolute;z-index:0;pointer-events:none;left:calc(238px + env(safe-area-inset-left));top:150px;width:620px;height:620px;margin:-310px;border-radius:50%;opacity:0;transition:opacity .9s ease;
+  background:radial-gradient(closest-side,rgba(255,190,104,.30) 0%,rgba(255,176,88,.15) 32%,rgba(255,168,80,.05) 66%,rgba(255,168,80,0) 100%)}
+.lampe-allumee .halo-lampe{opacity:1}
+.lampe.hesite .allumee{animation:lampe-hesite .62s linear}
+.lampe.balance .corps{animation:lampe-balance 2.6s ease-out}
+@keyframes lampe-hesite{0%{opacity:0}12%{opacity:.85}22%{opacity:.12}40%{opacity:.18}52%{opacity:.95}64%{opacity:.55}100%{opacity:1}}
+@keyframes lampe-balance{0%{transform:rotate(0)}14%{transform:rotate(1.5deg)}34%{transform:rotate(-1.1deg)}54%{transform:rotate(.7deg)}74%{transform:rotate(-.35deg)}100%{transform:rotate(0)}}
+.seuil .lampe{--l:74px;z-index:1;left:auto;right:0;top:auto;bottom:-58px;height:calc(var(--l)*1.72)}
+.seuil .lampe i:not(.chaine){top:auto;bottom:calc(var(--l)*.42);height:calc(var(--l)*1.27)}
+.seuil .lampe .chaine{top:auto;bottom:0;height:calc(var(--l)*.565)}
+.seuil .lampe .corps::before{content:"";position:absolute;z-index:1;left:50%;top:0;width:10px;height:10px;margin:-2px -5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3cf 0%,#dcb873 34%,#94692f 72%,#5b3c17 100%);box-shadow:0 2px 3px rgba(0,0,0,.45)}
+/* le halo s'arrête au bord de l'écran : sinon la page s'élargit */
+.seuil .halo-lampe{--c:63px;z-index:-1;left:auto;right:-26px;top:auto;bottom:-210px;width:calc(210px + var(--c));height:420px;margin:0;border-radius:0;
+  background:radial-gradient(circle 210px at calc(100% - var(--c)) 50%,rgba(255,190,104,.30) 0%,rgba(255,176,88,.15) 32%,rgba(255,168,80,.05) 66%,rgba(255,168,80,0) 100%)}
+@media (max-width:374px){.seuil .lampe{--l:62px;bottom:-60px}.seuil .halo-lampe{--c:57px}}
+@media (min-width:600px) and (max-width:1000px) and (min-height:560px){
+  .hall>.lampe{--l:62px;left:calc(176px + env(safe-area-inset-left));top:calc(116px + env(safe-area-inset-top));height:calc(var(--l)*1.72)}
+  .hall>.lampe i:not(.chaine){top:auto;bottom:calc(var(--l)*.42);height:calc(var(--l)*1.27)}
+  .hall>.lampe .chaine{top:auto;bottom:0;height:calc(var(--l)*.565)}
+  .hall>.lampe .corps::before{content:"";position:absolute;z-index:1;left:50%;top:0;width:10px;height:10px;margin:-2px -5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3cf 0%,#dcb873 34%,#94692f 72%,#5b3c17 100%);box-shadow:0 2px 3px rgba(0,0,0,.45)}
+  .hall>.halo-lampe{left:calc(207px + env(safe-area-inset-left));top:200px;width:420px;height:420px;margin:-210px}}
+@media (min-width:600px) and (max-width:720px) and (min-height:560px),(min-width:600px) and (max-width:1000px) and (min-height:560px) and (max-height:720px){.hall>.lampe{left:calc(40px + env(safe-area-inset-left));top:68%}.hall>.halo-lampe{left:calc(71px + env(safe-area-inset-left));top:calc(68% + 84px)}}
+@media (min-width:1001px) and (max-height:690px){.hall>.lampe{top:-46px}.hall>.halo-lampe{top:104px}}
+/* à 600 px de large, la pelote des langues et le lien de l'écharpe touchaient leurs voisins */
+@media (min-width:600px) and (max-width:680px) and (min-height:560px){.hall>.langues{margin-top:16px}.hall>.pied{margin-left:-20px}}
+@media (min-width:2300px) and (min-height:1150px){.lampe{--l:144px;left:275px}.halo-lampe{left:347px;top:225px;width:930px;height:930px;margin:-465px}}
+@media (prefers-reduced-motion:reduce){.lampe .allumee,.lampe .chaine::before,.halo-lampe{transition:none}}
+
+/* Les pelotes du hall : de la vraie laine (3D, maquettes/pelotes-3d) au bout de chaque fil. Le nœud garde sa taille, les fils visent toujours son centre.
+   Elles respirent à peine, chacune à son rythme ; immobiles si le visiteur a réduit les animations. */
+.js .monde{z-index:1}
+.monde .noeud{position:relative}
+.monde.ouvert .noeud,.hall[data-saison]:not([data-saison="hiver"]) .monde.ouvert .noeud{background:none;box-shadow:2px 5px 6px rgba(0,0,0,.5)}
+.monde.futur .noeud{background:none;box-shadow:1px 4px 5px rgba(0,0,0,.45)}
+.monde .noeud::before{content:"";position:absolute;inset:-4.4px;background:url(pelotes/hiver.webp) center/100% 100% no-repeat;animation:respire 6.4s ease-in-out calc(var(--i,0)*-1.7s) infinite}
+.hall[data-saison="printemps"] .monde.ouvert .noeud::before{background-image:url(pelotes/printemps.webp)}
+.hall[data-saison="ete"] .monde.ouvert .noeud::before{background-image:url(pelotes/ete.webp)}
+.hall[data-saison="automne"] .monde.ouvert .noeud::before{background-image:url(pelotes/automne.webp)}
+.monde.futur .noeud::before,.hall[data-saison] .monde.futur .noeud::before{inset:-3.1px;background-image:url(pelotes/futur.webp)}
+.monde.neuf .noeud::after{inset:-3px}
+@keyframes respire{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.monde .noeud::before{animation:none}}

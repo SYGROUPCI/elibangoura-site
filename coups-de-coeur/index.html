@@ -31,24 +31,8 @@ a{color:inherit}
 h1{margin-top:34px;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(56px,16vw,108px);line-height:.88}
 .intro{margin-top:18px;color:#e3b9c1}
 
-/* Le cabinet : au défilement, les tiroirs s'ouvrent un à un */
-.cabinet-defile{position:relative;height:260svh}
-.scene{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.cabinet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(86vw,380px);padding:12px;list-style:none;
-  background:linear-gradient(#5a3a22,#3e2716);border-radius:4px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),inset 0 0 0 2px rgba(0,0,0,.3);perspective:600px}
-.tiroir{position:relative;aspect-ratio:1/1;border-radius:2px;background:#2a170b}
-.tiroir .fond{position:absolute;inset:6px;padding-top:8%;display:flex;flex-direction:column;align-items:center;text-align:center;font-family:"Reenie Beanie",cursive;font-size:19px;line-height:1}
-.tiroir .fond small{margin-top:4px;font-family:"DM Mono",monospace;font-size:12px;line-height:1.2}
-.tiroir .facade{position:absolute;inset:0;border-radius:2px;background:linear-gradient(#a7764a,#7d5432);display:flex;align-items:center;justify-content:center;
-  transform:translateZ(calc(var(--o,0) * 40px)) translateY(calc(var(--o,0) * 62%));
-  box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.12),0 calc(var(--o,0) * 14px) calc(var(--o,0) * 18px) rgba(0,0,0,.55)}
-.tiroir .facade::after{content:"";width:26%;height:7px;border-radius:4px;background:linear-gradient(#e2c08a,#8e6232);box-shadow:0 2px 3px rgba(0,0,0,.5)}
-.tiroir .facade small{position:absolute;top:12%;font-size:12px;color:rgba(255,240,220,.65)}
 footer{padding:40px 22px calc(50px + env(safe-area-inset-bottom));text-align:center;color:#e3b9c1}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.tiroir .facade{transform:translateY(62%)}}
-
-/* Un mot long tient dans son tiroir : la taille s'adapte, sur deux lignes au plus, et « à venir » reste visible */
-.tiroir .fond{font-size:clamp(14px,4.2vw,19px);line-height:.95;text-wrap:balance;overflow:hidden}.tiroir .fond small{flex:none}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 </style>
 <link rel="stylesheet" href="../matieres.css">
 </head>
@@ -57,41 +41,32 @@ footer{padding:40px 22px calc(50px + env(safe-area-inset-bottom));text-align:cen
 <header class="haut">
   <a class="retour" href="../">← Revenir au hall</a>
   <h1>Coups de cœur</h1>
-  <p class="intro">Ce qui m'a plu en chemin, gardé pour plus tard. Faites défiler : les tiroirs s'ouvrent.</p>
+  <p class="intro">Ce qui m'a plu en chemin, gardé pour plus tard. Faites glisser les photos, une à une.</p>
 </header>
 
 <!--
-  LES TIROIRS (neuf au plus)
-  Dans chaque <li> : le mot écrit à la main, puis en petit ce que c'est (un titre, un lieu, un nom).
+  LE PAQUET (neuf photos au plus)
+  Des photos instantanées en pile : on fait glisser celle du dessus, elle passe sous le paquet. Tant que rien n'est publié, le film est encore noir.
 -->
-<section class="cabinet-defile" data-scrub>
-  <div class="scene">
-    <ol class="cabinet">
-      <li class="tiroir"><div class="fond">un livre<small>à venir</small></div><div class="facade"><small>N° 1</small></div></li>
-      <li class="tiroir"><div class="fond">une chanson<small>à venir</small></div><div class="facade"><small>N° 2</small></div></li>
-      <li class="tiroir"><div class="fond">un lieu<small>à venir</small></div><div class="facade"><small>N° 3</small></div></li>
-      <li class="tiroir"><div class="fond">un tissu<small>à venir</small></div><div class="facade"><small>N° 4</small></div></li>
-      <li class="tiroir"><div class="fond">une recette<small>à venir</small></div><div class="facade"><small>N° 5</small></div></li>
-      <li class="tiroir"><div class="fond">un film<small>à venir</small></div><div class="facade"><small>N° 6</small></div></li>
-      <li class="tiroir"><div class="fond">un mot espagnol<small>à venir</small></div><div class="facade"><small>N° 7</small></div></li>
-      <li class="tiroir"><div class="fond">une couleur<small>à venir</small></div><div class="facade"><small>N° 8</small></div></li>
-      <li class="tiroir"><div class="fond">une rencontre<small>à venir</small></div><div class="facade"><small>N° 9</small></div></li>
-    </ol>
-  </div>
+<section class="paquet-bloc" aria-label="Le paquet de photos">
+  <ol class="paquet">
+    <li class="instant"><div class="film"></div><p class="ecrit"><b>un livre</b><small>à venir</small></p></li>
+    <li class="instant"><div class="film"></div><p class="ecrit"><b>une chanson</b><small>à venir</small></p></li>
+    <li class="instant"><div class="film"></div><p class="ecrit"><b>un lieu</b><small>à venir</small></p></li>
+    <li class="instant"><div class="film"></div><p class="ecrit"><b>un tissu</b><small>à venir</small></p></li>
+    <li class="instant"><div class="film"></div><p class="ecrit"><b>une recette</b><small>à venir</small></p></li>
+    <li class="instant"><div class="film"></div><p class="ecrit"><b>un film</b><small>à venir</small></p></li>
+    <li class="instant"><div class="film"></div><p class="ecrit moyen"><b>un mot espagnol</b><small>à venir</small></p></li>
+    <li class="instant"><div class="film"></div><p class="ecrit"><b>une couleur</b><small>à venir</small></p></li>
+    <li class="instant"><div class="film"></div><p class="ecrit"><b>une rencontre</b><small>à venir</small></p></li>
+  </ol>
+  <div class="paquet-tour"><button type="button" data-pas="-1" aria-label="Photo d'avant">←</button><p><span class="rang">1</span> <i>sur</i> <span class="total">9</span></p><button type="button" data-pas="1" aria-label="Photo d'après">→</button></div>
 </section>
 
 </main>
 
 <footer>© 2026 Eli Bangoura</footer>
 
-<script>
-(function () {
-  var sec = document.querySelector(".cabinet-defile"), tiroirs = [].slice.call(sec.querySelectorAll(".tiroir"));
-  sec.addEventListener("defile", function (e) {
-    tiroirs.forEach(function (t, k) { var a = .05 + k * (.8 / tiroirs.length); t.style.setProperty("--o", window.segment(e.detail.p, a, a + .12).toFixed(3)); });
-  });
-})();
-</script>
-<script src="../defile.js"></script>
+<script src="../paquet.js"></script><script src="../nettete.js" defer></script>
 </body>
 </html>
