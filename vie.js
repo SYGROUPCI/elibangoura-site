@@ -38,7 +38,7 @@
     ombre(h, s);
     var hh = Math.floor(h), mm = Math.floor((h - hh) * 60);
     var deux = (mm < 10 ? "0" : "") + mm, debut = t.jour.charAt(0).toUpperCase() + t.jour.slice(1) + ", ";
-    ligne.innerHTML = debut + { fr: hh + " h " + deux + " à Logroño : ", es: hh + ":" + deux + " en Logroño: ", en: hh + ":" + deux + " in Logroño: ", sus: hh + ":" + deux + " Logroño: " }[LANGUE] + "<em>" + PHRASE[moment] + "</em>";
+    ligne.innerHTML = debut + { fr: hh + " h " + deux + " à Logroño : ", es: hh + ":" + deux + " en Logroño: ", en: hh + ":" + deux + " in Logroño: ", sus: hh + ":" + deux + " Logroño: " }[LANGUE] + "<em>" + PHRASE[moment] + (MOT && MOT[CIEL] ? ", " + MOT[CIEL] : "") + "</em>";
     ligne.classList.add("vue");
   }
   // L'ombre du polaroid suit le soleil : longue le matin et le soir, courte à midi, simple veilleuse la nuit
@@ -197,6 +197,112 @@
 
   // Le carton ne s'ouvre qu'à la première visite (le script en tête de page l'a déjà affiché)
   if (racine.classList.contains("avec-carton")) montreCarton(); else pousse(13);
+
+  /* ---------- 4. Le ciel de Logroño sur le polaroid ---------- */
+  // Quand il pleut à Logroño, des gouttes se posent sur la photo : chacune montre, renversé, ce qu'il y a autour d'elle, comme une vraie goutte.
+  // Quand il neige, une petite couche de neige se pose sur le haut du cadre, et quelques flocons sur la photo.
+  // En essai (localhost seulement) : ?ciel=pluie ou ?ciel=neige
+  function alea(g) { return function () { g = g * 16807 % 2147483647; return g / 2147483647; }; }
+  function pluie(pic, img) {
+    var cv = document.createElement("canvas"), A = alea(20261222), gouttes = [];
+    cv.className = "gouttes"; cv.setAttribute("aria-hidden", "true"); pic.appendChild(cv);
+    // Des gouttes qui ne se chevauchent pas, et aucune sur le visage d'Eli
+    for (var essais = 0; gouttes.length < 46 && essais < 2000; essais++) {
+      var r = gouttes.length < 12 ? 0.016 + A() * 0.022 : gouttes.length < 26 ? 0.008 + A() * 0.008 : 0.003 + A() * 0.004, g = [0.04 + A() * 0.92, 0.03 + A() * 0.94, r, 1.04 + A() * 0.22, A() < 0.18 ? 0.06 + A() * 0.12 : 0];
+      if (g[0] > 0.3 && g[0] < 0.7 && g[1] < 0.34) continue;           // le visage
+      if (r > 0.012 && g[0] > 0.34 && g[0] < 0.66 && g[1] < 0.85) continue; // les grosses gouttes restent au bord, pas sur Eli
+      if (gouttes.some(function (h) { return Math.hypot(h[0] - g[0], (h[1] - g[1]) * 1.3) < (h[2] + g[2]) * 1.6; })) continue;
+      gouttes.push(g);
+    }
+    function dessine() {
+      var w = pic.clientWidth, h = pic.clientHeight, d = Math.min(2, window.devicePixelRatio || 1);
+      if (!w || !img.naturalWidth) return;
+      cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+      var x = cv.getContext("2d"); x.scale(d, d);
+      // La photo est posée comme en CSS : object-fit cover, object-position 50 % 12 %
+      var nw = img.naturalWidth, nh = img.naturalHeight, k = Math.max(w / nw, h / nh), ox = (w - nw * k) * 0.5, oy = (h - nh * k) * 0.12;
+      gouttes.forEach(function (g) {
+        var cx = g[0] * w, cy = g[1] * h, r = g[2] * w, ry = r * g[3], champ = r * 6;
+        // Une goutte qui a glissé laisse derrière elle une trace humide, à peine plus sombre
+        if (g[4]) { var tl = g[4] * h, tr = x.createLinearGradient(cx, cy - tl, cx, cy);
+          tr.addColorStop(0, "rgba(20,12,26,0)"); tr.addColorStop(1, "rgba(20,12,26,.16)");
+          x.fillStyle = tr; x.beginPath(); x.moveTo(cx - r * 0.25, cy - tl); x.quadraticCurveTo(cx - r * 0.7, cy - tl * 0.4, cx - r * 0.62, cy); x.lineTo(cx + r * 0.62, cy); x.quadraticCurveTo(cx + r * 0.5, cy - tl * 0.5, cx + r * 0.1, cy - tl); x.fill(); }
+        // L'ombre de la goutte sur le papier
+        x.save(); x.filter = "blur(" + Math.max(0.6, r * 0.22).toFixed(1) + "px)"; x.fillStyle = "rgba(25,12,28,.24)";
+        x.beginPath(); x.ellipse(cx + r * 0.22, cy + ry * 0.32, r, ry, 0, 0, 6.2832); x.fill(); x.restore();
+        // La lentille : ce qui l'entoure, vu en grand angle et renversé
+        x.save(); x.beginPath(); x.ellipse(cx, cy, r, ry, 0, 0, 6.2832); x.clip();
+        x.translate(cx, cy); x.scale(-1, -1);
+        x.drawImage(img, (cx - champ - ox) / k, (cy - champ * g[3] - oy) / k, 2 * champ / k, 2 * champ * g[3] / k, -r, -ry, 2 * r, 2 * ry);
+        x.setTransform(d, 0, 0, d, 0, 0);
+        // Le bord sombre, le cœur clair, et la lumière qui se rassemble en bas
+        var gr = x.createRadialGradient(cx + r * 0.16, cy + ry * 0.2, r * 0.1, cx + r * 0.1, cy + ry * 0.12, r * 1.2);
+        gr.addColorStop(0, "rgba(255,255,255,.1)"); gr.addColorStop(0.62, "rgba(255,255,255,0)"); gr.addColorStop(0.8, "rgba(30,18,36,.2)"); gr.addColorStop(1, "rgba(14,6,18,.62)");
+        x.fillStyle = gr; x.fillRect(cx - r, cy - ry, 2 * r, 2 * ry);
+        var ca = x.createRadialGradient(cx + r * 0.12, cy + ry * 0.58, 0, cx + r * 0.12, cy + ry * 0.58, r * 0.62);
+        ca.addColorStop(0, "rgba(255,255,255,.38)"); ca.addColorStop(1, "rgba(255,255,255,0)");
+        x.fillStyle = ca; x.fillRect(cx - r, cy - ry, 2 * r, 2 * ry);
+        x.restore();
+        // Le reflet de la fenêtre, en haut à gauche
+        var hx = cx - r * 0.36, hy = cy - ry * 0.42, hr = Math.max(0.8, r * 0.24), sp = x.createRadialGradient(hx, hy, 0, hx, hy, hr * 1.3);
+        sp.addColorStop(0, "rgba(255,255,255,.96)"); sp.addColorStop(0.45, "rgba(255,255,255,.55)"); sp.addColorStop(1, "rgba(255,255,255,0)");
+        x.fillStyle = sp; x.beginPath(); x.ellipse(hx, hy, hr * 1.3, hr, -0.6, 0, 6.2832); x.fill();
+      });
+      cv.classList.add("la");
+    }
+    (img.decode ? img.decode() : Promise.resolve()).then(dessine, dessine);
+    if (window.ResizeObserver) new ResizeObserver(function () { dessine(); }).observe(pic);
+  }
+  function neige(pola) {
+    var cv = document.createElement("canvas"), A, pince = pola.querySelector(".pince");
+    cv.className = "neige-pola"; cv.setAttribute("aria-hidden", "true"); pola.appendChild(cv);
+    function dessine() {
+      var w = pola.clientWidth, h = pola.clientHeight, d = Math.min(2, window.devicePixelRatio || 1), H = Math.max(7, w * 0.055), m = H * 2;
+      if (!w) return;
+      A = alea(6121);
+      cv.style.top = -m + "px"; cv.style.height = (h + m) + "px";
+      cv.width = Math.round(w * d); cv.height = Math.round((h + m) * d);
+      var x = cv.getContext("2d"); x.scale(d, d);
+      // La pince garde sa place : pas de neige dessous
+      var p0 = -1, p1 = -1;
+      if (pince) { var pr = pince.getBoundingClientRect(), qr = pola.getBoundingClientRect(); p0 = pince.offsetLeft - pince.offsetWidth * 0.5 - 3; p1 = p0 + pince.offsetWidth + 6; }
+      // La couche de neige sur le haut du cadre : bombée, irrégulière, qui s'amincit aux bouts
+      var haut = [];
+      for (var i = 0; i <= 80; i++) { var u = i / 80, bout = Math.min(1, Math.min(u, 1 - u) * 9); haut.push(H * bout * (0.62 + 0.25 * Math.sin(u * 17 + 1) * Math.sin(u * 5) + 0.13 * A())); }
+      x.save(); x.filter = "blur(1.4px)"; x.fillStyle = "rgba(60,50,80,.28)"; x.fillRect(w * 0.03, m - 0.5, w * 0.94, 3.2); x.restore();
+      for (var n = 0; n < w * 22; n++) {
+        var u = 0.02 + A() * 0.96, px = u * w; if (px > p0 && px < p1) continue;
+        var e = haut[Math.round(u * 80)], y = m + 1 - Math.sqrt(A()) * e, rr = 0.8 + A() * 2.2, t = (m - y) / (e || 1);
+        // Le haut de la couche prend la lumière, le bas est dans l'ombre bleutée
+        var c = 214 + Math.round(Math.min(1, t * 1.4) * 38 + A() * 4);
+        x.fillStyle = "rgba(" + (c - 12) + "," + (c - 5) + "," + Math.min(255, c + 6) + "," + (0.75 + A() * 0.25) + ")";
+        x.beginPath(); x.arc(px, y, rr, 0, 6.2832); x.fill();
+      }
+      for (var s = 0; s < w * 0.18; s++) { var sx = 0.03 + A() * 0.94, sx2 = sx * w; if (sx2 > p0 && sx2 < p1) continue; x.fillStyle = "rgba(255,255,255," + (0.7 + A() * 0.3) + ")"; x.fillRect(sx2, m - A() * haut[Math.round(sx * 80)] * 0.9, 1, 1); }
+      // Quelques flocons posés sur la photo et sur le cadre, à demi fondus
+      for (var f = 0; f < 22; f++) {
+        var fx = A() * w, fy = m + A() * h, fr = 0.6 + A() * 1.4;
+        if (fx > w * 0.3 && fx < w * 0.7 && fy < m + h * 0.3) continue;
+        x.save(); x.filter = "blur(" + (0.3 + A() * 0.5).toFixed(2) + "px)"; x.fillStyle = "rgba(250,252,255," + (0.65 + A() * 0.3) + ")";
+        x.beginPath(); x.arc(fx, fy, fr, 0, 6.2832); x.fill(); x.restore();
+      }
+      cv.classList.add("la");
+    }
+    dessine();
+    if (window.ResizeObserver) new ResizeObserver(function () { dessine(); }).observe(pola);
+  }
+  var MOT = { fr: { pluie: "il pleut", neige: "il neige" }, es: { pluie: "llueve", neige: "nieva" }, en: { pluie: "it's raining", neige: "it's snowing" }, sus: {} }[LANGUE], CIEL = "";
+  (function () {
+    var pola = document.querySelector(".pola"), pic = pola && pola.querySelector(".pic"), img = pic && pic.querySelector("img");
+    if (!img) return;
+    var force = location.hostname === "localhost" && (location.search.match(/[?&]ciel=(pluie|neige|autre)/) || [])[1];
+    (force ? Promise.resolve({ ciel: force }) : fetch("/api/meteo").then(function (r) { return r.json(); })).then(function (j) {
+      CIEL = j && j.ciel;
+      if (CIEL === "pluie") pluie(pic, img); else if (CIEL === "neige") neige(pola); else return;
+      hall.setAttribute("data-ciel", CIEL);
+      lumiere();
+    }).catch(function () {});
+  })();
 })();
 /* ---------- « nouveau » : un mot à la main sur le monde qui vient de recevoir quelque chose ---------- */
 (function () {
@@ -217,4 +323,29 @@
   });
   // Le mot allonge le nom : on laisse maison.js replacer les mondes pour qu'aucun ne touche le bord
   if (ajoute) window.dispatchEvent(new Event("resize"));
+})();
+
+/* Le mot du retour (22/12/2026) : qui revient après quelques heures trouve un petit mot écrit à la main sous le nom d'Eli.
+   La date de la dernière venue reste dans ce navigateur (localStorage), rien ne part ailleurs. */
+(function () {
+  "use strict";
+  var marque = document.querySelector(".hall .marque"), sous = marque && marque.querySelector(".sous");
+  if (!sous) return;
+  var L = { es: 1, en: 1, sus: 1 }[document.documentElement.lang] ? document.documentElement.lang : "fr";
+  var avant = null, maintenant = Date.now();
+  try { avant = JSON.parse(localStorage.getItem("eli-venue") || "null"); localStorage.setItem("eli-venue", JSON.stringify({ t: maintenant })); } catch (e) {}
+  var force = location.hostname === "localhost" && /[?&]retour=1/.test(location.search);
+  var ecart = avant && avant.t ? maintenant - avant.t : 0;
+  if (!force && !(ecart > 4 * 36e5 && ecart < 90 * 864e5)) return;
+  var mot = document.createElement("p");
+  mot.className = "retour";
+  mot.textContent = {
+    fr: "Vous revoilà. Le fil vous attendait.",
+    es: "Has vuelto. El hilo te esperaba.",
+    en: "You're back. The yarn was waiting for you.",
+    sus: "I bara gbilen. Gɛsɛ nu i mamɛma."
+  }[L];
+  sous.after(mot);
+  window.dispatchEvent(new Event("resize"));
+  requestAnimationFrame(function () { requestAnimationFrame(function () { mot.classList.add("vue"); }); });
 })();

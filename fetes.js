@@ -16,6 +16,7 @@
   var minuit = Date.UTC(an - 1, 11, 31, 23);
   var neige = la() >= Date.UTC(an - 1, 11, 20, 23) && la() < Date.UTC(an, 0, 6, 23);
   var raisins = la() >= minuit - 7 * 24 * H && la() < minuit + 24 * H; // la grappe se montre sept jours avant, elle ne se goûte qu'à minuit
+  var anniversaire = la() >= Date.UTC(an, 0, 5, 23) && la() < Date.UTC(an, 0, 6, 23); // le 6 janvier à Logroño : l'anniversaire d'Elisabeth
 
   /* Un hasard qui se répète : les mêmes mailles à chaque visite */
   function hasard(g) { return function () { g = (g * 16807) % 2147483647; return g / 2147483647; }; }
@@ -460,6 +461,63 @@
     scene.addEventListener("close", function () { clearTimeout(sonne); sonne = 0; file = []; passage++; silence(); b.focus({ preventScroll: true }); });
   }
 
+  /* ================= 3. La guirlande d'anniversaire (6 janvier) ================= */
+  // Un vrai rendu en volume (maquettes/fetes/rendu/guirlande.js) : un cordon de laine écrue et des pompons, fibre par fibre.
+  // Elle pend sous le nom, au-dessus de la photo ; elle se mesure et ne passe jamais devant un texte, sinon elle ne se montre pas.
+  function laGuirlande() {
+    var DIT = {
+      fr: "Une guirlande de pompons en laine : aujourd'hui, 6 janvier, c'est l'anniversaire d'Elisabeth.",
+      es: "Una guirnalda de pompones de lana: hoy, 6 de enero, es el cumpleaños de Elisabeth.",
+      en: "A garland of wool pompoms: today, 6 January, is Elisabeth's birthday.",
+      sus: "Guirlande pompon: to, Elisabeth a bari lɔxɛ nan a ra."
+    }[L];
+    // Les images : [nom, largeur, hauteur] de la version légère (la version fine fait le double)
+    var IM = { tel: ["guirlande-tel", 600, 128], large: ["guirlande", 1100, 160], gauche: ["guirlande-gauche", 500, 154], droite: ["guirlande-droite", 500, 155] };
+    var TEXTES = ".nom,.sous,.heure,.monde .t,.monde .q,.bio,.suivre,.titre-mondes,.pied,.langues,.lumiere,.grappe,.vers-echarpe";
+    function piece(k) {
+      var g = document.createElement("div"), i = document.createElement("img"), m = IM[k];
+      g.className = "guirlande"; g.hidden = true; i.alt = ""; i.decoding = "async"; i.width = m[1]; if (m[2]) i.height = m[2];
+      i.srcset = "/fetes/" + m[0] + "-p.webp " + m[1] + "w, /fetes/" + m[0] + ".webp " + 2 * m[1] + "w"; i.src = "/fetes/" + m[0] + "-p.webp";
+      i.onload = function () { g.classList.add("la"); place(); }; g.appendChild(i); hall.appendChild(g); return { g: g, i: i };
+    }
+    var P = {}, o, W;
+    function boite(n) { var r = n.getBoundingClientRect(); return r.width ? [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top] : null; }
+    // Pour un texte, le cadre de ses lettres (un titre peut prendre toute la largeur, ses mots non)
+    var LETTRES = ".nom,.sous,.heure,.t,.q,.bio,.suivre,.titre-mondes,.pied";
+    function boites(sel) { var t = []; hall.querySelectorAll(sel).forEach(function (n) { var b = boite(n); if (b && n.matches(LETTRES)) { var r = document.createRange(); r.selectNodeContents(n); var c = r.getBoundingClientRect(); b = c.width ? [c.left - o.left, c.top - o.top, c.right - o.left, c.bottom - o.top] : null; } if (b) t.push(b); }); return t; }
+    function rapport(k) { var i = P[k] && P[k].i; return i && i.naturalWidth ? i.naturalHeight / i.naturalWidth : (IM[k][2] / IM[k][1] || .37); }
+    // Pose un morceau en x, y, largeur l ; il ne se montre que si aucun texte ne touche son cadre et qu'il reste dans le hall
+    function pose(k, x, y, l, textes) {
+      var h = l * rapport(k), ok = l >= (k === "tel" ? 300 : k === "large" ? 420 : 170) && x >= 0 && x + l <= W + .5 && !textes.some(function (b) { return b[2] > x && b[0] < x + l && b[3] > y && b[1] < y + h; });
+      if (!ok) return false; if (!P[k]) P[k] = piece(k);
+      P[k].g.style.cssText = "left:" + x + "px;top:" + y + "px;width:" + l + "px;height:" + h + "px"; P[k].g.hidden = false; return true;
+    }
+    function place() {
+      o = hall.getBoundingClientRect(); W = o.width;
+      for (var k in P) P[k].g.hidden = true;
+      var tel = racine.getAttribute("data-mode") === "tel", textes = boites(TEXTES), nom = (function () { var n = hall.querySelector(".marque .nom"); if (!n) return null; var r = document.createRange(); r.selectNodeContents(n); var b = r.getBoundingClientRect(); return b.width ? [b.left - o.left, b.top - o.top, b.right - o.left, b.bottom - o.top] : null; })(), bas = 0, haut = Infinity, montre = false;
+      boites(".marque .nom,.marque .sous,.marque .heure").forEach(function (b) { bas = Math.max(bas, b[3]); });
+      boites(".coeur,.pince,.flocon.accroche").forEach(function (b) { haut = Math.min(haut, b[1]); });
+      if (tel) montre = pose("tel", 0, bas + 4, W, textes);
+      else if (nom) {
+        // Deux ailes, de part et d'autre du nom, entre la lumière et les fils des langues
+        var g0 = 0, d0 = W; boites(".lumiere").forEach(function (b) { if (b[2] < nom[0]) g0 = Math.max(g0, b[2] + 14); });
+        boites("body>.langues,.hall>.langues").forEach(function (b) { if (b[0] > nom[2]) d0 = Math.min(d0, b[0] - 14); });
+        var l = Math.min((nom[3] - nom[1]) * 8, nom[0] - 18 - g0, d0 - nom[2] - 18), y = Math.max(4, nom[1] - 22);
+        montre = pose("gauche", nom[0] - 18 - l, y, l, textes) && pose("droite", nom[2] + 18, y, l, textes);
+        if (!montre) { for (var j in P) P[j].g.hidden = true; var L2 = Math.min(1100, W - 48, (haut - 8 - bas - 4) / rapport("large")); montre = pose("large", (W - L2) / 2, bas + 4, L2, textes); }
+      }
+      cadre.hidden = !montre;
+    }
+    // La phrase, pour les lecteurs d'écran : une seule, quelle que soit la façon dont la guirlande est pendue
+    var cadre = document.createElement("span"); cadre.className = "guirlande-dit"; cadre.setAttribute("role", "img"); cadre.setAttribute("aria-label", DIT); hall.appendChild(cadre);
+    place(); addEventListener("resize", function () { setTimeout(place, 80); }); addEventListener("load", place);
+    // L'heure et les mondes s'écrivent après coup : la guirlande suit
+    var m = hall.querySelector(".marque"); if (m && window.ResizeObserver) new ResizeObserver(function () { place(); }).observe(m);
+    setTimeout(place, 1200);
+  }
+
+  if (anniversaire) laGuirlande();
   if (raisins) lesRaisins();
   laSaison(); // toute l'année : la saison du moment
 })();

@@ -43,6 +43,24 @@
   }
   extras.push(cree(""), cree(""));
   mondes.forEach(function (m) { fils.push(cree(m.classList.contains("futur") ? "futur-fil" : "")); });
+  // Le brin du dernier passage : au retour, un petit bout de laine dépasse du nœud du monde ouvert la dernière fois
+  var brin = null;
+  try {
+    var dejaVu = JSON.parse(localStorage.getItem("eli-brin") || "null");
+    if (dejaVu && Date.now() - dejaVu.t < 30 * 864e5) mondes.forEach(function (m, i) { if (!brin && m.getAttribute("href") === dejaVu.h) { brin = cree("brin-passage"); brin.k = i; } });
+  } catch (e) {}
+  function cheminBrin(t, vivant) {
+    var f = fils[brin.k], e = f.e, vx = f.o[0] - e[0], vy = f.o[1] - e[1], l = Math.hypot(vx, vy) || 1;
+    vx /= l; vy /= l; // vers la photo
+    // Il pend : à angle droit du fil, du côté du bas, et un peu vers la photo, jamais vers le nom
+    var px = -vy, py = vx;
+    if (py < -0.01 || (Math.abs(py) <= 0.01 && (mode === "tel" ? px > 0 : px < 0))) { px = -px; py = -py; }
+    var dx = px + vx * 0.6, dy = py + vy * 0.6, n = Math.hypot(dx, dy) || 1; dx /= n; dy /= n;
+    if (mode === "tel") { dx = -0.5; dy = 0.87; } // téléphone : le fil descend le long du bord, le brin pend à côté, dans la marge
+    var qx = -dy, qy = dx, s = vivant ? Math.sin(t / 2100 + brin.k) * 1.6 : 0, L = mode === "tel" ? 26 : 21;
+    function pt(a, b) { return (e[0] + dx * a + qx * b).toFixed(1) + "," + (e[1] + dy * a + qy * b).toFixed(1); }
+    return "M" + pt(0, 0) + " C" + pt(L * 0.45, 0) + " " + pt(L * 0.75, 4 + s) + " " + pt(L, 2 + s * 1.4);
+  }
 
   function rel(el) {
     var r = el.getBoundingClientRect(), h = hall.getBoundingClientRect();
@@ -78,7 +96,7 @@
     // même dans une fenêtre basse ou très zoomée (ordinateur à 200-500 %).
     var hM = 0; mondes.forEach(function (m) { hM = Math.max(hM, m.offsetHeight); });
     var hautHall = hall.getBoundingClientRect().top;
-    var basEntete = document.querySelector(".marque .sous").getBoundingClientRect().bottom - hautHall;
+    var motRetour = document.querySelector(".marque .retour"), basEntete = (motRetour && motRetour.offsetHeight ? motRetour : document.querySelector(".marque .sous")).getBoundingClientRect().bottom - hautHall; // le mot du retour compte dans l'en-tête
     if (mode === "couronne") {
       // Le monde du haut (nom au-dessus du nœud) reste sous l'en-tête ; ceux du bas restent au-dessus de l'heure.
       ry = Math.max(60, Math.min(ry, cy - basEntete - hM + 1, (H - 84 - hM - cy) / 0.91 - 4));
@@ -215,6 +233,7 @@
       var d = chemin(f, t, i, vivant, dt);
       for (var k = 0; k < f.brins.length; k++) f.brins[k].setAttribute("d", d);
     });
+    if (brin) brin.brins[0].setAttribute("d", cheminBrin(t, vivant));
   }
 
   // La respiration des fils est très lente (3 px en 5 s) : 20 images par seconde suffisent à l'œil.
@@ -247,6 +266,7 @@
     document.getElementById("portail-etat").textContent = (futur ? { es: "Pronto", en: "Soon", sus: "A mu buma" } : { es: "Entrando…", en: "Stepping in…", sus: "Wo so…" })[document.documentElement.lang] || (futur ? "Bientôt" : "Entrée…");
     portail.classList.toggle("depart", !futur);
     fils[i].cible = 1;
+    if (!futur) try { localStorage.setItem("eli-brin", JSON.stringify({ h: m.getAttribute("href"), t: Date.now() })); } catch (e) {}
     portail.setAttribute("aria-hidden", "false");
     requestAnimationFrame(function () { portail.classList.add("ouvert"); });
     if (futur) setTimeout(function () { document.getElementById("portail-retour").focus(); }, 900);
