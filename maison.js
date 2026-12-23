@@ -168,9 +168,9 @@
       mondes.forEach(function (m, i) {
         var f = fils[i];
         f.e = rel(m.querySelector(".noeud"));
-        // Un monde pas encore noué est décalé de quelques pixels (il glisse à sa place quand le fil l'atteint) :
-        // on vise sa place finale, pour que le fil arrive au centre du nœud.
-        f.e[0] -= parseFloat(getComputedStyle(m).translate) || 0;
+        // Un monde pas encore noué glisse de quelques pixels : le nœud finit toujours sur le bord du fil,
+        // on vise donc cette place, sans la mesurer en plein mouvement (Safari s'y trompait de 8 px).
+        f.e[0] = bordFil;
         if (i === 0) {
           f.o = [c[0], c[1]];
           f.c = [bordFil - 6, cy + hC / 2 + 70];
@@ -263,7 +263,7 @@
     document.getElementById("portail-k").textContent = m.querySelector(".k").textContent;
     document.getElementById("portail-titre").textContent = m.querySelector(".t").textContent;
     document.getElementById("portail-p").textContent = m.dataset.p || "";
-    document.getElementById("portail-etat").textContent = (futur ? { es: "Pronto", en: "Soon", sus: "A mu buma" } : { es: "Entrando…", en: "Stepping in…", sus: "Wo so…" })[document.documentElement.lang] || (futur ? "Bientôt" : "Entrée…");
+    document.getElementById("portail-etat").textContent = (futur ? { es: "Pronto", en: "Soon" } : { es: "Entrando…", en: "Stepping in…" })[document.documentElement.lang] || (futur ? "Bientôt" : "Entrée…");
     portail.classList.toggle("depart", !futur);
     document.dispatchEvent(new CustomEvent("eli-porte", { detail: { futur: futur } })); // porte.js : le son de la porte
     fils[i].cible = 1;
@@ -316,4 +316,7 @@
   var img = coeur.querySelector("img");
   if (img && !img.complete) img.addEventListener("load", dispose);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(dispose);
+  // Une police ou une feuille de style arrivée en retard change la hauteur des textes : on remet tout en place
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", dispose);
+  if (document.readyState !== "complete") window.addEventListener("load", dispose);
 })();

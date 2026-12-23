@@ -13,11 +13,10 @@ self.addEventListener("activate", e => e.waitUntil((async () => {
 const TEXTE = {
   fr: ["Pas de réseau", "La laine attend la connexion.", "Les pages déjà ouvertes restent lisibles. Celle-ci reviendra avec le réseau.", "Revenir au hall", "/"],
   es: ["Sin conexión", "La lana espera la conexión.", "Las páginas ya abiertas siguen disponibles. Esta volverá con la red.", "Volver al vestíbulo", "/es/"],
-  en: ["No connection", "The yarn is waiting for the network.", "Pages you have already opened are still here. This one will come back with the connection.", "Back to the hall", "/en/"],
-  sus: ["Internet mu na", "Gɛsɛ internet nan nde mamɛma.", "I bara kɛdi naxanye rabi, e na nɛn. Yi kɛdi fan fama nɛn, internet na fa.", "Gbilen banxi sode ra", "/sus/"]
+  en: ["No connection", "The yarn is waiting for the network.", "Pages you have already opened are still here. This one will come back with the connection.", "Back to the hall", "/en/"]
 };
 function horsLigne(chemin) {
-  const L = (chemin.match(/^\/(es|en|sus)\//) || [])[1] || "fr", t = TEXTE[L];
+  const L = (chemin.match(/^\/(es|en)\//) || [])[1] || "fr", t = TEXTE[L];
   return new Response(`<!doctype html><html lang="${L}"><meta charset="utf-8"><meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${t[0]} · Eli Bangoura</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f3ead8;color:#2e1f3e;font-family:Georgia,serif;text-align:center;padding:24px;box-sizing:border-box}
 h1{font-style:italic;font-weight:400;font-size:clamp(34px,8vw,52px);margin:18px 0 8px}p{font:15px/1.6 ui-monospace,monospace;color:#5b4a6b;max-width:30em;margin:8px auto}

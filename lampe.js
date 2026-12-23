@@ -5,7 +5,7 @@
   "use strict";
   var hall = document.getElementById("hall"), racine = document.documentElement, CLE = "eb-lampe", calme = matchMedia("(prefers-reduced-motion: reduce)");
   if (!hall) return;
-  var NOMS = { fr: "La lampe du hall", es: "La lámpara del recibidor", en: "The hall lamp", sus: "Banxi sode lanpui" };
+  var NOMS = { fr: "La lampe du hall", es: "La lámpara del recibidor", en: "The hall lamp" };
   function nuit() { return racine.getAttribute("data-theme") === "nuit"; }
   function lis() { try { return JSON.parse(sessionStorage.getItem(CLE)); } catch (e) { return null; } }
   function garde(v) { try { sessionStorage.setItem(CLE, JSON.stringify(v)); } catch (e) {} }

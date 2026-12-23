@@ -5,7 +5,7 @@
   var racine = document.documentElement, hall = document.getElementById("hall");
   if (!hall) return;
   var calme = matchMedia("(prefers-reduced-motion: reduce)");
-  var L = { es: 1, en: 1, sus: 1 }[racine.lang] ? racine.lang : "fr", H = 36e5;
+  var L = { es: 1, en: 1 }[racine.lang] ? racine.lang : "fr", H = 36e5;
 
   // L'heure. En essai (localhost seulement) : ?moment=2026-12-31T23:59:40, heure de Logroño
   var decale = 0, essai = location.hostname === "localhost" && (location.search.match(/[?&]moment=([\dT:-]+)/) || [])[1];
@@ -181,7 +181,7 @@
     }
     function relance() { if (!roule && !calme.matches) { roule = true; avant = 0; requestAnimationFrame(tourne); } }
     // Une averse finie et trois ouvrages défaits : la suivante arrive, à un autre pas
-    var MOTS = { fr: { hiver: "L'hiver est passé par ici", printemps: "Le printemps est passé par ici", ete: "L'été est passé par ici", automne: "L'automne est passé par ici" }, es: { hiver: "El invierno pasó por aquí", printemps: "La primavera pasó por aquí", ete: "El verano pasó por aquí", automne: "El otoño pasó por aquí" }, en: { hiver: "Winter came this way", printemps: "Spring came this way", ete: "Summer came this way", automne: "Autumn came this way" }, sus: { hiver: "Xunbeli waxati bara dangi be", printemps: "Fugee waxati bara dangi be", ete: "Sogɛ waxati bara dangi be", automne: "Burexie waxati bara dangi be" } };
+    var MOTS = { fr: { hiver: "L'hiver est passé par ici", printemps: "Le printemps est passé par ici", ete: "L'été est passé par ici", automne: "L'automne est passé par ici" }, es: { hiver: "El invierno pasó por aquí", printemps: "La primavera pasó por aquí", ete: "El verano pasó por aquí", automne: "El otoño pasó por aquí" }, en: { hiver: "Winter came this way", printemps: "Spring came this way", ete: "Summer came this way", automne: "Autumn came this way" } };
     function souvenir() {
       try { localStorage.setItem(cle, "1"); } catch (_) {}
       if (!pola || pola.querySelector(".trace")) return; var m = document.createElement("span"); m.className = "trace"; m.textContent = MOTS[L][saison]; pola.appendChild(m);
@@ -248,9 +248,7 @@
     es: { titre: "Las doce uvas", tot: "Paciencia, la campana aún no ha sonado.", minuit: "Medianoche en Logroño", coup: function (n) { return n === 1 ? "Primera campanada" : "Campanada " + n + " de 12"; },
       mange: "Una campanada, una uva, un deseo.", retour: "Volver al vestíbulo", voeu: "Doce uvas, doce deseos. Que duren todo el año, punto a punto.", bonne: "Feliz año", raisin: "Uva", reste: "medianoche en", jours: "en # días", ferme: "aún no es la hora" },
     en: { titre: "The twelve grapes", tot: "Patience, the bell hasn't rung yet.", minuit: "Midnight in Logroño", coup: function (n) { return n === 1 ? "First stroke" : "Stroke " + n + " of 12"; },
-      mange: "One stroke, one grape, one wish.", retour: "Back to the hall", voeu: "Twelve grapes, twelve wishes. May they hold all year, stitch by stitch.", bonne: "Happy New Year", raisin: "Grape", reste: "midnight in", jours: "in # days", ferme: "not until midnight" },
-    sus: { titre: "Rɛzɛn fu nun firin", tot: "Wo diɲa, kɔɛ tagi mu lixi singen.", minuit: "Kɔɛ tagi Logroño", coup: function (n) { return n === 1 ? "Rɛzɛn singe" : "Rɛzɛn " + n + " / 12"; },
-      mange: "Rɛzɛn keren, maxandi keren.", retour: "Gbilen banxi sode ra", voeu: "Rɛzɛn fu nun firin, maxandi fu nun firin. E xa lu ɲɛ birin, mayi nun mayi.", bonne: "Ɲɛ nɛnɛ", raisin: "Rɛzɛn", reste: "kɔɛ tagi:", jours: "lɔxɛ # xanbi", ferme: "kɔɛ tagi xanbi" }
+      mange: "One stroke, one grape, one wish.", retour: "Back to the hall", voeu: "Twelve grapes, twelve wishes. May they hold all year, stitch by stitch.", bonne: "Happy New Year", raisin: "Grape", reste: "midnight in", jours: "in # days", ferme: "not until midnight" }
   }[L];
   // La grappe en volume : le cadre de chaque grain (x, y, côté, en part de la grappe), son plan, et les voisins qui lui font de l'ombre
   var GRAINS = [[0.2238, 0.1303, 0.2714], [0.5211, 0.1233, 0.2701], [0.3638, 0.071, 0.2897], [0.0383, 0.2927, 0.2788], [0.6967, 0.2917, 0.2725], [0.224, 0.2892, 0.2775], [0.5122, 0.2905, 0.2876], [0.204, 0.4627, 0.2726], [0.5041, 0.4398, 0.2858], [0.3632, 0.4965, 0.2862], [0.2458, 0.6918, 0.2841], [0.4791, 0.6942, 0.2933]], PLAN = [2, 1, 9, 6, 5, 10, 11, 4, 3, 12, 8, 7], RAFLE = 20, VOISINS = [[1, 2, 3, 5, 7], [0, 2, 4, 6, 8], [0, 1, 4, 5, 6], [0, 5, 7], [1, 2, 6, 8], [0, 2, 3, 6, 7, 8, 9], [1, 2, 4, 5, 7, 8, 9], [0, 3, 5, 6, 8, 9, 10, 11], [1, 4, 5, 6, 7, 9, 10, 11], [5, 6, 7, 8, 10, 11], [7, 8, 9, 11], [7, 8, 9, 10]];
@@ -424,7 +422,7 @@
     function motDeFin(vite) {
       q(".r-an").textContent = DIT.bonne + " " + an; q(".r-voeu").textContent = DIT.voeu;
       var autres = q(".r-autres"); autres.textContent = "";
-      [["fr", "Bonne année " + an], ["es", "Feliz año " + an], ["en", "Happy New Year " + an], ["sus", "Ɲɛ nɛnɛ " + an]].forEach(function (x) { if (x[0] === L) return; var s = document.createElement("span"); s.lang = x[0]; s.textContent = x[1]; autres.appendChild(s); });
+      [["fr", "Bonne année " + an], ["es", "Feliz año " + an], ["en", "Happy New Year " + an]].forEach(function (x) { if (x[0] === L) return; var s = document.createElement("span"); s.lang = x[0]; s.textContent = x[1]; autres.appendChild(s); });
       corps.hidden = true; fin.hidden = false; fin.classList.toggle("vite", !!vite); fin.querySelector(".r-retour").focus({ preventScroll: true });
     }
     function bouquet() {
@@ -468,8 +466,7 @@
     var DIT = {
       fr: "Une guirlande de pompons en laine : aujourd'hui, 6 janvier, c'est l'anniversaire d'Elisabeth.",
       es: "Una guirnalda de pompones de lana: hoy, 6 de enero, es el cumpleaños de Elisabeth.",
-      en: "A garland of wool pompoms: today, 6 January, is Elisabeth's birthday.",
-      sus: "Guirlande pompon: to, Elisabeth a bari lɔxɛ nan a ra."
+      en: "A garland of wool pompoms: today, 6 January, is Elisabeth's birthday."
     }[L];
     // Les images : [nom, largeur, hauteur] de la version légère (la version fine fait le double)
     var IM = { tel: ["guirlande-tel", 600, 128], large: ["guirlande", 1100, 160], gauche: ["guirlande-gauche", 500, 154], droite: ["guirlande-droite", 500, 155] };

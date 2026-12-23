@@ -12,21 +12,20 @@
   // Lever et coucher du soleil à Logroño, heure locale, mois par mois (à la demi-heure près, ça suffit)
   var SOLEIL = [[8.8, 18.1], [8.4, 18.75], [7.9, 19.6], [8.0, 20.85], [7.35, 21.35], [7.0, 21.75],
                 [7.25, 21.7], [7.75, 21.15], [8.25, 20.35], [8.5, 19.2], [8.3, 18.0], [8.75, 17.85]];
-  var LANGUE = { es: 1, en: 1, sus: 1 }[racine.lang] ? racine.lang : "fr";
+  var LANGUE = { es: 1, en: 1 }[racine.lang] ? racine.lang : "fr";
   var PHRASE = {
     fr: { aube: "le jour se lève", jour: "portes ouvertes", doree: "l'heure dorée", nuit: "la Maison veille" },
     es: { aube: "amanece", jour: "puertas abiertas", doree: "la hora dorada", nuit: "la Maison vela" },
-    en: { aube: "the day is breaking", jour: "doors open", doree: "golden hour", nuit: "the Maison keeps watch" },
-    sus: { aube: "kuye iba", jour: "dɛe rabixi", doree: "nunmare xɛma", nuit: "Banxi a kɔɛ" }
+    en: { aube: "the day is breaking", jour: "doors open", doree: "golden hour", nuit: "the Maison keeps watch" }
   }[LANGUE];
   var forcee = null, essai = (location.search.match(/[?&]lumiere=(aube|jour|doree|nuit)/) || [])[1]; // ?lumiere=doree pour essayer
   var ligne = document.getElementById("heure");
 
   function maintenantLogrono() {
     var p = {};
-    new Intl.DateTimeFormat({ fr: "fr-FR", es: "es-ES", en: "en-GB", sus: "en-GB" }[LANGUE], { timeZone: "Europe/Madrid", weekday: "long", hour: "2-digit", minute: "2-digit", month: "numeric", hourCycle: "h23" })
+    new Intl.DateTimeFormat({ fr: "fr-FR", es: "es-ES", en: "en-GB" }[LANGUE], { timeZone: "Europe/Madrid", weekday: "long", hour: "2-digit", minute: "2-digit", month: "numeric", hourCycle: "h23" })
       .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-    return { jour: LANGUE === "sus" ? { Monday: "Tɛnɛn", Tuesday: "Talata", Wednesday: "Arabaa", Thursday: "Alamisa", Friday: "Arijuma", Saturday: "Sibiti", Sunday: "Lahadi" }[p.weekday] : p.weekday, h: +p.hour + (+p.minute) / 60, mois: +p.month - 1 };
+    return { jour: p.weekday, h: +p.hour + (+p.minute) / 60, mois: +p.month - 1 };
   }
   function lumiere() {
     var t = maintenantLogrono(), h = forcee == null ? t.h : forcee, s = SOLEIL[t.mois], moment;
@@ -38,7 +37,7 @@
     ombre(h, s);
     var hh = Math.floor(h), mm = Math.floor((h - hh) * 60);
     var deux = (mm < 10 ? "0" : "") + mm, debut = t.jour.charAt(0).toUpperCase() + t.jour.slice(1) + ", ";
-    var tete = debut + { fr: hh + " h " + deux + " à Logroño : ", es: hh + ":" + deux + " en Logroño: ", en: hh + ":" + deux + " in Logroño: ", sus: hh + ":" + deux + " Logroño: " }[LANGUE], ciel = MOT && MOT[CIEL];
+    var tete = debut + { fr: hh + " h " + deux + " à Logroño : ", es: hh + ":" + deux + " en Logroño: ", en: hh + ":" + deux + " in Logroño: " }[LANGUE], ciel = MOT && MOT[CIEL];
     ligne.innerHTML = tete + "<em>" + PHRASE[moment] + (ciel ? ", " + ciel : "") + "</em>";
     // Petit téléphone : si la phrase dépasse, on ne garde que le temps qu'il fait
     if (ciel) { var place = document.createRange(); place.selectNodeContents(ligne); place = place.getBoundingClientRect(); if (place.left < 6 || place.right > racine.clientWidth - 6) ligne.innerHTML = tete + "<em>" + ciel + "</em>"; }
@@ -295,7 +294,7 @@
     dessine();
     if (window.ResizeObserver) new ResizeObserver(function () { dessine(); }).observe(pola);
   }
-  var MOT = { fr: { pluie: "il pleut", neige: "il neige" }, es: { pluie: "llueve", neige: "nieva" }, en: { pluie: "it's raining", neige: "it's snowing" }, sus: {} }[LANGUE], CIEL = "";
+  var MOT = { fr: { pluie: "il pleut", neige: "il neige" }, es: { pluie: "llueve", neige: "nieva" }, en: { pluie: "it's raining", neige: "it's snowing" } }[LANGUE], CIEL = "";
   (function () {
     var pola = document.querySelector(".pola"), pic = pola && pola.querySelector(".pic"), img = pic && pic.querySelector("img");
     if (!img) return;
@@ -319,7 +318,7 @@
     if (!k) return;
     var mot = document.createElement("span");
     mot.className = "neuf-mot";
-    mot.textContent = { es: "nuevo", en: "new", sus: "nɛnɛ" }[document.documentElement.lang] || "nouveau";
+    mot.textContent = { es: "nuevo", en: "new" }[document.documentElement.lang] || "nouveau";
     k.appendChild(mot);
     m.classList.add("neuf");
     m.addEventListener("click", function () { try { localStorage.setItem(cle, date); } catch (_) {} });
@@ -335,7 +334,7 @@
   "use strict";
   var marque = document.querySelector(".hall .marque"), sous = marque && marque.querySelector(".sous");
   if (!sous) return;
-  var L = { es: 1, en: 1, sus: 1 }[document.documentElement.lang] ? document.documentElement.lang : "fr";
+  var L = { es: 1, en: 1 }[document.documentElement.lang] ? document.documentElement.lang : "fr";
   var avant = null, maintenant = Date.now();
   try { avant = JSON.parse(localStorage.getItem("eli-venue") || "null"); localStorage.setItem("eli-venue", JSON.stringify({ t: maintenant })); } catch (e) {}
   var force = location.hostname === "localhost" && /[?&]retour=1/.test(location.search);
@@ -346,8 +345,7 @@
   mot.textContent = {
     fr: "Vous revoilà. Le fil vous attendait.",
     es: "Has vuelto. El hilo te esperaba.",
-    en: "You're back. The yarn was waiting for you.",
-    sus: "I bara gbilen. Gɛsɛ nu i mamɛma."
+    en: "You're back. The yarn was waiting for you."
   }[L];
   sous.after(mot);
   window.dispatchEvent(new Event("resize"));
