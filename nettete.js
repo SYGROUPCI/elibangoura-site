@@ -5,6 +5,7 @@
   function fine(u) {
     if (/-fin\.webp/.test(u)) return u;
     if (/\/(etagere|lampe|pelotes|polaroid)\/[^\/?]+\.webp/.test(u)) return u.replace(".webp", "-fin.webp");
+    if (/\/photos\/ascenseur\/(?!eli-)[^\/?]+\.webp/.test(u)) return u.replace(".webp", "-fin.webp");
     if (/\/(photos|fetes|saisons)\/[^?]*-p\.webp/.test(u)) return u.replace("-p.webp", ".webp");
     return u;
   }

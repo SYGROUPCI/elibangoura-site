@@ -212,24 +212,19 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
   var rangs = document.getElementById("rangs"), etape = document.getElementById("etape"), points = [].slice.call(document.querySelectorAll("#etapes i"));
   var bornes = function (x) { return Math.max(0, Math.min(1, x)); };
 
-  // Lissage : la scène rattrape le défilement en douceur au lieu de sauter à chaque cran de molette
-  var memoire = {}, prochain = 0;
-  function lisse(cle, cible) {
-    if (calme) return cible;
+  // Lissage : la scène rattrape le doigt en douceur, au même rythme sur un écran à 60 ou à 120 images par seconde
+  var memoire = {}, image = 0, avant = 0, k = 0, encore = false, scene = devide.querySelector(".scene");
+  function lisse(cle, cible, loin) {
     var a = memoire[cle];
-    if (a == null) a = cible;
-    else {
-      a += (cible - a) * 0.14;
-      if (Math.abs(cible - a) < 0.0005) a = cible;
-      else if (!prochain) prochain = requestAnimationFrame(function () { prochain = 0; rendu(); });
-    }
-    memoire[cle] = a;
-    return a;
+    if (calme || loin || a == null || Math.abs(cible - a) < 0.0004) a = cible;
+    else { a += (cible - a) * k; encore = true; }
+    return memoire[cle] = a;
   }
-  function rendu() {
+  function rendu(t) {
+    image = 0; encore = false; k = 1 - Math.exp(-(avant ? Math.min(100, Math.max(0, t - avant)) : 16.7) / 90);
     var H = innerHeight;
     // 1. Scrub : 0 quand la scène se fixe, 1 quand elle se libère
-    var r = devide.getBoundingClientRect(), p = calme ? 1 : lisse("p", bornes(-r.top / (r.height - H)));
+    var r = devide.getBoundingClientRect(), p = calme ? 1 : lisse("p", bornes(-r.top / Math.max(1, r.height - (scene && scene.clientHeight || H) - 1)), r.bottom < 0);
     devide.style.setProperty("--p", p.toFixed(4));
     masque.style.strokeDashoffset = (L * (1 - p)).toFixed(1);
     metres.textContent = (p * 42).toFixed(1).replace(".", ",") + " m de fil";
@@ -237,10 +232,11 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
 
     // 2. Récit : le chantier au milieu de l'écran tisse son étoffe au fil du défilement
     var actif = null, loc = 0;
-    pas.forEach(function (a, k) {
+    pas.forEach(function (a, n) {
       var b = a.getBoundingClientRect(), dedans = b.top < H * 0.62 && b.bottom > H * 0.62;
       a.classList.toggle("actif", dedans);
-      if (dedans) { actif = a; loc = lisse("loc" + k, bornes((H * 0.62 - b.top) / (b.height * 0.7))); }
+      var l = lisse("loc" + n, bornes((H * 0.62 - b.top) / (b.height * 0.7)), !dedans);
+      if (dedans) { actif = a; loc = l; }
     });
     if (actif) {
       var fait = +actif.dataset.fait, n = calme ? fait : Math.round(fait * loc);
@@ -251,12 +247,13 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
       etape.textContent = fait ? "rangs sur 100, " + ETAPES[+actif.dataset.etape].toLowerCase() : "rang, pas encore commencé";
       points.forEach(function (i, k) { i.classList.toggle("on", k <= +actif.dataset.etape && fait > 0); });
     }
+    avant = encore ? t : 0;
+    if (encore) demande();
   }
-  var attente = 0;
-  function demande() { if (!attente) attente = requestAnimationFrame(function () { attente = 0; rendu(); }); }
+  function demande() { if (!image) image = requestAnimationFrame(rendu); }
   addEventListener("scroll", demande, { passive: true });
   addEventListener("resize", demande);
-  rendu();
+  rendu(0);
 })();
 </script>
 <script src="/bande.js" defer></script>

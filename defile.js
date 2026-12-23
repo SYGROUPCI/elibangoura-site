@@ -6,34 +6,35 @@
   // Défini avant tout premier rendu : les pages s'en servent dès le premier événement « defile »
   window.segment = function (p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); };
   var calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var scenes = [].slice.call(document.querySelectorAll("[data-scrub]"));
+  // La hauteur de la scène elle-même, pas celle de la fenêtre : elle ne bouge pas quand la barre de Safari se replie
+  var scenes = [].slice.call(document.querySelectorAll("[data-scrub]")).map(function (el) { return { el: el, scene: el.querySelector(".scene"), p: null, dit: null }; });
   if (!scenes.length) return;
-  // Lissage : la scène rattrape le défilement en douceur au lieu de sauter à chaque cran de molette
-  var memoire = {}, prochain = 0;
-  function lisse(cle, cible) {
-    if (calme) return cible;
-    var a = memoire[cle];
-    if (a == null) a = cible;
-    else {
-      a += (cible - a) * 0.14;
-      if (Math.abs(cible - a) < 0.0005) a = cible;
-      else if (!prochain) prochain = requestAnimationFrame(function () { prochain = 0; rendu(); });
-    }
-    memoire[cle] = a;
-    return a;
-  }
-  function rendu() {
-    var H = innerHeight;
-    scenes.forEach(function (el, i) {
-      var r = el.getBoundingClientRect();
-      if (r.bottom < -H || r.top > 2 * H) return;
-      var p = calme ? 1 : lisse(i, Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - H))));
-      el.style.setProperty("--p", p.toFixed(4));
-      el.dispatchEvent(new CustomEvent("defile", { detail: { el: el, p: p } }));
+  // Lissage : la scène rattrape le doigt en douceur, au même rythme sur un écran à 60 ou à 120 images par seconde
+  var RATTRAPE = 90, image = 0, avant = 0;
+  function rendu(t) {
+    image = 0;
+    var H = innerHeight, dt = avant ? Math.min(100, Math.max(0, t - avant)) : 16.7, k = 1 - Math.exp(-dt / RATTRAPE), encore = false;
+    scenes.map(function (s) {
+      var r = s.el.getBoundingClientRect(), h = s.scene && s.scene.clientHeight || H;
+      s.cible = calme ? 1 : Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - h - 1)));
+      s.loin = r.bottom < 0 || r.top > H;
+      return s;
+    }).forEach(function (s) {
+      // Hors de l'écran, elle est déjà à sa place : rien ne se rejoue quand on y revient
+      if (calme || s.p === null || s.loin || Math.abs(s.cible - s.p) < 0.0004) s.p = s.cible;
+      else { s.p += (s.cible - s.p) * k; encore = true; }
+      if (s.p === s.dit) return;
+      s.dit = s.p;
+      s.el.style.setProperty("--p", s.p.toFixed(5));
+      s.el.dispatchEvent(new CustomEvent("defile", { detail: { el: s.el, p: s.p } }));
     });
+    avant = encore ? t : 0;
+    if (encore) demande();
   }
-  var att = 0;
-  addEventListener("scroll", function () { if (!att) att = requestAnimationFrame(function () { att = 0; rendu(); }); }, { passive: true });
-  addEventListener("resize", rendu);
-  rendu();
+  function demande() { if (!image) image = requestAnimationFrame(rendu); }
+  addEventListener("scroll", demande, { passive: true });
+  // Une nouvelle taille d'écran : tout se recalcule, même si l'on n'a pas défilé
+  addEventListener("resize", function () { scenes.forEach(function (s) { s.dit = null; }); demande(); });
+  addEventListener("load", function () { scenes.forEach(function (s) { s.dit = null; }); demande(); });
+  rendu(0);
 })();
