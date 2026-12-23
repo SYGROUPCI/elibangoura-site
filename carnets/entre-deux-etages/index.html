@@ -195,7 +195,8 @@ const dixSecondes=()=>new Promise(ok=>{let der=-1,vu=performance.now();if(calme)
  const tic=t=>{const h=(t-depart)/1000,f=calme?0:film.currentTime;if(f!==der){der=f;vu=t}const s=(calme||t-vu>700?Math.max(f,h):f)-AVANT;
   if(s>=0){const a=Math.min(10,s*10/DUREE);e.n=sens>0?10-a:a;if(s>(sens>0?.5:1.4))dis(-1)}pose();if(s>=DUREE-.04||h>24)ok();else requestAnimationFrame(tic)};requestAnimationFrame(tic)});
 const plaque=id=>['eteint','enfonce','bas-lu','bas-enfonce'].forEach(i=>$(i).style.opacity=+(i===id));
-let suite=1;async function appelle(v){if(etat!=='attend')return;etat='monte';sens=v;pose();$('bras').setAttribute('d',v>0?'M78-246C98-206 134-196 186-211':'M78-246C98-190 134-172 186-181');$('appel').classList.toggle('choisi',v>0);$('descend').classList.toggle('choisi',v<0);son();amorce();V.classList.remove('attend');
+// un clic pendant que la silhouette arrive n'est pas perdu : l'ascenseur part dès qu'elle est là
+let suite=1,envie=0,arrivee=true;async function appelle(v){if(arrivee&&!envie){envie=sens=v;son();amorce();clic()}if(etat!=='attend')return;etat='monte';sens=v;pose();$('bras').setAttribute('d',v>0?'M78-246C98-206 134-196 186-211':'M78-246C98-190 134-172 186-181');$('appel').classList.toggle('choisi',v>0);$('descend').classList.toggle('choisi',v<0);son();amorce();V.classList.remove('attend');
  if(e.p<.9){vers('p',1,500);await marche(2,1000,[['m',0]])}
  await Promise.all([vers('b',1,260),reveil(1000)]);plaque(v>0?'enfonce':'bas-enfonce');V.classList.add('allume');clic();if(navigator.vibrate)navigator.vibrate(18);
  await attends(190);plaque(v>0?'':'bas-lu');dis(v>0?-1:2);vers('b',0,420);ronfle(true);
@@ -213,7 +214,7 @@ let suite=1;async function appelle(v){if(etat!=='attend')return;etat='monte';sen
  try{const l=JSON.parse(localStorage.getItem('eb-lus'))||[];if(!l.includes('3'))localStorage.setItem('eb-lus',JSON.stringify([...l,'3'].slice(-200)))}catch(x){}}
 $('appel').addEventListener('click',()=>appelle(1));$('descend').addEventListener('click',()=>appelle(-1));$('porte').addEventListener('click',()=>appelle(suite));
 addEventListener('resize',()=>{mesure();pose()});
-(async()=>{pose();vers('p',1,900);await marche(3,2100,[['m',0]]);etat='attend'})();
+(async()=>{pose();vers('p',1,900);await marche(3,2100,[['m',0]]);arrivee=false;etat='attend';if(envie)appelle(envie)})();
 window.__etat=()=>etat+' '+dits.findIndex(d=>d.classList.contains('vu'))+' '+e.k.toFixed(2)+' '+e.o.toFixed(2)+' '+e.n.toFixed(2);
 })();
 </script>
