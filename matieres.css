@@ -2,6 +2,9 @@
    Papier coton pressé, cire, tirage satiné, bois, laiton, maille : tout est dessiné en CSS et en petits SVG, aucune image.
    Règle : relief et ombre pour les objets qu'on pourrait toucher ; l'interface reste plate.
    Chargée après les styles de chaque page. Voir DESIGN.md. */
+/* Safari 27.3 (Adaptive Dark Mode) assombrit lui-même les pages claires d'un iPhone en mode sombre, sauf si elles disent leurs couleurs.
+   La Maison a déjà son jour et sa nuit (lumiere.js) : le navigateur ne recolore rien. */
+:root{color-scheme:only light}
 :root{
   /* Le coton : un vrai relief (bruit éclairé en biais), gardé seulement dans ses creux */
   --coton:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='c' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.42 .5' numOctaves='3' seed='8' stitchTiles='stitch'/><feDiffuseLighting surfaceScale='.62' diffuseConstant='1' lighting-color='white'><feDistantLight azimuth='225' elevation='62'/></feDiffuseLighting><feColorMatrix values='0 0 0 0 .36  0 0 0 0 .25  0 0 0 0 .12  -.62 0 0 0 .555'/></filter><rect width='240' height='240' filter='url(%23c)'/></svg>");
