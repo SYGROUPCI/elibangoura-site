@@ -78,7 +78,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
 .ailleurs a{display:flex;align-items:baseline;justify-content:space-between;gap:14px;max-width:340px;margin:0 auto;padding:14px 4px;border-bottom:1px solid rgba(201,168,106,.2);text-decoration:none;color:var(--or-clair);transition:color .3s,padding .3s}
 .ailleurs a b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:26px;line-height:1}
 .ailleurs a small{font-size:14px;color:var(--or)}
-.maille-lien{margin-top:30px;text-align:center;font-size:14px;line-height:1.6}.maille-lien a{display:inline-flex;align-items:center;min-height:44px;color:var(--or-clair);text-underline-offset:4px}
+.direct{margin-top:14px;font-size:16px}.direct a{display:inline-flex;align-items:center;min-height:44px;color:#ead3a0;text-underline-offset:5px}
+[data-theme="jour"] .direct a{color:#5c4210}
+#lettre{scroll-margin-top:18px}
+
 .ailleurs a:focus-visible{outline:1px solid var(--or);outline-offset:3px}
 @media (hover:hover){.ailleurs a:hover{color:#fff;padding-left:12px}}
 
@@ -110,7 +113,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
 <header class="haut">
   <a class="retour" href="../">← Revenir au hall</a>
   <h1>Écrire</h1>
-  <p class="intro">Collaborations, presse, invitations : la lettre arrive directement chez Eli.</p>
+  <p class="intro">Collaborations, presse, invitations : votre lettre arrive directement chez moi.</p>
+  <p class="direct"><a href="#lettre">Écrire tout de suite</a></p>
 </header>
 
 <section class="ouvrir" id="ouvrir" aria-hidden="true">
@@ -138,14 +142,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
     <button class="envoyer" type="submit">Cacheter et envoyer</button>
     <p class="erreur" id="erreur" role="alert"></p>
     <p class="mention">Votre mot et votre adresse ne servent qu'à vous répondre. Rien n'est partagé ni revendu.</p>
+    <p class="mention"><a class="discret" href="/confidentialite/">Ce que devient votre lettre</a></p>
   </form>
   <nav class="ailleurs" aria-label="Écrire à Eli sur ses réseaux">
-    <h2>Ou écrivez-lui directement</h2>
+    <h2>Ou écrivez-moi directement</h2>
     <a href="https://ig.me/m/elisaabangoura" rel="noopener" target="_blank"><b>Instagram</b><small>message privé</small></a>
     <a href="https://m.me/elisabeth.bangoura.3" rel="noopener" target="_blank"><b>Messenger</b><small>message privé</small></a>
     <a href="https://www.tiktok.com/@sunshine11751" rel="me noopener" target="_blank"><b>TikTok</b><small>@sunshine11751</small></a>
   </nav>
-  <p class="maille-lien"><a href="../echarpe/">Ou laissez simplement une maille à l'écharpe des visiteurs</a></p>
 </div>
 </main>
 
@@ -157,7 +161,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
     <div class="rabat"></div>
     <div class="sceau"><i>EB</i></div>
   </div>
-  <p class="mot"><b>Votre mot est parti.</b><small>Eli vous répond dès qu'elle peut</small></p>
+  <p class="mot"><b>Votre mot est parti.</b><small>Je vous réponds dès que je peux</small></p>
   <a href="../">Revenir au hall</a>
 </div>
 
@@ -165,6 +169,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
 (function () {
   "use strict";
   var calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // « Écrire tout de suite » : la page glisse jusqu'à la lettre, et seulement pour ce lien
+  var direct = document.querySelector(".direct a"), racine = document.documentElement;
+  if (direct && !calme) direct.addEventListener("click", function () { racine.style.scrollBehavior = "smooth"; setTimeout(function () { racine.style.scrollBehavior = ""; }, 1200); });
   var ouvrir = document.getElementById("ouvrir");
   var seg = function (p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); };
   // Lissage : la scène rattrape le défilement en douceur au lieu de sauter à chaque cran de molette
@@ -223,8 +230,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
 <div id="garde"></div>
 <script>
   // Vérification anti-robot invisible (Cloudflare Turnstile), seulement sur le vrai site : le visiteur ne voit rien
-  var garde = null, attente = null;
+  var garde = null, attente = null, gardeAppelee = false;
   function jeton() {
+    appelleGarde();
+    return garde != null || !gardeAppelee ? jetonPret() : new Promise(function (ok) {
+      var t0 = Date.now(); (function voir() { if (garde != null) return jetonPret().then(ok); if (Date.now() - t0 > 8000) return ok(""); setTimeout(voir, 80); })();
+    });
+  }
+  function jetonPret() {
     return new Promise(function (ok) {
       if (!window.turnstile || garde == null) return ok("");
       var t = turnstile.getResponse(garde); if (t) return ok(t);
@@ -232,7 +245,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
     });
   }
   window.gardeOk = function () { garde = turnstile.render("#garde", { sitekey: "0x4AAAAAAG7KhzYDmKJxqrLP", callback: function (t) { if (attente) { attente(t); attente = null; } } }); };
-  if (location.hostname === "elibangoura.com") { var g = document.createElement("script"); g.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=gardeOk"; g.async = true; document.head.appendChild(g); }
+  // Il pèse plus lourd que la page : on ne l'appelle qu'au premier geste dans le formulaire
+  function appelleGarde() {
+    if (gardeAppelee || location.hostname !== "elibangoura.com") return; gardeAppelee = true;
+    var g = document.createElement("script"); g.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=gardeOk"; g.async = true; document.head.appendChild(g);
+  }
+  ["focusin", "pointerdown", "input"].forEach(function (n) { document.getElementById("lettre").addEventListener(n, appelleGarde, { once: true, passive: true }); });
 </script>
 </body>
 </html>

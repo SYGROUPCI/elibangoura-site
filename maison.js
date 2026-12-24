@@ -113,14 +113,17 @@
       // Écran large en une colonne (paysage, zoom) : le texte se range sous la photo, le fil passe à sa gauche
       if (seuil) seuil.style.left = W >= 600 ? Math.round(cx - coeur.offsetWidth / 2) + "px" : "";
       var basSeuil = seuil ? seuil.getBoundingClientRect().bottom - hautHall : 0;
-      debutMondes = Math.max(H, basSeuil + 30);
+      debutMondes = Math.max(H * 0.72, basSeuil + 24); // la lampe pointe dès le premier écran
       pasTel = Math.max(H * 0.68 / (n - 1), hM + 14);
-      premierTel = debutMondes + Math.max(H * 0.2, 80 + hM / 2);
-      finHall = Math.max(2 * H, premierTel + (n - 1) * pasTel + hM / 2 + 40);
+      // La lampe pend au-dessus du titre « Les mondes de la Maison » : elle éclaire l'entrée des mondes (112 px pour elle)
+      premierTel = debutMondes + 112 + Math.max(H * 0.13, 80 + hM / 2);
+      finHall = Math.max(debutMondes + H, premierTel + (n - 1) * pasTel + hM / 2 + 40);
+      var cran2 = document.querySelector(".cran-2"); if (cran2) cran2.style.top = debutMondes + "px";
       hall.style.height = finHall + "px";
-      if (titreMondes) titreMondes.style.top = (debutMondes + 54) + "px";
+      if (titreMondes) titreMondes.style.top = (debutMondes + 166) + "px";
+      hall.style.setProperty("--titre-y", (debutMondes + 166) + "px");
       // Le défilement « aimanté » en deux écrans ne vaut que si tout tient dans deux écrans
-      racine.style.scrollSnapType = finHall > 2 * H + 1 ? "none" : "";
+      racine.style.scrollSnapType = finHall > debutMondes + H + 1 ? "none" : "";
     } else {
       if (titreMondes) titreMondes.style.top = "";
       var seuilL = document.querySelector(".seuil"); if (seuilL) seuilL.style.left = "";

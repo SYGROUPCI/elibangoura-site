@@ -16,7 +16,7 @@
     var H = innerHeight, dt = avant ? Math.min(100, Math.max(0, t - avant)) : 16.7, k = 1 - Math.exp(-dt / RATTRAPE), encore = false;
     scenes.map(function (s) {
       var r = s.el.getBoundingClientRect(), h = s.scene && s.scene.clientHeight || H;
-      s.cible = calme ? 1 : Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - h - 1)));
+      s.cible = calme ? 1 : Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - h - 2)));
       s.loin = r.bottom < 0 || r.top > H;
       return s;
     }).forEach(function (s) {

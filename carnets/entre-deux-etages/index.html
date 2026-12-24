@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Entre deux étages","author":{"@id":"https://elibangoura.com/#elisabeth"},"image":"https://elibangoura.com/og/ascenseur.jpg","inLanguage":"fr"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Entre deux étages","datePublished":"2026-12-23","author":{"@type":"Person","@id":"https://elibangoura.com/#elisabeth","name":"Elisabeth Bangoura","url":"https://elibangoura.com/"},"image":"https://elibangoura.com/og/ascenseur.jpg","inLanguage":"fr"}</script>
 <link rel="preload" href="../../photos/ascenseur/pres.webp" as="image">
 <style>
 @font-face{font-family:"Instrument Serif";src:url(../../fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-display:swap}
@@ -122,7 +122,7 @@ footer a{color:inherit;display:inline-flex;align-items:center;min-height:44px;te
  <p class="phrase cabine chute">Sauf elle.</p>
  </div>
 </div></main>
-<footer><a href="../../">← Revenir au hall</a><span>© 2026 Eli Bangoura</span></footer>
+<footer><a href="../../">← Revenir au hall</a><span>© 2026 Eli Bangoura</span><a class="discret" href="/confidentialite/">Confidentialité</a></footer>
 <script>
 (()=>{const $=i=>document.getElementById(i),V=$('vue'),dits=[...document.querySelectorAll('.phrase')],calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // e : l'état de la scène. o portes, k approche dans la cabine, m marche (avant d'arriver), pas : balancement, p présence de l'ombre, b bras, n compte
@@ -186,11 +186,12 @@ async function marche(n,ms,o){e.pas=0;e.amp=1;for(let i=0;i<n;i++)pied((i+.92)*m
 const films=[$('film'),$('envers')],DUREE=9.7,AVANT=5.4;films.forEach(f=>{f.muted=true;if(calme)f.remove()});if(calme)$('photo').src='/photos/ascenseur/eli-sourire.webp';
 let film=films[0],joue=false,depart=0;
 const prend=(f,u)=>new Promise(ok=>{f.oncanplaythrough=f.onerror=ok;f.preload='auto';f.src='/carnets/entre-deux-etages/'+u;f.load();attends(4000).then(ok)}),
- prete=async ms=>{const t=performance.now();while(film.readyState<3&&!film.error&&performance.now()-t<ms)await attends(60)};if(!calme)prend(films[0],'eli.mp4').then(()=>prend(films[1],'eli-envers.mp4'));
+ prete=async ms=>{const t=performance.now();while(film.readyState<3&&!film.error&&performance.now()-t<ms)await attends(60)};// un seul film à l'ouverture ; celui du retour vient pendant le premier trajet, ou dès qu'on vise le bouton
+const cherche=i=>{if(!calme&&!films[i].src)prend(films[i],i?'eli-envers.mp4':'eli.mp4')};cherche(0);['pointerenter','focus','touchstart'].forEach(n=>$('descend').addEventListener(n,()=>cherche(1),{once:true,passive:true}));
 // le doigt autorise la vidéo (iPhone) ; elle attend derrière la porte fermée
-const amorce=()=>{if(calme)return;film=films[sens>0?0:1];films.forEach(f=>f.hidden=f!==film);$('photo').src=sens>0?'/photos/ascenseur/eli-debut.webp':'/photos/ascenseur/eli-fin.webp';const f=film,p=f.play();if(p)p.then(()=>{if(!joue){f.pause();f.currentTime=0}}).catch(()=>{})};
+const amorce=()=>{if(calme)return;cherche(sens>0?0:1);film=films[sens>0?0:1];films.forEach(f=>f.hidden=f!==film);$('photo').src=sens>0?'/photos/ascenseur/eli-debut.webp':'/photos/ascenseur/eli-fin.webp';const f=film,p=f.play();if(p)p.then(()=>{if(!joue){f.pause();f.currentTime=0}}).catch(()=>{})};
 // elle part avec les portes : jamais d'image arrêtée dans le miroir
-const lance=()=>{joue=true;depart=performance.now();if(!calme){film.currentTime=0;const p=film.play();if(p)p.catch(()=>{})}};
+const lance=()=>{joue=true;cherche(sens>0?1:0);depart=performance.now();if(!calme){film.currentTime=0;const p=film.play();if(p)p.catch(()=>{})}};
 const dixSecondes=()=>new Promise(ok=>{let der=-1,vu=performance.now();if(calme)depart=vu-3900;
  const tic=t=>{const h=(t-depart)/1000,f=calme?0:film.currentTime;if(f!==der){der=f;vu=t}const s=(calme||t-vu>700?Math.max(f,h):f)-AVANT;
   if(s>=0){const a=Math.min(10,s*10/DUREE);e.n=sens>0?10-a:a;if(s>(sens>0?.5:1.4))dis(-1)}pose();if(s>=DUREE-.04||h>24)ok();else requestAnimationFrame(tic)};requestAnimationFrame(tic)});

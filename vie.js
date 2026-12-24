@@ -80,7 +80,7 @@
     else { th = 0; w = 0; pose(); boucle = 0; avant = 0; }
   }
   function lance() { if (!boucle && !calme.matches) boucle = requestAnimationFrame(pas); }
-  function pousse(deg) { if (calme.matches) return; th = deg; w = 0; lance(); }
+  function pousse(deg) { if (calme.matches) return; w += deg * 5.9; lance(); } // un élan, jamais un saut : la photo part de sa place
 
   function pivot() {
     var r = pola.getBoundingClientRect();

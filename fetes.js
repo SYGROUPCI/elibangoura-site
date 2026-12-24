@@ -125,7 +125,7 @@
     function retire(f) { f.e.remove(); var i = vivants.indexOf(f); if (i >= 0) vivants.splice(i, 1); if (reste === 0 && !vivants.some(function (v) { return !v.pose; })) suite(true); }
 
     // Ceux qui se sont déjà posés, au bas du hall ; un seul est resté accroché au polaroid
-    (tel ? [[9, 30, 0], [18, 22, 1], [80, 24, 2], [89, 32, 1]] : [[3.4, 34, 1], [6.1, 46, 0], [9.6, 30, 2], [13, 24, 1], [22, 26, 0], [77, 28, 2], [81, 26, 0], [92, 42, 1], [95.4, 32, 2]]).forEach(function (p) {
+    (tel ? [[9, 30, 0], [18, 22, 1], [80, 24, 2], [89, 32, 1]] : [[3.4, 34, 1], [6.1, 46, 0], [9.6, 30, 2], [13, 24, 1], [22, 26, 0], [77, 28, 2], [81, 26, 0], [73, 42, 1], [69.6, 32, 2]]).forEach(function (p) {
       var g = saison === "hiver" ? 1 : 1.25, f = objet(Math.round(p[1] * g), S.pose[p[2] % S.pose.length]); f.pose = true; f.e.classList.add("pose");
       f.e.style.left = p[0] + "%"; f.e.style.transform = "translate(-50%,0) rotate(" + Math.round(f.a) + "deg)"; f.e.style.bottom = (15 - f.t * .16) + "px"; couche.appendChild(f.e);
     });
@@ -140,8 +140,14 @@
     var textes = [];
     function mesure() {
       var o = hall.getBoundingClientRect(); textes = [];
-      hall.querySelectorAll(".nom,.sous,.heure,.monde .t,.monde .q,.bio,.suivre,.titre-mondes,.pied,.langues,.lumiere,.grappe").forEach(function (n) {
+      hall.querySelectorAll(".nom,.sous,.heure,.monde .t,.monde .q,.bio,.suivre,.titre-mondes,.pied,.langues,.lumiere,.grappe,.vers-echarpe,.echarpe-murale").forEach(function (n) {
         var r = n.getBoundingClientRect(); if (r.width) textes.push([r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]);
+      });
+      // Ceux du sol laissent la place aux mots du bas
+      var mots = [].map.call(hall.querySelectorAll(".heure,.pied,.vers-echarpe,.echarpe-murale"), function (n) { var g = document.createRange(); g.selectNodeContents(n); var r = g.getBoundingClientRect(); return [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]; });
+      vivants.forEach(function (f) {
+        if (!f.pose || !f.e.classList.contains("pose")) return; var b = f.e.offsetLeft - f.t / 2 - 4, h = f.e.offsetTop;
+        f.e.style.visibility = mots.some(function (r) { return b < r[2] && b + f.t + 8 > r[0] && h < r[3] && h + f.t > r[1]; }) ? "hidden" : "";
       });
     }
     function gene(f) { var m = f.t * .5; return textes.some(function (r) { return f.x > r[0] - m && f.x < r[2] + m && f.y > r[1] - m && f.y < r[3] + m; }); }
@@ -259,7 +265,7 @@
     var mot = document.createElement("span"); mot.className = "quand"; function vignette() { var i = new Image(210, 210); i.alt = ""; i.decoding = "async"; i.src = "/fetes/" + (fini ? "grappe-nue" : "grappe") + ".webp"; return i; }
     b.appendChild(vignette()); b.appendChild(mot);
     // Au téléphone, la grappe pend à côté de « Suivre le fil » ; ailleurs, dans le coin du hall
-    function place() { var ou = racine.getAttribute("data-mode") === "tel" && document.querySelector(".seuil") || hall; if (b.parentNode !== ou) ou.appendChild(b); }
+    function place() { var ou = racine.getAttribute("data-mode") === "tel" && document.querySelector(".seuil") || hall; if (b.parentNode !== ou) ou.appendChild(b); ou.classList.toggle("aux-raisins", ou !== hall); }
     place(); addEventListener("resize", function () { setTimeout(place, 60); });
     function deux(n) { return (n < 10 ? "0" : "") + n; }
     function compte() {
@@ -470,7 +476,7 @@
     }[L];
     // Les images : [nom, largeur, hauteur] de la version légère (la version fine fait le double)
     var IM = { tel: ["guirlande-tel", 600, 128], large: ["guirlande", 1100, 160], gauche: ["guirlande-gauche", 500, 154], droite: ["guirlande-droite", 500, 155] };
-    var TEXTES = ".nom,.sous,.heure,.monde .t,.monde .q,.bio,.suivre,.titre-mondes,.pied,.langues,.lumiere,.grappe,.vers-echarpe";
+    var TEXTES = ".nom,.sous,.heure,.monde .t,.monde .q,.bio,.suivre,.titre-mondes,.pied,.langues,.lumiere,.grappe,.vers-echarpe,.echarpe-murale";
     function piece(k) {
       var g = document.createElement("div"), i = document.createElement("img"), m = IM[k];
       g.className = "guirlande"; g.hidden = true; i.alt = ""; i.decoding = "async"; i.width = m[1]; if (m[2]) i.height = m[2];

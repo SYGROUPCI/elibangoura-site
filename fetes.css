@@ -23,7 +23,7 @@
 .grappe:focus-visible{outline:1px solid var(--or);outline-offset:4px}
 .grappe.minuit img{animation:grappe-sonne 1.1s ease-in-out 3}
 @keyframes grappe-sonne{25%{transform:rotate(7deg)}75%{transform:rotate(-7deg)}}
-.js[data-mode="tel"] .grappe{right:-10px;bottom:34px;width:min(122px,calc(100vw - 254px))}
+.js[data-mode="tel"] .grappe{right:-10px;bottom:104px;width:min(122px,calc(100vw - 254px))}
 .js[data-mode="tel"] .grappe img{width:min(112px,100%);height:auto;aspect-ratio:1}
 .js[data-mode="tel"] .grappe .quand{font-size:17px;margin-top:4px}
 .avec-carton :is(.grappe,.neige,.flocon){opacity:0}

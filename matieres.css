@@ -157,9 +157,8 @@
 /* la vitre */
 .piece .socle::after{content:"";position:absolute;inset:-35px -31px -29px;pointer-events:none;
   background:linear-gradient(112deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.04) 24%,transparent 24.4%,transparent 60%,rgba(255,255,255,.07) 60.4%,rgba(255,255,255,.02) 74%,transparent 74.4%)}
-.piece .tour i{background-image:linear-gradient(90deg,rgba(0,0,0,.12),rgba(255,255,255,.05),rgba(0,0,0,.12)),var(--maille);background-size:auto,12px 11px}
 .piece .sol{bottom:-16px;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent)}
-.piece .vues{inset:-6% -8%}
+.piece:not(.modele) .vues{inset:-6% -8%}
 .piece .fiche{position:relative;margin-top:46px;padding:24px 30px 18px;max-width:min(86vw,440px);color:#2a1d36;border-radius:3px;
   background:var(--coton),linear-gradient(170deg,#fbf4e7,#ecdfc9);transform:rotate(-1deg);
   box-shadow:var(--tranche),0 14px 24px -10px rgba(0,0,0,.7)}
@@ -229,7 +228,7 @@ body:has(.retour) ::selection{background:#5b2a86;color:#f3ece2}
 
 /* ============================== 10. Grands écrans (1800 px et plus) : les objets gardent leur présence ============================== */
 @media (min-width:1800px){
-  .js .hall:not([data-mode="tel"]) .coeur{width:clamp(96px,min(14vw,25vh),max(180px,min(10vw,18.5vh)))}
+  .js:not([data-mode="tel"]) .hall .coeur{width:clamp(96px,min(14vw,25vh),max(180px,min(10vw,18.5vh)))}
   .js .hall[data-mode="couronne"] .monde .t{font-size:max(34px,1.8vw)}
   .js .hall .monde .q{font-size:max(13px,.62vw)}
   .hall .nom{font-size:min(3.1vw,6.2svh)}.hall .sous,.hall .pied{font-size:max(13px,.6vw)}.hall .heure{font-size:max(17px,.85vw)}
@@ -285,11 +284,11 @@ body>.langues{position:absolute;z-index:20;right:calc(14px + env(safe-area-inset
 @media (max-width:379px){body>.langues{position:relative;right:auto;top:auto;margin:calc(12px + env(safe-area-inset-top)) 14px -18px auto}}
 /* Dans le hall : sous « Suivre le fil » au téléphone (le pouce y est), en haut à droite ailleurs */
 .hall>.langues{position:absolute;z-index:6;right:calc(26px + env(safe-area-inset-right));top:calc(24px + env(safe-area-inset-top));color:#ead3a0}
-@media (max-width:599px){.js[data-mode="tel"] .hall>.langues{display:none}}
-@media (min-width:600px){.seuil .langues{display:none}}
+/* Téléphone : les langues et la lumière tout en haut, le nom dessous ; les mondes arrivent plus vite */
+@media (max-width:599px){.js[data-mode="tel"] .hall{--reglages:66px}.js[data-mode="tel"] .marque{top:calc(94px + env(safe-area-inset-top))}
+  .js[data-mode="tel"] .hall>.langues{top:calc(16px + env(safe-area-inset-top));right:calc(18px + env(safe-area-inset-right))}}
 /* tablette debout : le nom occupe toute la largeur, le fil passe dessous */
 @media (min-width:600px) and (max-width:1000px) and (min-height:560px){.hall>.langues{top:calc(92px + env(safe-area-inset-top))}}
-.seuil .langues{margin:12px 0 0 -8px;color:#ead3a0}
 html:not(.js) .hall>.langues{position:relative;right:auto;top:auto;margin:18px auto 0}
 /* Sur le carton d'entrée : sous le carton ; écran bas : dans le coin */
 .seuil-carton .langues{color:#ead3a0;margin-bottom:-14px}
@@ -435,10 +434,8 @@ html:not(.js) .hall>.langues{position:relative;right:auto;top:auto;margin:18px a
 .lumiere-va::view-transition-new(root){z-index:2}
 
 /* Sa place. Hall au téléphone : à côté du fil des langues. Ailleurs : en haut à gauche du hall, en bas des carnets, ou sous le fil pendu (ordinateur). */
-.seuil .lumiere{margin:14px 0 0 -8px;color:#cdbfd8}
 .hall>.lumiere{position:absolute;z-index:6;left:calc(28px + env(safe-area-inset-left));top:calc(26px + env(safe-area-inset-top));color:#cdbfd8}
-@media (max-width:599px){.js[data-mode="tel"] .hall>.lumiere{display:none}}
-@media (min-width:600px){.seuil .lumiere{display:none}}
+@media (max-width:599px){.js[data-mode="tel"] .hall>.lumiere{margin:0;top:calc(16px + env(safe-area-inset-top));left:calc(18px + env(safe-area-inset-left))}}
 @media (min-width:600px) and (max-width:1000px) and (min-height:560px){.hall>.lumiere{top:calc(92px + env(safe-area-inset-top))}}
 .seuil-carton .lumiere{display:none}
 /* Dans un monde : après la porte, au bas de la page ; sur ordinateur, en haut à gauche */
@@ -604,3 +601,8 @@ a:active .mv-fl.d{transform:translateX(2px)}
 [data-theme="jour"] .porte[href$="fait-main/"]{--f:#d5e0cf!important;--e:#24352a!important;--o:#553a0a!important}
 [data-theme="jour"] .porte[href$="ecrire/"]{--f:#ddd6c9!important;--e:#2a1d36!important;--o:#5c4210!important}
 [data-theme="nuit"] .porte:is([href$="maison/"],[href$="carnets/"]){--f:#2a1c36!important;--e:#efe0c4!important;--o:#d6b678!important}
+
+/* Le lien vers la page Confidentialité, discret mais assez grand pour le doigt */
+.discret{display:inline-flex;align-items:center;min-height:44px;margin-left:8px;color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}.mention .discret{margin-left:0}.discret:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+/* Écran peu haut : la photo se fait plus petite, sa pince ne mord plus sur « j'apprends l'espagnol » */
+@media (min-width:600px) and (min-height:560px) and (max-height:720px){.js[data-mode="couronne"] .hall .coeur{width:clamp(96px,min(14vw,52vh - 197px),180px)}}

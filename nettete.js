@@ -24,6 +24,7 @@
     var bas = {}, fonds = [], imgs = [];
     [].forEach.call(document.querySelectorAll("body *"), function (e) {
       if (e.tagName === "IMG") { var s = e.currentSrc || e.src, f = fine(s); if (f !== s) { bas[f] = 1; imgs.push([e, f]); } }
+      if (e.tagName === "image") { var h = e.href.baseVal, g = fine(h); if (g !== h) { bas[g] = 1; imgs.push([e, g]); } }
       [null, "::before", "::after"].forEach(function (p) {
         var v = getComputedStyle(e, p).backgroundImage, n = 0; if (v.indexOf(".webp") < 0) return;
         (v.match(ADR) || []).forEach(function (u) { var f = fine(u); if (f !== u) { bas[f] = 1; n = 1; } });
@@ -33,7 +34,7 @@
     Promise.all(Object.keys(bas).map(charge)).then(function () {
       [].forEach.call(document.styleSheets, function (f) { try { regles(f.cssRules, f.href || location.href); } catch (e) {} });
       fonds.forEach(function (x) { x[0].style.backgroundImage = x[1].replace(ADR, pret); });
-      imgs.forEach(function (x) { if (la[x[1]]) { x[0].removeAttribute("srcset"); x[0].src = x[1]; } });
+      imgs.forEach(function (x) { if (!la[x[1]]) return; if (x[0].tagName === "image") x[0].setAttribute("href", x[1]); else { x[0].removeAttribute("srcset"); x[0].src = x[1]; } });
       document.documentElement.classList.add("fin");
     });
   }

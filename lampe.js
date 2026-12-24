@@ -14,13 +14,14 @@
   b.type = "button"; b.className = "lampe"; b.setAttribute("aria-label", nom); b.title = nom;
   b.innerHTML = '<span class="corps"><i class="eteinte"></i><i class="allumee"></i><i class="chaine"></i></span>';
   halo.className = "halo-lampe"; halo.setAttribute("aria-hidden", "true");
-  /* Ordinateur et tablette : pendue au plafond, près du réglage de la lumière. Téléphone : à un clou de laiton, à côté du même réglage. */
-  var seuil = hall.querySelector(".seuil");
-  function place() {
-    var h = racine.getAttribute("data-mode") === "tel" && seuil ? seuil : hall;
-    if (b.parentNode !== h) { h.insertBefore(halo, h.firstChild); h.appendChild(b); }
+  /* Ordinateur et tablette : pendue au plafond, près du réglage de la lumière. Téléphone : à un clou de laiton, au-dessus du titre « Les mondes de la Maison », qu'elle éclaire. */
+  hall.insertBefore(halo, hall.firstChild); hall.appendChild(b);
+  /* Le premier soir, elle s'allume quand on la voit : sur téléphone, en arrivant dessous */
+  function vueAlors(f) {
+    if (!("IntersectionObserver" in window)) return setTimeout(f, 1400);
+    var o = new IntersectionObserver(function (l) { if (l.some(function (x) { return x.isIntersecting; })) { o.disconnect(); setTimeout(f, racine.getAttribute("data-mode") === "tel" ? 350 : 1400); } }, { threshold: .6 });
+    o.observe(b);
   }
-  place(); new MutationObserver(place).observe(racine, { attributes: true, attributeFilter: ["data-mode"] });
 
   function pose(oui, doux) {
     b.setAttribute("aria-pressed", String(oui)); racine.classList.toggle("lampe-allumee", oui);
@@ -28,7 +29,7 @@
   }
   var g = lis(), dep = g && g.theme === racine.getAttribute("data-theme") ? g : null, vue = !!g;
   if (dep) pose(dep.oui);
-  else if (nuit() && !vue && !calme.matches) { pose(false); setTimeout(function () { if (nuit() && b.getAttribute("aria-pressed") === "false" && !lis()) { pose(true, true); retient(); } }, 1400); }
+  else if (nuit() && !vue && !calme.matches) { pose(false); vueAlors(function () { if (nuit() && b.getAttribute("aria-pressed") === "false" && !lis()) { pose(true, true); retient(); } }); }
   else pose(nuit());
   function retient() { garde({ theme: racine.getAttribute("data-theme"), oui: b.getAttribute("aria-pressed") === "true" }); }
   new MutationObserver(function () { pose(nuit(), true); retient(); }).observe(racine, { attributes: true, attributeFilter: ["data-theme"] });

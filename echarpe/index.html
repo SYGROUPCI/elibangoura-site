@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://elibangoura.com/echarpe/">
 <meta property="og:title" content="L'écharpe des visiteurs · Eli Bangoura">
 <meta property="og:description" content="Une maille par visiteur, de la couleur qu'il veut.">
-<meta property="og:image" content="https://elibangoura.com/og/ecrire.jpg">
+<meta property="og:image" content="https://elibangoura.com/og/echarpe.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,7 +36,7 @@ h1{margin-top:30px;font-family:"Instrument Serif",serif;font-style:italic;font-w
 .compte b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:30px;color:var(--ivoire)}
 
 /* L'écharpe : suspendue à une baguette de bois, le dernier rang encore sur l'aiguille */
-.atelier{display:flex;flex-direction:column;align-items:center;margin:34px auto 0;padding:0 16px}
+.atelier{display:flex;flex-direction:column;align-items:center;margin:6px auto 0;padding:0 16px 34px}
 .baguette{position:relative;z-index:2;width:min(92vw,420px);height:16px;border-radius:8px;
   background:linear-gradient(180deg,#e7c493 0%,#b98a52 38%,#8a5d2e 72%,#5e3b1a 100%);box-shadow:0 6px 10px -4px rgba(0,0,0,.7)}
 .baguette::before,.baguette::after{content:"";position:absolute;top:-5px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#e9c99b 0%,#a8773f 55%,#5e3b1a 100%);box-shadow:0 3px 5px rgba(0,0,0,.6)}
@@ -48,11 +48,11 @@ h1{margin-top:30px;font-family:"Instrument Serif",serif;font-style:italic;font-w
 .aiguille::before{content:"";position:absolute;left:-2px;top:-6px;width:20px;height:21px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#f0c6cf 0%,#8c1d3a 60%,#4e0d20 100%)}
 
 /* Choisir sa laine */
-.choix{max-width:560px;margin:42px auto 0;padding:0 22px calc(60px + env(safe-area-inset-bottom));text-align:center}
+.choix{max-width:560px;margin:30px auto 0;padding:0 22px 30px;text-align:center}
 .choix h2{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:32px;line-height:1.1;color:var(--ivoire)}
 .laines{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px;border:0}
-.laines legend{width:100%;margin-bottom:6px;font-size:14px;color:var(--brume)}
-.laine{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:66px;cursor:pointer;font-size:12px;color:var(--brume)}
+.laines legend{width:100%;margin-bottom:18px;font-size:14px;color:var(--brume)}
+.laine{position:relative;display:flex;flex-direction:column;align-items:center;gap:11px;width:66px;cursor:pointer;font-size:12px;color:var(--brume)}
 .laine input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .laine canvas{width:48px;height:48px;border-radius:50%;box-shadow:0 4px 8px rgba(0,0,0,.55);transition:transform .25s ease}
 .laine input:checked + canvas{transform:scale(1.14);outline:2px solid var(--or-clair);outline-offset:3px}
@@ -83,28 +83,34 @@ h1{margin-top:30px;font-family:"Instrument Serif",serif;font-style:italic;font-w
   <p class="compte" id="compte" aria-live="polite"></p>
 </header>
 
+<form class="choix" id="choix">
+  <div class="scene" id="scene"><div class="pose">
+  <h2>Laissez une trace de votre passage</h2>
+  <fieldset class="laines" id="laines"><legend>Choisissez votre laine</legend></fieldset>
+  </div><canvas id="geste" width="760" height="570" aria-hidden="true"></canvas></div>
+  <button type="submit" class="tricoter" id="tricoter">Tricoter ma maille</button>
+  <p class="merci" id="merci" aria-live="polite"></p>
+  <p class="mention">Une maille par jour et par visiteur. Votre nom n'est jamais demandé.</p>
+  <p class="mention"><a class="discret" href="/confidentialite/">Confidentialité</a></p>
+</form>
+<div id="garde"></div>
 <div class="atelier" aria-hidden="true">
   <div class="baguette"></div>
   <div class="toile"><canvas id="echarpe" width="700" height="78"></canvas></div>
   <div class="aiguille"></div>
 </div>
-
-<form class="choix" id="choix">
-  <div class="scene" id="scene"><div class="pose">
-  <h2>Ajoutez votre maille</h2>
-  <fieldset class="laines" id="laines"><legend>Choisissez votre laine</legend></fieldset>
-  </div><canvas id="geste" width="760" height="570" aria-hidden="true"></canvas></div>
-  <button type="submit" class="tricoter" id="tricoter">Tricoter ma maille</button>
-  <p class="merci" id="merci" aria-live="polite"></p>
-  <p class="mention">Une maille par jour et par visiteur. On ne garde que la couleur : ni nom, ni adresse.</p>
-</form>
-<div id="garde"></div>
 </main>
 <script>
 (function () {
   // Vérification anti-robot invisible (Cloudflare Turnstile), seulement sur le vrai site : le visiteur ne voit rien
-  var garde = null, attente = null;
+  var garde = null, attente = null, gardeAppelee = false;
   function jeton() {
+    appelleGarde();
+    return garde != null || !gardeAppelee ? jetonPret() : new Promise(function (ok) {
+      var t0 = Date.now(); (function voir() { if (garde != null) return jetonPret().then(ok); if (Date.now() - t0 > 8000) return ok(""); setTimeout(voir, 80); })();
+    });
+  }
+  function jetonPret() {
     return new Promise(function (ok) {
       if (!window.turnstile || garde == null) return ok("");
       var t = turnstile.getResponse(garde); if (t) return ok(t);
@@ -112,7 +118,12 @@ h1{margin-top:30px;font-family:"Instrument Serif",serif;font-style:italic;font-w
     });
   }
   window.gardeOk = function () { garde = turnstile.render("#garde", { sitekey: "0x4AAAAAAG7KhzYDmKJxqrLP", execution: "execute", callback: function (t) { if (attente) { attente(t); attente = null; } } }); };
-  if (location.hostname === "elibangoura.com") { var g = document.createElement("script"); g.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=gardeOk"; g.async = true; document.head.appendChild(g); }
+  // Il pèse plus lourd que la page : on ne l'appelle qu'au premier geste dans le formulaire
+  function appelleGarde() {
+    if (gardeAppelee || location.hostname !== "elibangoura.com") return; gardeAppelee = true;
+    var g = document.createElement("script"); g.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=gardeOk"; g.async = true; document.head.appendChild(g);
+  }
+  ["focusin", "pointerdown", "input"].forEach(function (n) { document.getElementById("choix").addEventListener(n, appelleGarde, { once: true, passive: true }); });
 
   var LAINES = [["Aubergine", [91, 42, 134]], ["Bordeaux", [140, 29, 58]], ["Or", [201, 168, 106]], ["Crème", [239, 230, 214]], ["Rose amande", [217, 160, 174]], ["Olive", [111, 122, 58]], ["Bleu nuit", [44, 62, 102]], ["Rouille", [181, 86, 42]]];
   var COLS = 14, TW = 50, TH = 39, MAXR = 60, calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -145,16 +156,21 @@ h1{margin-top:30px;font-family:"Instrument Serif",serif;font-style:italic;font-w
   function compte() {
     var c = document.getElementById("compte");
     c.innerHTML = total ? (total > 1 ? "{n} mailles déjà tricotées" : "{n} maille déjà tricotée").replace("{n}", "<b>" + total + "</b>") : "La première maille vous attend.";
-    if (total && semaine) c.innerHTML += '<span class="semaine">, ' + "{s} cette semaine".replace("{s}", semaine) + "</span>";
+    if (total && semaine && semaine !== total) c.innerHTML += '<span class="semaine">, ' + "{s} cette semaine".replace("{s}", semaine) + "</span>";
   }
-  // Les pelotes : chacune est un petit carré de la même laine, tricoté en vrai relief
-  function pelotes() {
+  // Les pelotes : chacune est un petit carré de la même laine, tricoté en vrai relief. Leur place est prise tout de suite, la laine se peint dès que la maille est là
+  function places() {
     var fs = document.getElementById("laines");
     LAINES.forEach(function (l, i) {
       var lab = document.createElement("label"); lab.className = "laine";
       lab.innerHTML = '<input type="radio" name="laine" value="' + i + '"' + (i === 0 ? " checked" : "") + '><canvas width="96" height="96"></canvas><span>' + l[0] + "</span>";
       fs.appendChild(lab);
-      var cv = lab.querySelector("canvas"), x = cv.getContext("2d"), im = x.createImageData(96, 96), d = im.data, S = tuile.data;
+    });
+  }
+  function pelotes() {
+    var cvs = document.querySelectorAll("#laines canvas");
+    LAINES.forEach(function (l, i) {
+      var cv = cvs[i], x = cv.getContext("2d"), im = x.createImageData(96, 96), d = im.data, S = tuile.data;
       for (var y = 0; y < 96; y++) for (var X = 0; X < 96; X++) {
         var u = (X + 12) % TW, v = (y + 6) % TH, o = (v * TW + u) * 4, s = S[o] / 255 * 1.2, a = S[o + 1], q = (y * 96 + X) * 4;
         d[q] = teinte(l[1][0], s) * a / 255 + 22 * (1 - a / 255); d[q + 1] = teinte(l[1][1], s) * a / 255 + 14 * (1 - a / 255); d[q + 2] = teinte(l[1][2], s) * a / 255 + 28 * (1 - a / 255); d[q + 3] = 255;
@@ -214,11 +230,18 @@ h1{margin-top:30px;font-family:"Instrument Serif",serif;font-style:italic;font-w
     var b = document.getElementById("tricoter"); b.disabled = true; b.textContent = "À demain pour une autre maille";
   }
 
+  // L'écharpe du jour arrive avec la page (data-etat, posé par le serveur) : sa longueur est la bonne dès le premier affichage, rien ne saute
+  function recoit(j) { mailles = j.mailles || ""; debut = j.debut || 0; total = j.total || 0; semaine = j.semaine || 0; compte(); }
+  var etat0 = null; try { etat0 = JSON.parse(toile.getAttribute("data-etat")); } catch (e) {}
+  places();
+  if (etat0) { recoit(etat0); toile.width = COLS * TW; toile.height = Math.min(MAXR, Math.max(1, Math.ceil(mailles.length / COLS))) * TH + 10; }
+
   var img = new Image();
   img.onload = function () {
     var c = document.createElement("canvas"); c.width = TW; c.height = TH; var x = c.getContext("2d"); x.drawImage(img, 0, 0);
     tuile = x.getImageData(0, 0, TW, TH); pelotes();
-    fetch("/api/echarpe").then(function (r) { return r.json(); }).then(function (j) { mailles = j.mailles || ""; debut = j.debut || 0; total = j.total || 0; semaine = j.semaine || 0; compte(); dessine(); }).catch(function () { compte(); });
+    if (etat0) return dessine();
+    fetch("/api/echarpe").then(function (r) { return r.json(); }).then(function (j) { recoit(j); dessine(); }).catch(function () { compte(); });
   };
   img.src = "maille.png";
   if (deja) fini();
@@ -237,11 +260,14 @@ h1{margin-top:30px;font-family:"Instrument Serif",serif;font-style:italic;font-w
       })
       .then(function (x) {
         mailles = x.j.mailles; debut = x.j.debut || 0; total = x.j.total; semaine = x.j.semaine || 0; neuve = mailles.length - 1; f = 0; compte(); dessine();
-        var bas = toile.getBoundingClientRect().bottom; if (bas < 90 || bas > innerHeight - 40) toile.scrollIntoView({ block: "end", behavior: calme ? "auto" : "smooth" });
-        apparait();
         m.textContent = "Votre maille porte le numéro {n}. Merci de votre passage.".replace("{n}", total);
+        fini(); apparait();
+        // La maille neuve doit se voir : on y va une fois tout en place, puis on vérifie, sauf si le visiteur a déjà repris la main
+        var main = false, prend = function () { main = true; };
+        ["touchstart", "wheel", "keydown"].forEach(function (e) { addEventListener(e, prend, { passive: true, once: true }); });
+        var montre = function () { var bas = toile.getBoundingClientRect().bottom; if (!main && (bas < 90 || bas > innerHeight)) toile.scrollIntoView({ block: "end", behavior: calme ? "auto" : "smooth" }); };
+        montre(); setTimeout(montre, 900);
         try { localStorage.setItem("eb-maille", new Date().toISOString().slice(0, 10)); } catch (e) {}
-        fini();
       })
       .catch(function (e) { etat = null; m.textContent = e instanceof TypeError ? "La maille n'a pas pris. Réessayez dans un instant." : e.message; b.disabled = false; b.textContent = "Tricoter ma maille"; })
       .then(function () { if (window.turnstile && garde != null) turnstile.reset(garde); });

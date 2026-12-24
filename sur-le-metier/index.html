@@ -31,26 +31,23 @@ body{color:var(--lin);font-family:"DM Mono",ui-monospace,monospace;-webkit-font-
 a{color:inherit}
 
 /* ---------- Ouverture ---------- */
-.ouverture{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:calc(26px + env(safe-area-inset-top)) 22px 34px;
+.ouverture{min-height:62svh;display:flex;flex-direction:column;justify-content:space-between;padding:calc(26px + env(safe-area-inset-top)) 22px 34px;
   background:radial-gradient(120% 70% at 50% 0%,#2e1742 0%,var(--nuit) 62%)}
 .retour{color:var(--doux)}
+.ouverture>div{padding-top:34px}
 h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;font-size:clamp(64px,18vw,150px);line-height:.86;letter-spacing:-.02em;}
 .invite{font-size:16px;color:var(--doux);display:flex;align-items:center;gap:12px}
 .invite::after{content:"";width:1px;height:38px;background:linear-gradient(var(--or),transparent);animation:respire 2.6s ease-in-out 3}
 @keyframes respire{50%{transform:translateY(6px);opacity:.5}}
 
 /* ---------- 1. Scroll-scrub : la pelote se dévide au rythme du pouce ---------- */
-.devide{position:relative;height:300svh}
+.devide{position:relative;height:200svh}
 .scene{position:sticky;top:0;height:100svh;overflow:hidden}
 .scene svg{position:absolute;inset:0;width:100%;height:100%}
-.pelote{transform-box:fill-box;transform-origin:center;
-  transform:rotate(calc(var(--p,0) * 540deg)) scale(calc(1 - var(--p,0) * .55))}
-.yp{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.yp-ombre{stroke:#000;stroke-opacity:.38;stroke-width:6;transform:translate(2px,5px)}
-.yp-duvet{stroke:#8d5bb8;stroke-opacity:.38;stroke-width:7.5;stroke-dasharray:.7 2.1}
-.yp-ame{stroke:#5b2a86;stroke-width:5}
-.yp-torsade{stroke:#2f1148;stroke-opacity:.65;stroke-width:5;stroke-dasharray:1.8 2.8}
-.yp-reflet{stroke:#c29be6;stroke-opacity:.85;stroke-width:1;stroke-dasharray:1.8 2.8;stroke-dashoffset:-1;transform:translate(-.8px,-.8px)}
+@media (min-aspect-ratio:1/1){.scene svg{width:calc(100% - 10vw)}}
+/* La laine tourne, la lumière reste en haut à gauche */
+g.pelote{transform-origin:290px 170px;transform:scale(calc(1 - var(--p,0) * .45))}
+g.pelote image{transform-origin:290px 170px;transform:rotate(calc(var(--p,0) * 540deg))}
 .phrases{position:absolute;left:22px;right:22px;bottom:calc(14svh + env(safe-area-inset-bottom))}
 .phrase{position:absolute;left:0;right:0;bottom:0;font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(34px,9vw,64px);line-height:1;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .6s;text-shadow:0 0 3px var(--nuit),0 2px 22px var(--nuit),0 0 40px var(--nuit)}
 .phrase.vue{opacity:1;transform:none}
@@ -72,25 +69,18 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
 .navette{position:absolute;left:0;right:0;bottom:calc(12px + (100% - 24px) * var(--tisse,0));height:3px;margin-bottom:-1px;z-index:1;background:var(--or-clair);box-shadow:0 0 10px rgba(240,217,162,.7)}
 .navette::after{content:"";position:absolute;top:-5px;width:34px;height:13px;border-radius:7px;left:calc(var(--va,0) * (100% - 34px));
   background:linear-gradient(#e2c08a,#9b6a3a);box-shadow:0 2px 5px rgba(0,0,0,.6)}
-.lecture{display:flex;align-items:baseline;justify-content:space-between;margin-top:12px;gap:10px}
-.lecture b{font-family:"Instrument Serif",serif;font-weight:400;font-size:44px;line-height:1}
-.lecture span{font-size:14px;line-height:1.4;text-align:right;color:var(--doux)}
-.etapes{display:flex;gap:6px;margin-top:10px}
-.etapes i{flex:1;height:3px;border-radius:2px;background:rgba(239,230,216,.14);transition:background .5s}
-.etapes i.on{background:var(--or)}
 
 .chapitres{display:contents}
-.pas{position:relative;z-index:2;min-height:92svh;padding:0 22px 5svh;display:flex;align-items:flex-end}
+.pas{position:relative;z-index:2;min-height:76svh;padding:0 22px 5svh;display:flex;align-items:flex-end}
 .carte{max-width:420px;padding:22px 20px;background:rgba(26,13,36,.9);border:1px solid rgba(217,181,106,.2);border-radius:3px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   opacity:.35;transition:opacity .5s}
 .pas.actif .carte{opacity:1}
-.carte .bande{display:block;width:100%;height:48px;margin-top:14px}
 .carte .k{margin-top:8px;font-size:14px;color:var(--or)}
 .carte h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;line-height:1}
 .carte p:not(.k){margin-top:12px;font-size:16px;line-height:1.55;color:var(--doux)}
 .carte .note{display:block;margin-top:12px;font-family:"Reenie Beanie",cursive;font-size:22px;color:var(--or-clair);transform:rotate(-2deg)}
 
-.fin{padding:40px 22px calc(60px + env(safe-area-inset-bottom));text-align:center}
+html .fin{padding:40px 22px calc(60px + env(safe-area-inset-bottom));text-align:center}
 /* Les mots du métier : ce que veut dire chaque étape */
 .lexique{max-width:560px;margin:0 auto;padding:88px 22px 24px}
 .lexique h2{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;font-size:34px;line-height:1.05}
@@ -102,7 +92,7 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
 @media (min-width:860px){
   .recit{grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1180px;margin:0 auto}
   .metier{grid-column:2;grid-row:1 / span 30;height:100svh;padding:12svh 48px;background:none}.metier::after{display:none}
-  .pas{grid-column:1;min-height:100svh;align-items:center;padding:0 48px}
+  .pas{grid-column:1;min-height:80svh;align-items:center;padding:0 48px}
   .phrases{left:8vw;right:auto;width:44vw}
 }
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.invite::after{animation:none}.phrase,.carte,.etoffe{transition:none}}
@@ -127,20 +117,18 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
     <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <mask id="tire" maskUnits="userSpaceOnUse" x="-100" y="-100" width="600" height="1000">
-          <path id="trace-masque" d="" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+          <path id="trace-masque" d="" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round"/>
         </mask>
-        <radialGradient id="boule" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#9b6bc8"/><stop offset=".55" stop-color="#5b2a86"/><stop offset="1" stop-color="#2a0f42"/></radialGradient>
+        <radialGradient id="jour-pelote" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".3" stop-color="#1b0630" stop-opacity="0"/><stop offset=".72" stop-color="#14041f" stop-opacity=".5"/><stop offset="1" stop-color="#0c0214" stop-opacity=".82"/></radialGradient>
+        <radialGradient id="bord-pelote"><stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <mask id="rond-pelote" maskUnits="userSpaceOnUse" x="220" y="100" width="140" height="140"><circle cx="290" cy="170" r="61" fill="url(#bord-pelote)"/></mask>
+        <radialGradient id="ombre-pelote"><stop offset=".55" stop-color="#08030c" stop-opacity=".6"/><stop offset="1" stop-color="#08030c" stop-opacity="0"/></radialGradient>
       </defs>
-      <g mask="url(#tire)" id="fil"></g>
+      <g mask="url(#tire)" id="fil"><image href="/pelotes/metier-fil.webp" width="400" height="860"/></g>
       <g class="pelote" id="pelote">
-        <circle cx="290" cy="170" r="62" fill="url(#boule)"/>
-        <g fill="none" stroke="#2f1148" stroke-opacity=".55" stroke-width="2.4">
-          <ellipse cx="290" cy="170" rx="60" ry="22" transform="rotate(-30 290 170)"/><ellipse cx="290" cy="170" rx="60" ry="30" transform="rotate(20 290 170)"/>
-          <ellipse cx="290" cy="170" rx="58" ry="16" transform="rotate(70 290 170)"/><ellipse cx="290" cy="170" rx="56" ry="38" transform="rotate(-75 290 170)"/>
-        </g>
-        <g fill="none" stroke="#c29be6" stroke-opacity=".45" stroke-width=".9" stroke-dasharray="2 3">
-          <ellipse cx="290" cy="170" rx="59" ry="21" transform="rotate(-28 290 170)"/><ellipse cx="290" cy="170" rx="57" ry="29" transform="rotate(22 290 170)"/>
-        </g>
+        <circle cx="295" cy="181" r="74" fill="url(#ombre-pelote)"/>
+        <image href="/pelotes/metier-pelote.webp" x="227" y="107" width="126" height="126"/>
+        <circle cx="290" cy="170" r="61" fill="url(#jour-pelote)" mask="url(#rond-pelote)"/>
       </g>
     </svg>
     <p class="compteur" id="metres">0,0 m de fil</p>
@@ -156,18 +144,16 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
 <section class="recit" aria-label="Les chantiers">
   <div class="metier" aria-hidden="true">
     <div class="cadre"><span class="ensouple haut"></span><div class="etoffe"></div><div class="navette"></div><span class="ensouple bas"></span></div>
-    <div class="lecture"><b id="rangs">0</b><span id="etape">Pelote</span></div>
-    <div class="etapes" id="etapes"><i></i><i></i><i></i><i></i><i></i></div>
   </div>
 
   <!-- Les chapitres viennent de l'atelier (base D1) : le worker remplace le contenu de .chapitres -->
   <div class="chapitres">
   <article class="pas" data-fait="38" data-c="#5b2a86" data-etape="2">
-    <div class="carte"><h2>Mi Español</h2><p class="k">Sur les aiguilles</p>
+    <div class="carte"><h2>Mi Español</h2><p class="k">Au crochet</p>
       <p>Une phrase de plus chaque jour, et la série tient bon. Le métier en est au trente-huitième rang.</p><span class="note">cinq minutes suffisent</span></div>
   </article>
   <article class="pas" data-fait="18" data-c="#8c1d3a" data-etape="1">
-    <div class="carte"><h2>Ce site</h2><p class="k">Mailles montées</p>
+    <div class="carte"><h2>Ce site</h2><p class="k">Chaînette</p>
       <p>Le premier fil est tendu. Les autres pièces viendront une à une, chacune dans son monde.</p><span class="note">vous êtes dessus</span></div>
   </article>
   <article class="pas" data-fait="0" data-c="#b8913f" data-etape="0">
@@ -181,35 +167,34 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
   <h2>Les mots du métier</h2>
   <dl>
     <dt>Pelote</dt><dd>ça me trotte dans la tête</dd>
-    <dt>Mailles montées</dt><dd>je m'y mets</dd>
-    <dt>Sur les aiguilles</dt><dd>ça avance</dd>
+    <dt>Chaînette</dt><dd>je m'y mets</dd>
+    <dt>Au crochet</dt><dd>ça avance</dd>
     <dt>Au repos</dt><dd>ça attend son tour</dd>
-    <dt>Rabattu</dt><dd>c'est fini</dd>
+    <dt>Fil rentré</dt><dd>c'est fini</dd>
   </dl>
 </section>
 </main>
 
-<footer class="fin">© 2026 Eli Bangoura</footer>
+<footer class="fin"><span>© 2026 Eli Bangoura</span> <a class="discret" href="/confidentialite/">Confidentialité</a></footer>
 
 <script>
 (function () {
   "use strict";
   var NS = "http://www.w3.org/2000/svg", calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var ETAPES = ["Pelote", "Mailles montées", "Sur les aiguilles", "Au repos", "Rabattu"];
 
   /* Le fil qui sort de la pelote et descend jusqu'en bas en serpentant */
   var D = "M290,175 C270,230 262,226 230,262 C200,300 90,300 110,390 S330,470 290,560 S80,640 140,720 S260,800 210,860";
-  var fil = document.getElementById("fil");
-  ["yp-ombre", "yp-duvet", "yp-ame", "yp-torsade", "yp-reflet"].forEach(function (c) {
-    var p = document.createElementNS(NS, "path"); p.setAttribute("class", "yp " + c); p.setAttribute("d", D); fil.appendChild(p);
-  });
   var masque = document.getElementById("trace-masque"); masque.setAttribute("d", D);
   var L = masque.getTotalLength(); masque.style.strokeDasharray = L; masque.style.strokeDashoffset = L;
+
+  // Écran large : la pelote et son fil entiers, à droite des phrases
+  var dessin = document.querySelector(".devide svg");
+  function cadre() { dessin.setAttribute("preserveAspectRatio", innerWidth > innerHeight * .62 ? "xMaxYMid meet" : "xMidYMid slice"); }
+  addEventListener("resize", cadre); cadre();
 
   var devide = document.querySelector("[data-scrub]"), phrases = [].slice.call(document.querySelectorAll(".phrase"));
   var metres = document.getElementById("metres");
   var pas = [].slice.call(document.querySelectorAll(".pas")), metier = document.querySelector(".metier");
-  var rangs = document.getElementById("rangs"), etape = document.getElementById("etape"), points = [].slice.call(document.querySelectorAll("#etapes i"));
   var bornes = function (x) { return Math.max(0, Math.min(1, x)); };
 
   // Lissage : la scène rattrape le doigt en douceur, au même rythme sur un écran à 60 ou à 120 images par seconde
@@ -243,9 +228,6 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
       metier.style.setProperty("--c", actif.dataset.c);
       metier.style.setProperty("--tisse", (fait / 100 * (calme ? 1 : loc)).toFixed(4));
       metier.style.setProperty("--va", (Math.abs(((n % 2) ? 1 : 0) - (loc * fait % 1))).toFixed(3)); // la navette fait l'aller-retour à chaque rang
-      rangs.textContent = n;
-      etape.textContent = fait ? "rangs sur 100, " + ETAPES[+actif.dataset.etape].toLowerCase() : "rang, pas encore commencé";
-      points.forEach(function (i, k) { i.classList.toggle("on", k <= +actif.dataset.etape && fait > 0); });
     }
     avant = encore ? t : 0;
     if (encore) demande();
@@ -256,6 +238,6 @@ h1{view-transition-name:metier-titre;font-family:"Instrument Serif",serif;font-w
   rendu(0);
 })();
 </script>
-<script src="/bande.js" defer></script>
+<script src="/nettete.js" defer></script>
 </body>
 </html>

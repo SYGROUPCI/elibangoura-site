@@ -137,11 +137,11 @@ a{color:inherit}
 html.js[data-mode="tel"]{scroll-snap-type:y mandatory}
 html.js[data-mode="tel"] body{overflow:visible}
 .js[data-mode="tel"] .hall{position:relative;inset:auto;height:200svh;min-height:0;padding:0;overflow-x:clip}
-.js[data-mode="tel"] .coeur{width:min(54vw,230px);top:max(42svh,calc(99px + env(safe-area-inset-top) + min(54vw,230px) * .96))}
+.js[data-mode="tel"] .coeur{width:var(--pola,min(54vw,230px));top:max(42svh,calc(99px + env(safe-area-inset-top) + var(--pola,min(54vw,230px)) * .96))}
 .js[data-mode="tel"] .cran{display:block;position:absolute;left:0;width:1px;height:100svh;scroll-snap-align:start}
 .js[data-mode="tel"] .cran-1{top:0}
 .js[data-mode="tel"] .cran-2{top:100svh}
-.js[data-mode="tel"] .seuil{display:block;position:absolute;z-index:3;left:94px;right:26px;top:calc(var(--bas-photo,480px) + 24px)}
+.js[data-mode="tel"] .seuil{display:block;position:absolute;z-index:3;left:94px;right:26px;top:calc(var(--bas-photo,calc(var(--haut-photo) + var(--pola,min(54vw,230px)) * .7274)) + 24px)}
 .js[data-mode="tel"] .bio{display:block;font-size:12px;line-height:1.7;color:#cdbfd8}
 .js[data-mode="tel"] .suivre{display:block;margin-top:16px;background:none;border:0;cursor:pointer;
   font:inherit;font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--brume);padding:8px 0}
@@ -155,7 +155,28 @@ html.js[data-mode="tel"] body{overflow:visible}
 /* L'écharpe des visiteurs : une ligne discrète, en bas à droite sur ordinateur, en bas du second écran sur téléphone */
 .vers-echarpe{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;min-height:44px;font-size:12px;color:var(--brume);text-underline-offset:4px;text-shadow:0 0 6px rgba(13,10,20,.9),0 1px 2px rgba(13,10,20,.9)}
 .js .vers-echarpe{position:absolute;right:28px;bottom:calc(18px + env(safe-area-inset-bottom))}
-.js[data-mode="tel"] .vers-echarpe{right:0;left:0;bottom:auto;top:calc(200svh - 58px - env(safe-area-inset-bottom))}
+.echarpe-murale{display:none}.amorce{position:relative}
+.js[data-mode="tel"] .echarpe-murale{display:flex;align-items:flex-start;justify-content:flex-end;gap:8px;position:absolute;right:-10px;top:-6px;min-height:44px;text-align:right;color:var(--ivoire);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.echarpe-murale img{order:1;display:block;flex:none;width:54px;height:auto;transform-origin:50% 2%;animation:balance-mur 7s ease-in-out infinite}
+.echarpe-murale span{padding-top:12px}
+.echarpe-murale:active img{animation-play-state:paused;scale:.97}
+.echarpe-murale:focus-visible{outline:2px solid var(--or-clair);outline-offset:3px;border-radius:4px}
+@keyframes balance-mur{0%,100%{rotate:-1.1deg}50%{rotate:1.1deg}}
+@media (prefers-reduced-motion:reduce){.echarpe-murale img{animation:none}}
+.echarpe-murale b,.echarpe-murale small{display:block;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;line-height:1.05;white-space:nowrap;text-shadow:0 0 6px rgba(13,10,20,.9),0 1px 2px rgba(13,10,20,.9)}
+.echarpe-murale b{font-size:clamp(16px,4.9vw,21px)}
+.echarpe-murale small{margin-top:1px;font-size:clamp(13px,3.7vw,16px);color:var(--or-clair)}
+@media (max-width:379px){.js[data-mode="tel"] .echarpe-murale{right:-18px;gap:4px}.echarpe-murale span{padding-top:34px}.echarpe-murale img{width:46px}}
+/* Les jours de raisins, la grappe prend la place à droite : l'écharpe a sa propre ligne, au-dessus de « Suivre le fil » */
+.js[data-mode="tel"] .aux-raisins .amorce{display:flex;flex-direction:column}
+.js[data-mode="tel"] .aux-raisins .echarpe-murale{order:-1;position:static;align-self:flex-start;align-items:center;gap:12px;margin:12px 0 2px;text-align:left}
+.js[data-mode="tel"] .aux-raisins .echarpe-murale img{order:0;width:32px}
+.js[data-mode="tel"] .aux-raisins .echarpe-murale span{padding-top:0}
+.js[data-mode="tel"] .aux-raisins .suivre{align-self:flex-start}
+[data-theme="jour"] .echarpe-murale b{color:#3b1859}
+[data-theme="jour"] .echarpe-murale small{color:#6b4c12}
+[data-theme="jour"] .echarpe-murale :is(b,small){text-shadow:0 0 5px rgba(243,235,220,.95),0 0 2px rgba(243,235,220,.9)}
+.js[data-mode="tel"] .vers-echarpe{display:none} /* la petite écharpe suspendue suffit */
 @media (hover:hover){.vers-echarpe:hover{color:var(--or-clair)}}
 @media (prefers-reduced-motion:reduce){.js[data-mode="tel"] .suivre::after{animation:none}}
 
@@ -187,9 +208,10 @@ html.js[data-mode="tel"] body{overflow:visible}
 .heure.vue{opacity:.9}
 .heure{white-space:nowrap}
 /* Grand écran : la couronne touche presque la marque, l'heure descend au pied du hall */
-.js .hall:not([data-mode="tel"]) .heure{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));margin:0;text-align:center}
+.js:not([data-mode="tel"]) .hall .heure{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));margin:0;text-align:center}
 .heure em{font-family:"Instrument Serif",serif;font-style:italic;text-transform:none;letter-spacing:.02em;font-size:13px;color:var(--or-clair)}
-.js[data-mode="tel"] .coeur{top:max(42svh,calc(117px + env(safe-area-inset-top) + min(54vw,230px) * .96))}
+.js[data-mode="tel"] .hall{--haut-photo:max(42svh,calc(min(161px,113px + 12.5vw) + var(--reglages,0px) + env(safe-area-inset-top) + var(--pola,min(54vw,230px)) * .96))}
+.js[data-mode="tel"] .coeur{top:var(--haut-photo)}
 
 /* ---------- 2. Le polaroid suspendu ---------- */
 .js .pola{transform-origin:24% -6%;will-change:transform;touch-action:pan-y;cursor:grab}
@@ -307,9 +329,16 @@ html.js[data-mode="tel"] body{overflow:visible}
 .js .monde .k{font-size:0;letter-spacing:0;padding:0}
 .js .monde .q{margin-top:7px;font-size:11px}
 /* Écran d'ordinateur bas (ou zoomé) : la photo se fait un peu plus petite pour laisser la place à la couronne */
-.js .hall:not([data-mode="tel"]) .coeur{width:clamp(96px,min(14vw,25vh),180px)}
+.js:not([data-mode="tel"]) .hall .coeur{width:clamp(96px,min(14vw,25vh),180px)}
 /* « nouveau » a sa propre petite ligne au-dessus du nom : la disposition en tient compte et il ne touche rien */
 .js .monde .k .neuf-mot{display:inline-block;margin:0 0 3px;line-height:1.05;vertical-align:top}
+/* En couronne, « nouveau » se pose autour du nom sans l'agrandir : la photo et les autres mondes ne bougent pas */
+.js[data-mode="couronne"] .monde .k{position:relative}
+.js[data-mode="couronne"] .monde .k .neuf-mot{position:absolute;bottom:0;margin:0}
+.js[data-mode="couronne"] .monde.cote-g .k .neuf-mot{right:0}.js[data-mode="couronne"] .monde.cote-d .k .neuf-mot{left:0}
+.js[data-mode="couronne"] .monde:not(.cote-g,.cote-d) .k .neuf-mot{left:calc(100% + 6px);bottom:auto;top:12px}
+/* Téléphone peu haut : la photo se fait plus petite, l'écharpe reste visible sans défiler */
+@media (max-width:599px){.js .hall{--pola:min(54vw,230px,max(140px,64svh - 262px))}}
 /* Les fils ont leur propre calque : les redessiner ne repeint pas le velours du fond */
 .fils{will-change:transform}
 /* Le halo de « nouveau » : une onde qui s'agrandit et s'efface (calculée par la carte graphique, sans repeindre la page) */
@@ -326,7 +355,7 @@ html.js[data-mode="tel"] body{overflow:visible}
 .nom{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(26px,min(11.4vw,6.4svh),60px);line-height:1;letter-spacing:-.01em;padding:0;text-transform:none}
 .sous,.pied{font-size:12px;letter-spacing:.03em;padding:0;text-transform:none;line-height:1.3}
 .sous{margin-top:8px}
-.heure{margin-top:6px;font-family:"Instrument Serif",serif;font-size:16px;line-height:1.2;letter-spacing:.01em;padding:0;text-transform:none}
+.heure{margin-top:6px;font-family:"Instrument Serif",serif;font-size:16px;line-height:1.2;min-height:1.2em;letter-spacing:.01em;padding:0;text-transform:none}
 .heure em{font-size:1em}
 .heure.vue{opacity:1}
 .js .marque{top:calc(28px + env(safe-area-inset-top))}
@@ -399,14 +428,15 @@ main.hall .marque p.retour.vue{opacity:.95}
 .lampe.balance .corps{animation:lampe-balance 2.6s ease-out}
 @keyframes lampe-hesite{0%{opacity:0}12%{opacity:.85}22%{opacity:.12}40%{opacity:.18}52%{opacity:.95}64%{opacity:.55}100%{opacity:1}}
 @keyframes lampe-balance{0%{transform:rotate(0)}14%{transform:rotate(1.5deg)}34%{transform:rotate(-1.1deg)}54%{transform:rotate(.7deg)}74%{transform:rotate(-.35deg)}100%{transform:rotate(0)}}
-.seuil .lampe{--l:74px;z-index:1;left:auto;right:0;top:auto;bottom:-58px;height:calc(var(--l)*1.72)}
-.seuil .lampe i:not(.chaine){top:auto;bottom:calc(var(--l)*.42);height:calc(var(--l)*1.27)}
-.seuil .lampe .chaine{top:auto;bottom:0;height:calc(var(--l)*.565)}
-.seuil .lampe .corps::before{content:"";position:absolute;z-index:1;left:50%;top:0;width:10px;height:10px;margin:-2px -5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3cf 0%,#dcb873 34%,#94692f 72%,#5b3c17 100%);box-shadow:0 2px 3px rgba(0,0,0,.45)}
-/* le halo s'arrête au bord de l'écran : sinon la page s'élargit */
-.seuil .halo-lampe{--c:63px;z-index:-1;left:auto;right:-26px;top:auto;bottom:-210px;width:calc(210px + var(--c));height:420px;margin:0;border-radius:0;
-  background:radial-gradient(circle 210px at calc(100% - var(--c)) 50%,rgba(255,190,104,.30) 0%,rgba(255,176,88,.15) 32%,rgba(255,168,80,.05) 66%,rgba(255,168,80,0) 100%)}
-@media (max-width:374px){.seuil .lampe{--l:62px;bottom:-60px}.seuil .halo-lampe{--c:57px}}
+/* Téléphone (24/12/2026) : à un clou de laiton, au-dessus du titre « Les mondes de la Maison » ; sa lumière tombe sur le titre et le premier monde */
+.js[data-mode="tel"] .hall>.lampe{--l:82px;left:50%;top:calc(var(--titre-y,115svh) - 150px);margin-left:-41px;height:calc(var(--l)*1.72)}
+.js[data-mode="tel"] .hall>.lampe i:not(.chaine){top:auto;bottom:calc(var(--l)*.42);height:calc(var(--l)*1.27)}
+.js[data-mode="tel"] .hall>.lampe .chaine{top:auto;bottom:0;height:calc(var(--l)*.565)}
+.js[data-mode="tel"] .hall>.lampe .corps::before{content:"";position:absolute;z-index:1;left:50%;top:0;width:10px;height:10px;margin:-2px -5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3cf 0%,#dcb873 34%,#94692f 72%,#5b3c17 100%);box-shadow:0 2px 3px rgba(0,0,0,.45)}
+.js[data-mode="tel"] .hall>.halo-lampe{left:0;top:calc(var(--titre-y,115svh) - 190px);width:100%;height:470px;margin:0;border-radius:0;
+  background:radial-gradient(circle 150px at 50% 138px,rgba(255,196,112,.30) 0%,rgba(255,180,92,.13) 45%,rgba(255,168,80,0) 100%),radial-gradient(ellipse 200px 175px at 50% 235px,rgba(255,190,104,.26) 0%,rgba(255,176,88,.13) 45%,rgba(255,168,80,0) 100%)}
+.js[data-mode="tel"] .titre-mondes{transition:color .6s ease,text-shadow .6s ease}
+.js[data-mode="tel"].lampe-allumee[data-theme="nuit"] .titre-mondes{color:#ffe3ad;text-shadow:0 0 18px rgba(255,190,104,.38)}
 @media (min-width:600px) and (max-width:1000px) and (min-height:560px){
   .hall>.lampe{--l:62px;left:calc(176px + env(safe-area-inset-left));top:calc(116px + env(safe-area-inset-top));height:calc(var(--l)*1.72)}
   .hall>.lampe i:not(.chaine){top:auto;bottom:calc(var(--l)*.42);height:calc(var(--l)*1.27)}
@@ -434,3 +464,5 @@ main.hall .marque p.retour.vue{opacity:.95}
 .monde.neuf .noeud::after{inset:-3px}
 @keyframes respire{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 @media (prefers-reduced-motion:reduce){.monde .noeud::before{animation:none}}
+/* La phrase de la Maison se lit aussi sur grand écran (24/12/2026) */
+@media (min-width:1000px) and (min-height:700px){.sous{font-size:13px}}
