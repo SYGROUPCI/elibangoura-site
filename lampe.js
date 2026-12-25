@@ -1,5 +1,5 @@
-/* elibangoura.com · La lampe du hall (22/12/2026). Elle s'allume seule quand le soir tombe à Logroño, et la chaînette l'allume ou l'éteint à la main.
-   Elle suit la lumière du site (lumiere.js, data-theme) ; un geste sur la chaînette tient jusqu'au prochain changement de lumière.
+/* elibangoura.com · La lampe du hall (22/12/2026). Elle s'allume seule quand le soir tombe à Logroño ; tirer la chaînette change la lumière de tout le site.
+   Elle est allumée la nuit et éteinte le jour : elle suit la lumière du site (lumiere.js, data-theme).
    Images : lampe/*.webp, rendues en 3D par maquettes/lampe-3d/rendu.js. */
 (function () {
   "use strict";
@@ -27,11 +27,9 @@
     b.setAttribute("aria-pressed", String(oui)); racine.classList.toggle("lampe-allumee", oui);
     b.classList.remove("hesite"); if (oui && doux && !calme.matches) { void b.offsetWidth; b.classList.add("hesite"); }
   }
-  var g = lis(), dep = g && g.theme === racine.getAttribute("data-theme") ? g : null, vue = !!g;
-  if (dep) pose(dep.oui);
-  else if (nuit() && !vue && !calme.matches) { pose(false); vueAlors(function () { if (nuit() && b.getAttribute("aria-pressed") === "false" && !lis()) { pose(true, true); retient(); } }); }
+  if (nuit() && !lis() && !calme.matches) { pose(false); vueAlors(function () { if (nuit() && b.getAttribute("aria-pressed") === "false" && !lis()) { pose(true, true); retient(); } }); }
   else pose(nuit());
-  function retient() { garde({ theme: racine.getAttribute("data-theme"), oui: b.getAttribute("aria-pressed") === "true" }); }
+  function retient() { garde(1); } // déjà vue s'allumer pendant cette visite
   new MutationObserver(function () { pose(nuit(), true); retient(); }).observe(racine, { attributes: true, attributeFilter: ["data-theme"] });
 
   /* La chaînette : on la tire (elle descend sous le doigt), on lâche, elle remonte et la lampe répond */
@@ -42,7 +40,7 @@
   function lache() { if (y0 === null) return; y0 = null; b.classList.remove("tenue"); tire(0); }
   b.addEventListener("pointerup", lache); b.addEventListener("pointercancel", lache);
   b.addEventListener("click", function () {
-    pose(b.getAttribute("aria-pressed") !== "true", true); retient();
+    retient(); if (window.ebLumiere) window.ebLumiere.bascule(b);
     b.classList.remove("balance"); if (!calme.matches) { void b.offsetWidth; b.classList.add("balance"); }
   });
 })();

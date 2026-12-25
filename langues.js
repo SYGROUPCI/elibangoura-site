@@ -18,6 +18,11 @@
     var liens = [].slice.call(nav.querySelectorAll("a")), pelote = nav.querySelector(".pelote"), brins = laine(nav.querySelector(".brin"));
     var ici = liens.findIndex(function (a) { return a.hasAttribute("aria-current"); }), k = ici, debout = false, P = 46;
     nav.classList.add("vivant");
+    // La vraie laine (laine.js) prend la place du tracé dès qu'elle est prête
+    var dessin = nav.querySelector(".brin"), bord = null, laineFine = window.ebLaine && window.ebLaine(dessin, function () { return bord; }, function () {
+      var p = window.ebLaine.points(brins[0], 44);
+      return [{ p: p, e: 0.62, c: window.ebLaine.couleur(getComputedStyle(nav).getPropertyValue("--fil")), o: 1, k: 0 }];
+    });
     var o = { nav: nav, pelote: pelote, ici: ici };
     // Le brin ploie sous la pelote : posé à plat sur téléphone, pendu au bord de l'écran sur ordinateur
     function dessine() {
@@ -27,6 +32,8 @@
       if (debout) { var h = nav.offsetTop + 4; d = "M42," + (-h) + " Q40," + (m / 2 - h / 2) + " 39," + m + " Q40," + (m + 26) + " 43," + (L + 6) + " q3,8 -2,13"; }
       else d = "M-4,36 Q" + m / 2 + ",41 " + m + ",41 Q" + (m + L) / 2 + ",41 " + (L + 4) + ",36";
       brins.forEach(function (b) { b.setAttribute("d", d); });
+      bord = debout ? [20, -nav.offsetTop - 12, 44, L + nav.offsetTop + 40] : [-14, 22, L + 28, 36];
+      if (laineFine) laineFine.dessine();
       nav.style.setProperty("--k", k.toFixed(4));
       nav.style.setProperty("--tour", (k * P / 17 * 57.3).toFixed(1) + "deg");
       var pres = Math.round(k); liens.forEach(function (a, i) { a.classList.toggle("dessus-laine", i === pres && Math.abs(k - i) < 0.32); });
@@ -104,12 +111,17 @@
     var t = document.createElementNS(NS, "path"); t.setAttribute("d", d);
     var L = t.getTotalLength(), N = 48, pts = [];
     for (var i = 0; i <= N; i++) { var q = t.getPointAtLength(L * i / N); pts.push([q.x, q.y]); }
-    var brins = laine(svg);
+    var brins = laine(svg), fait = [], vraie = window.ebLaine && window.ebLaine(svg, function () { return [0, 0, innerWidth, innerHeight]; }, function () {
+      return [{ p: fait, e: 0.62, c: window.ebLaine.couleur(getComputedStyle(voile).getPropertyValue("--fil")), o: 1, k: 0 }];
+    });
+    if (vraie) voile.finit = vraie.finit;
     return function (x, taille) { // x : où en est la pelote, de l'interrupteur (0) au cœur (1)
       var f = Math.max(0, Math.min(1, x)) * N, i = Math.min(N - 1, Math.floor(f)), r = f - i;
       var bout = [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * r, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * r];
-      var trace = "M" + pts.slice(0, i + 1).concat([bout]).map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join("L");
+      fait = pts.slice(0, i + 1).concat([bout]);
+      var trace = "M" + fait.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join("L");
       brins.forEach(function (b) { b.setAttribute("d", trace); });
+      if (vraie) vraie.dessine();
       boule.style.transform = "translate(" + (bout[0] - 17).toFixed(1) + "px," + (bout[1] - 17).toFixed(1) + "px) scale(" + taille.toFixed(3) + ") rotate(" + (L * x / 17 * 57.3).toFixed(0) + "deg)";
     };
   }
@@ -135,12 +147,13 @@
     var pose = grandFil(centre(o.pelote), coeur().p, s.l); pose(1, 0.55); o.pelote.style.opacity = 0;
     anime(620, function (x) { var e = doux(x); pose(1 - e, 0.55 + e * 0.45); }, function () { o.pelote.style.opacity = ""; range(); });
   }
-  function range() { if (voile) { voile.remove(); voile = null; } }
+  function range() { if (voile) { if (voile.finit) voile.finit(); voile.remove(); voile = null; } }
 
   var fils = [].map.call(document.querySelectorAll(".langues"), fil);
   function tous() { fils.forEach(function (f) { f.dessine(); }); }
   addEventListener("resize", tous); if (document.fonts && document.fonts.ready) document.fonts.ready.then(tous);
   addEventListener("pageshow", function (e) { if (e.persisted) { occupe = false; racine.classList.remove("change-langue"); range(); fils.forEach(function (f) { f.nav.setAttribute("data-l", racine.lang); f.revient(); }); } });
+  new MutationObserver(tous).observe(racine, { attributes: true, attributeFilter: ["data-theme"] });
   // Le hall place d'abord sa photo : on attend qu'il soit prêt
   requestAnimationFrame(function () { requestAnimationFrame(function () { tous(); arrive(fils); }); });
 })();

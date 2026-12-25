@@ -65,13 +65,11 @@ h1.phrase{font-weight:400;font-size:clamp(40px,min(12.6vw,6.6svh),64px);line-hei
 .vue .retour{position:absolute;z-index:3;left:calc(24px + env(safe-area-inset-left));top:calc(26px + env(safe-area-inset-top));font-family:"DM Mono",ui-monospace,monospace;font-style:normal;color:#e9dfcf;text-shadow:0 0 3px #1b0d20,0 1px 8px #1b0d20,0 0 14px #1b0d20}
 html body>.langues{color:#e9dfcf}body>.langues a{text-shadow:0 0 3px #1b0d20,0 1px 8px #1b0d20}
 @media (max-width:379px){html body:has(.vue)>.langues{margin:0;padding:0;margin-left:auto;margin-right:14px;top:0}html:has(.vue){background:#3b2439}body:has(.vue)::before{content:"";position:absolute;inset:0 0 auto;height:52px;background:#3b2439}}
-@media (min-width:1200px) and (min-height:700px){body>.lumiere{left:250px!important;color:#e9dfcf!important}}
 main{position:relative}
 @media (max-height:300px) and (min-aspect-ratio:1/1){.vue{--vh:300px;height:300px}}
 /* en voyage, il ne reste qu'elle : le menu s'efface, et revient avec le palier */
 .vue .retour,body>.langues,body>.lumiere{transition:opacity .6s}
 .a-bord :is(.vue .retour,.langues):not(:focus-within,:focus){opacity:0;pointer-events:none}
-@media (min-width:1200px) and (min-height:700px){.a-bord .lumiere:not(:focus-within){opacity:0;pointer-events:none}}
 main .monde.seul{max-width:620px;margin:0 auto;padding:8px 22px 20px;font-family:"DM Mono",ui-monospace,monospace;font-style:normal}
 footer{padding:34px 24px calc(44px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:4px 32px;align-items:center;justify-content:space-between;font:400 14px/1.5 "DM Mono",monospace;color:#6b5a78}
 footer a{color:inherit;display:inline-flex;align-items:center;min-height:44px;text-decoration:none}

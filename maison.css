@@ -8,7 +8,7 @@
 :root{
   --nuit:#110916;--ivoire:#f3ece2;--or:#c9a86a;--or-clair:#ead3a0;--brume:#a596b2;--violet:#5b2a86;
   --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .9  0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  --velours:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='v' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.008 .05' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .6  0 0 0 0 .45  0 0 0 0 .7  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23v)'/></svg>");
+  --velours:url(/matieres/poil.webp),url(/matieres/plis.webp); /* le velours : son poil, et les plis où il se couche */
   --noise-clair:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32  0 0 0 0 .22  0 0 0 0 .12  0 0 0 .11 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -19,7 +19,7 @@ a{color:inherit}
 /* Le hall : velours sombre, éclairé comme une vitrine */
 .hall{position:relative;min-height:100vh;padding:calc(34px + env(safe-area-inset-top)) 20px calc(30px + env(safe-area-inset-bottom));
   background-color:var(--nuit);
-  background-image:var(--grain),var(--velours),
+  background-size:auto,256px 256px,1240px 1040px,auto;background-image:var(--grain),var(--velours),
     radial-gradient(38% 30% at 50% var(--spot-y,46%),rgba(255,236,200,.10) 0%,rgba(255,236,200,0) 100%),
     radial-gradient(75% 60% at 50% 46%,#2a1638 0%,#170c20 58%,#0b0610 100%)}
 .hall::after{content:"";position:absolute;inset:14px;border:1px solid rgba(201,168,106,.16);pointer-events:none;z-index:4}
@@ -37,11 +37,8 @@ a{color:inherit}
 .pic img{display:block;width:100%;height:auto;aspect-ratio:540/700;object-fit:cover;object-position:50% 12%;filter:saturate(1.05) contrast(1.03)}
 .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 42%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
 .pola figcaption{position:absolute;left:0;right:0;bottom:5%;text-align:center;font-family:"Reenie Beanie",cursive;font-size:clamp(19px,2.2vw,28px);line-height:1;color:#3b2a4a;transform:rotate(-1deg)}
-.pince{position:absolute;top:-16%;left:24%;width:11%;min-width:12px;height:31%;transform:translateX(-50%) rotate(-6deg);z-index:3;border-radius:3px 3px 4px 4px;
-  background:linear-gradient(90deg,#b98a57 0%,#d8b083 30%,#c99a66 55%,#a77744 100%);
-  box-shadow:2px 5px 7px rgba(0,0,0,.5),inset 0 0 0 1px rgba(90,55,25,.25)}
-.pince::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(80,50,20,.45)}
-.pince::after{content:"";position:absolute;left:-20%;right:-20%;top:39%;height:11%;border-radius:4px;background:linear-gradient(#e6e6e6,#9a9a9a 60%,#c9c9c9);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.pince{position:absolute;top:-16%;left:24%;width:11%;min-width:12px;height:31%;transform:translateX(-50%) rotate(-6deg);z-index:3}
+.pince::before{content:"";position:absolute;left:50%;top:-4%;height:117%;aspect-ratio:2/5;transform:translateX(-52%);background:url(/polaroid/pince.webp) 50%/100% 100% no-repeat}
 
 /* Les mondes */
 .mondes{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:22px;margin:0 auto 40px}
@@ -68,6 +65,7 @@ a{color:inherit}
 .fils{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
 
 /* La laine : les mêmes brins superposés que sur la première version (ombre, duvet, âme, torsade, reflet) */
+.hall{--fil:#9248cc;--fil-futur:#a99bb8}
 .yp{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .yp-ombre{stroke:#000;stroke-opacity:.38;stroke-width:6;transform:translate(2px,5px)}
 .yp-duvet{stroke:#8d5bb8;stroke-opacity:.38;stroke-width:7.5;stroke-dasharray:.7 2.1}
@@ -175,7 +173,7 @@ html.js[data-mode="tel"] body{overflow:visible}
 .js[data-mode="tel"] .aux-raisins .suivre{align-self:flex-start}
 [data-theme="jour"] .echarpe-murale b{color:#3b1859}
 [data-theme="jour"] .echarpe-murale small{color:#6b4c12}
-[data-theme="jour"] .echarpe-murale :is(b,small){text-shadow:0 0 5px rgba(243,235,220,.95),0 0 2px rgba(243,235,220,.9)}
+[data-theme="jour"] :is(.vers-echarpe,.echarpe-murale b,.echarpe-murale small){text-shadow:0 0 5px rgba(243,235,220,.95),0 0 2px rgba(243,235,220,.9)}
 .js[data-mode="tel"] .vers-echarpe{display:none} /* la petite écharpe suspendue suffit */
 @media (hover:hover){.vers-echarpe:hover{color:var(--or-clair)}}
 @media (prefers-reduced-motion:reduce){.js[data-mode="tel"] .suivre::after{animation:none}}
@@ -188,7 +186,7 @@ html.js[data-mode="tel"] body{overflow:visible}
 /* ---------- 1. La lumière de Logroño ---------- */
 .hall{
   --spot:rgba(255,236,200,.10);--fond-1:#2a1638;--fond-2:#170c20;--fond-3:#0b0610;--lueur:rgba(140,29,58,0);
-  background-image:var(--grain),var(--velours),
+  background-size:auto,256px 256px,1240px 1040px,auto;background-image:var(--grain),var(--velours),
     radial-gradient(70% 34% at 50% 104%,var(--lueur) 0%,rgba(0,0,0,0) 100%),
     radial-gradient(38% 30% at 50% var(--spot-y,46%),var(--spot) 0%,rgba(255,236,200,0) 100%),
     radial-gradient(75% 60% at 50% 46%,var(--fond-1) 0%,var(--fond-2) 58%,var(--fond-3) 100%)}
@@ -341,6 +339,8 @@ html.js[data-mode="tel"] body{overflow:visible}
 @media (max-width:599px){.js .hall{--pola:min(54vw,230px,max(140px,64svh - 262px))}}
 /* Les fils ont leur propre calque : les redessiner ne repeint pas le velours du fond */
 .fils{will-change:transform}
+.fils-fenetre{position:absolute;inset:0;z-index:1;pointer-events:none}
+.js[data-mode="tel"] .fils-fenetre{overflow:hidden;will-change:transform}
 /* Le halo de « nouveau » : une onde qui s'agrandit et s'efface (calculée par la carte graphique, sans repeindre la page) */
 .monde.neuf .noeud{animation:none;position:relative}
 .monde.neuf .noeud::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px rgba(234,211,160,.6);animation:neuf-onde 2.8s ease-out infinite;will-change:transform,opacity}

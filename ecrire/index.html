@@ -36,29 +36,34 @@ a{color:inherit}
 h1{margin-top:44px;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(64px,19vw,120px);line-height:.86;color:#f3ece2} /* de la place pour l'accent du É */
 .intro{margin-top:18px;color:#a596b2}
 
-/* L'enveloppe : au défilement, le sceau se brise, le rabat s'ouvre, la lettre sort et devient le formulaire */
-.ouvrir{position:relative;height:190svh}
+/* L'enveloppe : au défilement, le sceau se brise, le rabat s'ouvre, la lettre pliée sort, se déplie, et c'est elle qu'on remplit */
+.ouvrir{position:relative;height:230svh}
 .scene{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.enveloppe{position:relative;width:min(80vw,330px);aspect-ratio:3/2;perspective:900px;margin-top:12svh}
-.env-fond{position:absolute;inset:0;background:#e9dcc4 var(--noise);border-radius:3px;box-shadow:0 30px 50px -20px rgba(0,0,0,.9)}
+.enveloppe{position:relative;width:min(80vw,330px);aspect-ratio:3/2;perspective:900px;margin-top:12svh;transform:translateY(calc(var(--s3,0) * 46%));opacity:calc(1 - var(--s3,0) * 1.5)}
+.env-fond{position:absolute;inset:0;background:url(/enveloppe/dos.webp) 0 0/100% 100% no-repeat;border-radius:4px;box-shadow:0 30px 50px -20px rgba(0,0,0,.9)}
 .lettre{position:absolute;z-index:1;left:6%;right:6%;height:92%;bottom:4%;overflow:hidden;background:var(--papier) var(--noise);padding:9%;color:var(--encre);border-radius:2px;
-  transform:translateY(calc(var(--s2,0) * -78%));box-shadow:0 4px 12px rgba(0,0,0,.25)}
+  transform:translateY(calc(var(--s2,0) * -106%));box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.lettre.pliee{padding:0}.lettre .copie{transform-origin:0 0;pointer-events:none}
 .lettre b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:24px}
 .lettre p{margin-top:8px;font-size:12px;line-height:1.6;color:var(--doux)}
-.poche{position:absolute;inset:0;z-index:2;background:#e2d2b5 var(--noise);border-radius:3px;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
-.rabat{position:absolute;left:0;right:0;top:0;height:62%;z-index:3;background:#d9c7a7 var(--noise);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;
+.poche{position:absolute;inset:0;z-index:2;background:url(/enveloppe/poche.webp) 0 0/100% 100% no-repeat}
+.poche::after{content:"";position:absolute;inset:0;background:url(/enveloppe/ombre.webp) 0 0/100% 100% no-repeat;opacity:calc(1 - var(--s1,0) * 2.4);transform:translateY(calc(var(--s1,0) * 9%))}
+/* Le rabat a deux vraies faces : le papier dehors, la doublure violette dedans */
+.rabat{position:absolute;left:0;right:0;top:0;height:70%;z-index:3;transform-origin:top center;
   transform:rotateX(calc(var(--s1,0) * 180deg))}
-.sceau{position:absolute;z-index:4;left:50%;top:58%;width:62px;height:62px;margin:-31px 0 0 -31px}
-.sceau i{position:absolute;inset:0;border-radius:47% 53% 51% 49%/52% 46% 54% 48%;background:radial-gradient(circle at 38% 32%,#c0425f 0%,#8c1d3a 42%,#5a0f24 100%);
-  box-shadow:inset 0 0 0 4px rgba(90,15,36,.55),0 3px 6px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;
-  font-family:"Instrument Serif",serif;font-style:italic;font-size:24px;color:#6e1530;text-shadow:1px 1px 0 rgba(255,170,185,.35)}
-.sceau i.g{clip-path:polygon(0 0,52% 0,44% 30%,55% 52%,46% 74%,53% 100%,0 100%);transform:translate(calc(var(--s0,0) * -16px),calc(var(--s0,0) * 14px)) rotate(calc(var(--s0,0) * -24deg));opacity:calc(1 - var(--s0,0))}
-.sceau i.d{clip-path:polygon(52% 0,100% 0,100% 100%,53% 100%,46% 74%,55% 52%,44% 30%);transform:translate(calc(var(--s0,0) * 16px),calc(var(--s0,0) * 16px)) rotate(calc(var(--s0,0) * 21deg));opacity:calc(1 - var(--s0,0))}
-.indice{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:14px;color:#a596b2;opacity:calc(1 - var(--s2,0))}
+.rabat::before,.rabat::after{content:"";position:absolute;inset:0;background:url(/enveloppe/rabat.webp) 0 0/100% 100% no-repeat;opacity:calc((.5 - var(--s1,0)) * 999);filter:brightness(calc(1 - var(--s1,0) * .6))}
+.rabat::after{background-image:url(/enveloppe/dedans.webp);transform:scaleY(-1);opacity:calc((var(--s1,0) - .5) * 999);filter:brightness(calc(.45 + var(--s1,0) * .55))}
+.sceau{position:absolute;z-index:4;left:50%;top:55%;width:26.667%;aspect-ratio:1;transform:translate(-50%,-50%)}
+.enveloppe .sceau::before{border-radius:0;transition:none;content:"";position:absolute;inset:0;background:url(/enveloppe/sceau-ombre.webp) 0 0/100% 100% no-repeat;opacity:calc(1 - var(--s0,0) * 6)}
+.sceau i{position:absolute;inset:0;background:url(/enveloppe/sceau.webp) 0 0/100% 100% no-repeat;opacity:calc(2.2 - var(--s0,0) * 2.2)}
+.sceau i.g{background-image:url(/enveloppe/sceau-g.webp);transform:translate(calc(var(--s0,0) * -30%),calc(var(--s0,0) * var(--s0,0) * 62%)) rotate(calc(var(--s0,0) * -26deg))}
+.sceau i.d{background-image:url(/enveloppe/sceau-d.webp);transform:translate(calc(var(--s0,0) * 32%),calc(var(--s0,0) * var(--s0,0) * 70%)) rotate(calc(var(--s0,0) * 23deg))}
+.indice{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:14px;color:#a596b2;opacity:calc(1 - var(--s2,0))}@media (prefers-reduced-motion:reduce){.indice{display:none}}
 
-/* Le formulaire : la même feuille, en grand */
-.feuille{position:relative;z-index:5;max-width:560px;margin:-30svh auto 0;padding:0 16px calc(60px + env(safe-area-inset-bottom))}
-form{background:var(--papier) var(--noise);color:var(--encre);border-radius:3px;padding:28px 22px 26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.9)}
+/* Le formulaire : la même feuille, dépliée */
+.feuille{position:relative;z-index:5;max-width:560px;margin:-80svh auto 0;pointer-events:none;padding:0 16px calc(60px + env(safe-area-inset-bottom))}
+.feuille>*{pointer-events:auto}
+form{transform-origin:0 0;background:var(--papier) var(--noise);color:var(--encre);border-radius:3px;padding:28px 22px 26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.9)}
 form .salut{font-family:"Instrument Serif",serif;font-style:italic;font-size:32px}
 label{display:block;margin-top:22px;font-size:14px;color:#7a5c22}
 input,select,textarea{display:block;width:100%;margin-top:2px;padding:8px 0;border:0;border-bottom:1px solid rgba(42,29,54,.25);background:none;border-radius:0;
@@ -91,10 +96,16 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
 .parti.la{opacity:1;visibility:visible;transition:opacity .6s}
 .parti .enveloppe{margin:0}
 .parti .lettre{transform:translateY(-70%);transition:transform 1s cubic-bezier(.5,0,.2,1) .3s}
-.parti .rabat{transform:rotateX(180deg);transition:transform .8s ease 1.3s;z-index:0}
-.parti .sceau i{opacity:0;transform:scale(2.2) rotate(12deg);transition:opacity .5s ease 2.1s,transform .6s cubic-bezier(.3,1.4,.4,1) 2.1s;clip-path:none}
+.parti .rabat{transform:rotateX(180deg);transition:transform .8s ease-in-out 1.3s,z-index 0s 1.7s;z-index:0}
+.parti .poche::after{opacity:0;transition:opacity .35s ease-out 1.75s}
+.parti .rabat::before,.parti .rabat::after{filter:none;opacity:0;transition:opacity 0s 1.7s}
+.parti .rabat::after{opacity:1}
+.parti .enveloppe .sceau::before{opacity:0;transition:opacity .25s ease-in 2.4s}
+.parti .sceau i{opacity:0;transform:scale(2.2) rotate(12deg);transition:opacity .5s ease 2.1s,transform .6s cubic-bezier(.3,1.4,.4,1) 2.1s}
 .parti.la .lettre{transform:none}
 .parti.la .rabat{transform:none;z-index:3}
+.parti.la .rabat::before{opacity:1}.parti.la .rabat::after{opacity:0}
+.parti.la .poche::after,.parti.la .enveloppe .sceau::before{opacity:1}
 .parti.la .sceau i{opacity:1;transform:none}
 .parti .mot{opacity:0;transition:opacity .8s 2.7s}
 .parti.la .mot{opacity:1}
@@ -102,7 +113,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
 .parti .mot small{display:block;margin-top:10px;font-size:16px;line-height:1.5}
 .parti a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;text-underline-offset:4px;opacity:0;transition:opacity .8s 3s}
 .parti.la a{opacity:1}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.ouvrir{height:auto}.scene{position:static;height:auto;padding:40px 0}.feuille{margin-top:0}.parti *{transition:none!important}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.ouvrir{height:auto}.scene{position:static;height:auto;padding:120px 0 40px}.feuille{margin-top:0}.parti *,.parti *::before,.parti *::after{transition:none!important}}
 
 .envoyer{min-height:44px}
 </style>
@@ -112,7 +123,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
 <main>
 <header class="haut">
   <a class="retour" href="../">← Revenir au hall</a>
-  <h1>Écrire</h1>
+  <h1 class="etiquette">Écrire</h1>
   <p class="intro">Collaborations, presse, invitations : votre lettre arrive directement chez moi.</p>
   <p class="direct"><a href="#lettre">Écrire tout de suite</a></p>
 </header>
@@ -124,7 +135,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
       <div class="lettre"><b>Chère Eli,</b><p>…</p></div>
       <div class="poche"></div>
       <div class="rabat"></div>
-      <div class="sceau"><i class="g">EB</i><i class="d">EB</i></div>
+      <div class="sceau"><i class="g"></i><i class="d"></i></div>
     </div>
     <p class="indice">Faites défiler pour ouvrir</p>
   </div>
@@ -159,7 +170,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
     <div class="lettre"><b>Chère Eli,</b><p id="parti-extrait">…</p></div>
     <div class="poche"></div>
     <div class="rabat"></div>
-    <div class="sceau"><i>EB</i></div>
+    <div class="sceau"><i></i></div>
   </div>
   <p class="mot"><b>Votre mot est parti.</b><small>Je vous réponds dès que je peux</small></p>
   <a href="../">Revenir au hall</a>
@@ -175,29 +186,54 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
   var ouvrir = document.getElementById("ouvrir");
   var seg = function (p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); };
   // Lissage : la scène rattrape le défilement en douceur au lieu de sauter à chaque cran de molette
-  var memoire = {}, prochain = 0;
+  var memoire = {}, prochain = 0, avant = 0;
   function lisse(cle, cible) {
     if (calme) return cible;
+    // au même rythme sur un écran rapide, lent ou chargé
+    var t = performance.now(), k = 1 - Math.exp(-(avant ? Math.min(250, t - avant) : 16.7) / 110); avant = 0;
     var a = memoire[cle];
     if (a == null) a = cible;
     else {
-      a += (cible - a) * 0.14;
+      a += (cible - a) * k;
       if (Math.abs(cible - a) < 0.0005) a = cible;
-      else if (!prochain) prochain = requestAnimationFrame(function () { prochain = 0; rendu(); });
+      else { avant = t; if (!prochain) prochain = requestAnimationFrame(function () { prochain = 0; rendu(); }); }
     }
     memoire[cle] = a;
     return a;
   }
+  // La lettre pliée dans l'enveloppe est la copie du haut du formulaire : quand elle est sortie, le vrai formulaire prend sa place et se déplie
+  var feuille = document.querySelector(".feuille"), papier = document.getElementById("lettre"), pliee = ouvrir.querySelector(".lettre"), copie = papier.cloneNode(true);
+  copie.className = "copie"; copie.removeAttribute("id"); copie.setAttribute("inert", ""); copie.style.animation = "none";
+  [].forEach.call(copie.querySelectorAll("[id],[name],[for]"), function (e) { e.removeAttribute("id"); e.removeAttribute("name"); e.removeAttribute("for"); });
+  pliee.textContent = ""; pliee.classList.add("pliee"); pliee.appendChild(copie);
+  function deplie(s) {
+    var L = papier.offsetWidth, k = pliee.offsetWidth / L;
+    copie.style.width = L + "px"; copie.style.transform = "scale(" + k.toFixed(5) + ")";
+    if (calme || s >= 1) { papier.style.transform = papier.style.clipPath = papier.style.opacity = papier.style.pointerEvents = ""; pliee.style.visibility = calme ? "" : "hidden"; return; }
+    if (s <= 0) { papier.style.opacity = "0"; papier.style.pointerEvents = "none"; pliee.style.visibility = ""; return; }
+    // de la place de la lettre pliée à celle du formulaire, suivie pendant que la page défile
+    var env = ouvrir.querySelector(".enveloppe"), sc = env.parentNode.getBoundingClientRect(), f = feuille.getBoundingClientRect(), h = pliee.offsetHeight;
+    var x = sc.left + env.offsetLeft + pliee.offsetLeft - f.left - papier.offsetLeft, y = sc.top + env.offsetTop + pliee.offsetTop - h * 1.06 - f.top - papier.offsetTop;
+    var e = s * s * (3 - 2 * s), z = k + (1 - k) * e, H = papier.offsetHeight, bas = (H - h / k) * (1 - e), o = Math.max(0, (e - .9) / .1);
+    papier.style.transform = "translate(" + (x * (1 - e)).toFixed(2) + "px," + (y * (1 - e)).toFixed(2) + "px) scale(" + z.toFixed(5) + ")";
+    papier.style.clipPath = "inset(" + [-90 * o, -90 * o, bas - 90 * o, -90 * o].map(function (v) { return v.toFixed(1) + "px"; }).join(" ") + ")"; // l'ombre ne vient qu'une fois la feuille ouverte
+    papier.style.opacity = "1"; papier.style.pointerEvents = ""; pliee.style.visibility = "hidden";
+  }
+  papier.addEventListener("focusin", function () { demandeRendu(); }); papier.addEventListener("focusout", function () { demandeRendu(); });
   function rendu() {
     var r = ouvrir.getBoundingClientRect(), H = innerHeight;
     var p = calme ? 1 : lisse("p", seg(-r.top / Math.max(1, r.height - H), 0, 1));
-    ouvrir.style.setProperty("--s0", seg(p, 0, .25).toFixed(3));  // le sceau se brise
-    ouvrir.style.setProperty("--s1", seg(p, .2, .5).toFixed(3));  // le rabat s'ouvre
-    ouvrir.style.setProperty("--s2", seg(p, .5, .9).toFixed(3));  // la lettre sort
-    ouvrir.querySelector(".rabat").style.zIndex = seg(p, .2, .5) > .5 ? 0 : 3;
+    ouvrir.style.setProperty("--s0", seg(p, 0, .2).toFixed(3));  // le sceau se brise
+    ouvrir.style.setProperty("--s1", seg(p, .15, .4).toFixed(3));  // le rabat s'ouvre
+    ouvrir.style.setProperty("--s2", (calme ? .38 : seg(p, .4, .7)).toFixed(3));  // la lettre sort
+    ouvrir.querySelector(".rabat").style.zIndex = seg(p, .15, .4) > .5 ? 0 : 3;
+    var s3 = calme ? 0 : papier.contains(document.activeElement) ? 1 : seg(p, .7, .98); // on y écrit : elle reste dépliée
+    ouvrir.style.setProperty("--s3", s3.toFixed(3));
+    deplie(s3);
   }
   var att = 0;
-  addEventListener("scroll", function () { if (!att) att = requestAnimationFrame(function () { att = 0; rendu(); }); }, { passive: true });
+  function demandeRendu() { if (!att) att = requestAnimationFrame(function () { att = 0; rendu(); }); }
+  addEventListener("scroll", demandeRendu, { passive: true }); addEventListener("resize", demandeRendu); addEventListener("load", demandeRendu);
   rendu();
 
   var form = document.getElementById("lettre"), err = document.getElementById("erreur"), bouton = form.querySelector(".envoyer");

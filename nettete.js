@@ -4,8 +4,10 @@
   var fait = false, vv = window.visualViewport, la = {}, ADR = /https?:\/\/[^"') ]+\.webp[^"') ]*/g;
   function fine(u) {
     if (/-fin\.webp/.test(u)) return u;
-    if (/\/(etagere|lampe|pelotes|polaroid)\/[^\/?]+\.webp/.test(u)) return u.replace(".webp", "-fin.webp");
+    if (/\/(ouvrages\/papier|matieres\/poil)\.webp/.test(u)) return u.replace(".webp", "-fin.webp");
+    if (/\/(etagere|lampe|pelotes|polaroid|horloge|enveloppe|metier)\/[^\/?]+\.webp/.test(u)) return u.replace(".webp", "-fin.webp");
     if (/\/photos\/ascenseur\/(?!eli-)[^\/?]+\.webp/.test(u)) return u.replace(".webp", "-fin.webp");
+    if (/\/fetes\/grappe(-nue)?\.webp/.test(u)) return u.replace(".webp", "-fin.webp");
     if (/\/(photos|fetes|saisons)\/[^?]*-p\.webp/.test(u)) return u.replace("-p.webp", ".webp");
     return u;
   }
@@ -15,6 +17,8 @@
   function regles(liste, base) {
     [].forEach.call(liste, function (r) {
       if (r.cssRules && r.cssRules.length) regles(r.cssRules, base);
+      var v = r.style && r.style.getPropertyValue("--velours"); // le velours est rangé dans une variable
+      if (v && v.indexOf("/matieres/poil.webp") > 0 && la[new URL("/matieres/poil-fin.webp", base).href]) r.style.setProperty("--velours", v.replace("poil.webp", "poil-fin.webp"));
       var b = r.style && r.style.backgroundImage; if (!b || b.indexOf(".webp") < 0) return;
       var n = b.replace(/url\("?(?!data:)([^"')]+\.webp[^"')]*)"?\)/g, function (t, u) { u = new URL(u, base).href; var f = pret(u); return f === u ? t : 'url("' + f + '")'; });
       if (n !== b) r.style.backgroundImage = n;

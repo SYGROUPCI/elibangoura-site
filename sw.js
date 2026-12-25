@@ -41,6 +41,22 @@ async function range(nom, req, rep, max) {
   if (max) { const k = await c.keys(); for (let i = 0; i < k.length - max; i++) await c.delete(k[i]); }
 }
 
+// La porte qu'on touche dans le hall : sa page part tout de suite, et sert si on entre dans les dix secondes
+const enAvance = new Map();
+self.addEventListener("message", e => {
+  const a = e.data && e.data.avance; if (!a) return;
+  const u = new URL(a, location.origin);
+  if (u.origin !== location.origin || /^\/(api|atelier|cdn-cgi)(\/|$)/.test(u.pathname)) return;
+  const deja = enAvance.get(u.href); if (deja && Date.now() - deja.t < 9000) return;
+  const p = fetch(u.href, { credentials: "same-origin" }).then(r => (r.ok && !r.redirected && r.type === "basic" ? r : null), () => null);
+  enAvance.set(u.href, { t: Date.now(), p });
+  e.waitUntil(p);
+});
+async function laPage(r) {
+  const a = enAvance.get(r.url); enAvance.delete(r.url);
+  return (a && Date.now() - a.t < 10000 && await a.p) || fetch(r);
+}
+
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin || r.headers.has("range")) return;
@@ -50,7 +66,7 @@ self.addEventListener("fetch", e => {
   if (r.mode === "navigate") {
     e.respondWith((async () => {
       try {
-        const rep = await fetch(r);
+        const rep = await laPage(r);
         if (rep.ok && rep.type === "basic") e.waitUntil(range(PAGES, new Request(u.origin + u.pathname), rep.clone(), MAX_PAGES));
         return rep;
       } catch {

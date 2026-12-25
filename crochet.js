@@ -26,11 +26,8 @@ function lisiere(x0,y0,e,px,t,tours){const f=Math.floor(tours),g=tours-f;for(let
 function brin(x,y,L,l,a,n,g){c.save();c.translate(x,y);c.rotate(a+Math.sin(g*2.7)*.09);const f=new Path2D;f.ellipse(0,0,L,l,0,0,7);c.shadowColor='rgba(45,14,10,.75)';c.shadowBlur=3*devicePixelRatio;c.shadowOffsetY=1.4*devicePixelRatio;
  const q=c.createLinearGradient(0,-l,0,l),t=(R,G,B)=>`rgb(${R*n|0},${G*n|0},${B*n|0})`;q.addColorStop(0,t(150,78,68));q.addColorStop(.35,t(139,69,60));q.addColorStop(.75,t(98,43,36));q.addColorStop(1,t(62,24,20));c.fillStyle=q;c.fill(f);c.shadowColor='transparent';c.clip(f);
  for(let i=-6;i<7;i++){const u=i/6*L+Math.sin(g+i)*.6;c.beginPath();c.moveTo(u-l*.9,l);c.quadraticCurveTo(u,0,u+l*.5,-l);c.lineWidth=l*.2;c.strokeStyle=i%2?'rgba(60,20,16,.42)':'rgba(214,142,124,.30)';c.stroke()}c.restore()}
-function crochet(x,y,e,a){c.save();c.translate(x,y);c.rotate(a);c.scale(e,e);// l'axe du crochet part vers le haut (-y)
- const corps=new Path2D('M-9,-470 C-9,-478 9,-478 9,-470 L9,-64 C9,-48 5.4,-40 5.2,-30 L5.4,-17 C6.6,-8 5.4,4 -.6,8 C-7,4 -8.4,-4 -8,-12 L-3,-15.6 C-.6,-17.6 -1.6,-21 -4.8,-22.6 L-5.2,-30 C-5.4,-40 -9,-48 -9,-64 Z');
- c.shadowColor='rgba(60,30,20,.38)';c.shadowBlur=14*e*devicePixelRatio;c.shadowOffsetX=16*e*devicePixelRatio;c.shadowOffsetY=20*e*devicePixelRatio;
- const g=c.createLinearGradient(-9,0,9,0);[[0,'#6d5126'],[.12,'#b98f4b'],[.3,'#fff0c4'],[.4,'#f0d190'],[.62,'#bd9048'],[.86,'#7d5a26'],[1,'#a98347']].forEach(s=>g.addColorStop(...s));c.fillStyle=g;c.fill(corps);c.shadowColor='transparent';
- c.save();c.clip(corps);const pl=c.createLinearGradient(-9,0,9,0);[[0,'#4f3815'],[.3,'#ffe9b0'],[.55,'#cfa45c'],[1,'#5c4018']].forEach(s=>pl.addColorStop(...s));c.fillStyle=pl;c.fillRect(-9,-250,18,70);c.fillStyle='rgba(70,45,15,.55)';c.fillRect(-9,-251,18,1.6);c.fillRect(-9,-181,18,1.6);c.restore();c.restore()}
+// le crochet en laiton est une image calculée en 3D (maquettes/blender/carnet.py) : 40 unités de large, 500 de haut, la pointe en 0,8, le manche vers le haut (-y)
+const CR=new Image;function crochet(x,y,e,a){c.save();c.translate(x,y);c.rotate(a);c.scale(e,e);c.imageSmoothingQuality='high';c.shadowColor='rgba(60,30,20,.38)';c.shadowBlur=14*e*devicePixelRatio;c.shadowOffsetX=16*e*devicePixelRatio;c.shadowOffsetY=20*e*devicePixelRatio;c.drawImage(CR,-20,-483,40,500);c.restore()}
 // photos mises une fois à la taille de l'écran : les redimensionner à chaque image coûte cher sur un téléphone
 const reduites=new Map;function reduite(im,l,h,d){const cle=im.src+Math.ceil(l*d);let o=reduites.get(im);if(!o||o.cle!==cle){o=toile();o.width=Math.ceil(l*d);o.height=Math.ceil(h*d);o.cle=cle;const k=o.getContext('2d');k.imageSmoothingQuality='high';k.drawImage(im,0,0,o.width,o.height);reduites.set(im,o)}return o}
 let outil=null;function pose_crochet(x,y,e,a){const d=Math.min(devicePixelRatio||1,3),cl=e.toFixed(3)+d,b=AXE-Math.PI/2;if(!outil||outil.cl!==cl){const m=Math.ceil(520*e);outil=toile();outil.width=outil.height=m*d;outil.cl=cl;outil.m=m;const avant=c;c=outil.getContext('2d');c.setTransform(d,0,0,d,0,0);crochet(m-34*e,34*e,e,b);c=avant}
@@ -46,7 +43,7 @@ function dessine(p,tours){const d=Math.min(devicePixelRatio||1,3),w=C.clientWidt
  const k=Math.min(1,p/.84),t=1.5+k*(N+1-1.5),lw=I.offsetWidth,e=lw/W0,fini=k>=1,px=pointe(Math.min(t,N)),u=tours-Math.floor(tours);
  // le travail suit la main : il cède un peu quand elle tire
  const tire=fini?0:Math.max(0,Math.sin(Math.PI*Math.min(1,Math.max(0,(u-.46)/.18))))+1.25*Math.max(0,Math.sin(Math.PI*Math.min(1,Math.max(0,(u-.79)/.17)))),x0=I.offsetLeft-tire*3.4*e,y0=I.offsetTop+tire*2.6*e;
- const v=c.createRadialGradient(0,0,0,0,0,1);v.addColorStop(0,'rgba(74,40,22,.42)');v.addColorStop(1,'rgba(74,40,22,0)');c.save();c.translate(w/2,I.offsetTop+756*e);c.scale(lw*.46*(.3+.7*k),lw*.055);c.globalAlpha=k;c.fillStyle=v;c.fillRect(-1,-1,2,2);c.restore();
+ const v=c.createRadialGradient(0,0,0,0,0,1);const o=document.documentElement.dataset.theme==='nuit'?['rgba(6,12,8,.6)','rgba(6,12,8,0)']:['rgba(74,40,22,.42)','rgba(74,40,22,0)'];v.addColorStop(0,o[0]);v.addColorStop(1,o[1]);c.save();c.translate(w/2,I.offsetTop+756*e);c.scale(lw*.46*(.3+.7*k),lw*.055);c.globalAlpha=k;c.fillStyle=v;c.fillRect(-1,-1,2,2);c.restore();
  c.save();c.translate(x0,y0);c.scale(e,e);if(!fini){c.beginPath();c.moveTo(-20,-60);c.lineTo(W0+20,-60);for(let x=W0+20;x>=-20;x-=6)c.lineTo(x,rang(rangee(t,px,x),x)-11);c.closePath();c.clip()}
  c.drawImage(reduite(H,lw,H0*e,d),0,0,W0,H0);c.restore();
  const avance=doux((u-.9)/.1);// une fois la maille finie, l'ouvrage tourne d'un cran
@@ -88,6 +85,6 @@ let vu=true,tours=0,avantT=0,calme=0;function image(T){if(!vu)return;const dt=Ma
  if(!repos&&p<.9)tours+=dt*(ecart<-.004?-1.5:.62+Math.min(1.1,Math.max(0,ecart)*36));if(tours<0)tours+=1e3;
  const cle=[p.toFixed(4),tours.toFixed(4),C.clientWidth,C.clientHeight,devicePixelRatio,H.offsetTop].join();if(cle!==mu){mu=cle;const fini=p>=.97;S.classList.toggle('fini',fini);if(!fini)dessine(p,tours);S.style.setProperty('--f',Math.max(0,Math.min(1,(p-.87)/.09)).toFixed(3))}
  requestAnimationFrame(image)}
-const net=u=>new Promise((ok,non)=>{u.complete&&u.naturalWidth?ok():(u.onload=ok,u.onerror=non)});L.src='/crochet/pelote.webp';
-Promise.all([net(H),net(L)]).then(()=>{prepare();S.classList.add('geste-la');new IntersectionObserver(e=>{const a=vu;vu=e[e.length-1].isIntersecting;if(vu&&!a)requestAnimationFrame(image)},{rootMargin:'60px'}).observe(S);requestAnimationFrame(image)}).catch(()=>{});
+const net=u=>new Promise((ok,non)=>{u.complete&&u.naturalWidth?ok():(u.onload=ok,u.onerror=non)});L.src='/crochet/pelote.webp';CR.src='/crochet/crochet.webp';
+Promise.all([net(H),net(L),net(CR)]).then(()=>{prepare();S.classList.add('geste-la');new IntersectionObserver(e=>{const a=vu;vu=e[e.length-1].isIntersecting;if(vu&&!a)requestAnimationFrame(image)},{rootMargin:'60px'}).observe(S);requestAnimationFrame(image)}).catch(()=>{});
 })();

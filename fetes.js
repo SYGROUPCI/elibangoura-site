@@ -159,7 +159,7 @@
     window.__jeu = function () { return { vague: vague, defaits: defaits, rythme: +rythme.toFixed(2), reste: reste, vivants: vivants.filter(function (f) { return !f.pose; }).length }; };
     function chute() {
       var mi = S.t[0], ma = S.t[1], f = objet(Math.round((tel ? mi * .9 : mi) + Math.pow(R(), 1.6) * (ma - mi)), S.vole[Math.floor(R() * S.vole.length)]);
-      f.x0 = 20 + R() * (hall.clientWidth - 40); f.o = 0; f.v = (34 + f.t * .75 + R() * 14) * S.v; f.ph = R() * 7; f.b = 10 + R() * 22; f.va = (R() - .5) * 26;
+      f.x0 = 20 + R() * (hall.clientWidth - 40); f.o = 0; f.v = (34 + f.t * .75 + R() * 14) * S.v; f.ph = R() * 7; f.b = saison === "hiver" ? 4 + R() * 9 : 10 + R() * 22; f.va = (R() - .5) * 26;
       var h = innerHeight;
       if (S.sens > 0) f.y = premier ? scrollY + R() * h * .55 : (scrollY > h * .6 ? scrollY : 0) - 40;
       else f.y = premier ? scrollY + h * (.45 + R() * .55) : Math.min(hall.clientHeight, scrollY + h) + 40; // les aigrettes montent du bas
@@ -174,7 +174,8 @@
       var bas = hall.clientHeight, encore = false, d = dt * rythme;
       vivants.slice().forEach(function (f) {
         if (f.pose) return; encore = true;
-        f.y += f.v * d * S.sens; f.x0 += vent * 140 * d * (.6 + f.t / 90);
+        if (f.tenu) { f.o = 1; f.e.style.opacity = 1; f.e.style.transform = "translate3d(" + (f.x - f.t / 2).toFixed(1) + "px," + (f.y - f.t / 2).toFixed(1) + "px,0) rotate(" + f.a.toFixed(1) + "deg) scale(1.12)"; return; }
+        f.y += f.v * d * S.sens; f.x0 += vent * 42 * d * (.6 + f.t / 90);
         if (saison === "automne") { var u = f.y / 70 + f.ph; f.x = f.x0 + Math.sin(u) * f.b * 2.4; f.a = f.a0 + Math.cos(u) * 34; }  // la feuille se balance, et penche du côté où elle glisse
         else if (saison === "ete") { f.x = f.x0 + Math.sin(f.y / 140 + f.ph) * f.b * 1.6; f.a = f.a0 + Math.sin(f.y / 90 + f.ph) * 9; }
         else { f.a += f.va * d * (saison === "printemps" ? 2.2 : 1); f.x = f.x0 + Math.sin(f.y / 95 + f.ph) * f.b; }
@@ -208,12 +209,24 @@
     function sous(ev) {
       if (ev.target.closest && ev.target.closest("a,button,.langues,.lumiere")) return null;
       var mieux = null, dm = 1e9;
-      vivants.forEach(function (f) { var r = f.e.getBoundingClientRect(), d = Math.hypot(ev.clientX - r.left - r.width / 2, ev.clientY - r.top - r.height / 2); if (d < Math.max(26, f.t * .7) && d < dm) { dm = d; mieux = f; } });
+      vivants.forEach(function (f) { var r = f.e.getBoundingClientRect(), d = Math.hypot(ev.clientX - r.left - r.width / 2, ev.clientY - r.top - r.height / 2); if (d < Math.max(ev.pointerType === "mouse" ? 26 : 34, f.t * .7) && d < dm) { dm = d; mieux = f; } });
       return mieux;
     }
     var appui = null;
-    addEventListener("pointerdown", function (ev) { var f = hall.contains(ev.target) && sous(ev); appui = f ? { f: f, x: ev.clientX, y: ev.clientY } : null; if (f && f.e.classList.contains("accroche")) ev.stopPropagation(); }, true);
-    addEventListener("pointerup", function (ev) { if (appui && Math.hypot(ev.clientX - appui.x, ev.clientY - appui.y) < 14 && vivants.indexOf(appui.f) >= 0) { detricote(appui.f); joue(); } appui = null; }, true);
+    // Le flocon touché s'arrête sous le doigt. À la souris, on peut l'emporter ; au doigt, glisser fait toujours défiler la page. Il se détricote quand on lâche
+    function lache() { if (!appui) return; appui.f.tenu = false; hall.classList.remove("tient-flocon"); appui = null; }
+    addEventListener("pointerdown", function (ev) {
+      lache(); var f = ev.button > 0 || !hall.contains(ev.target) ? null : sous(ev); if (!f) return;
+      appui = { f: f, x: ev.clientX, y: ev.clientY, dx: f.x - ev.clientX, dy: f.y - ev.clientY - scrollY, porte: ev.pointerType === "mouse" && !f.pose, id: ev.pointerId };
+      if (!f.pose) { f.tenu = true; hall.classList.add("tient-flocon"); }
+      if (f.e.classList.contains("accroche")) ev.stopPropagation();
+    }, true);
+    addEventListener("pointermove", function (ev) { if (appui && appui.porte && ev.pointerId === appui.id) { appui.f.x = ev.clientX + appui.dx; appui.f.y = ev.clientY + scrollY + appui.dy; } }, { passive: true });
+    addEventListener("pointerup", function (ev) {
+      if (!appui || ev.pointerId !== appui.id) return; var q = appui; lache();
+      if ((q.porte || Math.hypot(ev.clientX - q.x, ev.clientY - q.y) < 14) && vivants.indexOf(q.f) >= 0) { detricote(q.f); joue(); }
+    }, true);
+    addEventListener("pointercancel", lache); addEventListener("blur", lache);
     if (matchMedia("(hover:hover)").matches) hall.addEventListener("pointermove", function (ev) { hall.classList.toggle("sur-flocon", !!sous(ev)); });
 
     function detricote(f) {

@@ -200,22 +200,41 @@
         f.mou = Math.min(70, Math.sqrt(dx * dx + dy * dy) * 0.14);
       });
     }
-    trace(performance.now());
+    trace(respire || 0);
     devide();
   }
 
   // Téléphone : en passant du premier au second écran, le fil se déroule avec le pouce
   // et noue les mondes un par un (on découvre le dessin de haut en bas).
+  // Le bout du fil ne saute pas de pixel en pixel : il rejoint le doigt en douceur, image après image.
+  // Rien n'est redessiné : une fenêtre glisse sur la laine déjà peinte, et la laine glisse à l'envers dedans.
+  var fenetre = document.createElement("div"), bout = null, vise = 0, deroule = 0, avantFil = 0, dernierDoigt = 0;
+  fenetre.className = "fils-fenetre"; fenetre.setAttribute("aria-hidden", "true");
+  svg.parentNode.insertBefore(fenetre, svg); fenetre.appendChild(svg);
   function devide() {
-    if (mode !== "tel") { svg.style.clipPath = ""; mondes.forEach(function (m) { m.classList.remove("pas-noue"); }); return; }
+    if (mode !== "tel") { cancelAnimationFrame(deroule); deroule = 0; bout = null; fenetre.style.transform = svg.style.transform = ""; if (laine) laine.toile.style.transform = attache.toile.style.transform = ""; mondes.forEach(function (m) { m.classList.remove("pas-noue"); }); return; }
     var H = hauteurVue(), haut = (parseFloat(hall.style.getPropertyValue("--bas-photo")) || H * 0.6) - 100, fin = finHall || 2 * H;
     // Le bout du fil attend 100 px derrière la photo : même quand elle se balance fort, on ne le voit pas coupé
     var p = calme.matches ? 1 : Math.max(0, Math.min(1, window.scrollY / ((fin - H) * 0.92)));
-    var y = haut + p * (fin + 40 - haut);
-    svg.style.clipPath = "inset(0 0 " + Math.max(0, hall.clientHeight - y).toFixed(0) + "px 0)";
-    mondes.forEach(function (m) { m.classList.toggle("pas-noue", parseFloat(m.style.top) > y - 8); });
+    vise = haut + p * (fin + 40 - haut);
+    if (bout === null || calme.matches) { bout = vise; poseBout(); }
+    else if (!deroule && bout !== vise) { avantFil = 0; deroule = requestAnimationFrame(suis); }
   }
-  window.addEventListener("scroll", function () { if (mode === "tel") requestAnimationFrame(devide); }, { passive: true });
+  function suis(t) {
+    var dt = avantFil ? Math.min(100, t - avantFil) : 16.7; avantFil = t;
+    bout += (vise - bout) * (1 - Math.exp(-dt / 85));
+    if (Math.abs(vise - bout) < 0.2) bout = vise;
+    poseBout();
+    deroule = bout === vise ? 0 : requestAnimationFrame(suis);
+  }
+  function poseBout() {
+    var cache = Math.max(0, finHall - bout);
+    fenetre.style.transform = "translate3d(0," + (-cache).toFixed(2) + "px,0)";
+    svg.style.transform = "translate3d(0," + cache.toFixed(2) + "px,0)";
+    if (laine) laine.toile.style.transform = attache.toile.style.transform = svg.style.transform;
+    mondes.forEach(function (m) { var loin = parseFloat(m.style.top) > bout - 8; if (loin !== m.classList.contains("pas-noue")) m.classList.toggle("pas-noue", loin); });
+  }
+  window.addEventListener("scroll", function () { if (mode === "tel") { dernierDoigt = performance.now(); devide(); } }, { passive: true });
 
   // Le tracé : une courbe qui pend sous son propre poids (ou ondule doucement quand le fil descend)
   function chemin(f, t, i, vivant, dt) {
@@ -233,20 +252,54 @@
   function trace(t, dt) {
     var vivant = !calme.matches;
     fils.concat(mode === "tel" ? extras : []).forEach(function (f, i) {
-      var d = chemin(f, t, i, vivant, dt);
+      var d = f.d = chemin(f, t, i, vivant, dt);
       for (var k = 0; k < f.brins.length; k++) f.brins[k].setAttribute("d", d);
     });
     if (brin) brin.brins[0].setAttribute("d", cheminBrin(t, vivant));
+    if (laine) peint();
+  }
+  function peint() { laine.dessine(); if (attache && mode === "tel") attache.dessine(); }
+
+  // La vraie laine (laine.js), peinte par-dessus les tracés ; sans carte graphique, les tracés suffisent
+  var laine = null, attache = null, teintes = null;
+  function teinte() { var L = window.ebLaine.couleur, st = getComputedStyle(hall); teintes = [L(st.getPropertyValue("--fil")), L(st.getPropertyValue("--fil-futur"))]; }
+  function courbe(f) {
+    if (!f.d) return []; // la laine est arrivée avant le premier tracé
+    var n = f.d.match(/-?[\d.]+/g).map(Number), N = Math.max(8, Math.min(64, Math.ceil(Math.hypot(n[4] - n[0], n[5] - n[1]) / 9))), p = [], i, u, w;
+    for (i = 0; i <= N; i++) { u = i / N; w = 1 - u; p.push([w * w * n[0] + 2 * w * u * n[2] + u * u * n[4], w * w * n[1] + 2 * w * u * n[3] + u * u * n[5]]); }
+    return p;
+  }
+  if (window.ebLaine) {
+    // Téléphone : deux petites toiles (la bande du bord où descend le fil, et le bout qui tient la pince) au lieu d'une toile de deux écrans
+    laine = window.ebLaine(svg, function () { return mode === "tel" ? [0, Math.floor(extras[0].e[1]), 88, Math.ceil(finHall - extras[0].e[1])] : [0, 0, hall.clientWidth, hall.clientHeight]; }, function () {
+      if (!teintes) teinte();
+      var l = fils.concat(mode === "tel" ? [extras[1]] : []).map(function (f, i) { var x = i < fils.length && mondes[i].classList.contains("futur"); return { p: courbe(f), e: x ? 0.52 : 1, c: teintes[x ? 1 : 0], o: x ? 0.8 : 1, k: i }; });
+      var o = brin && parseFloat(getComputedStyle(brin.g).opacity);
+      if (o > 0.02) l.push({ p: window.ebLaine.points(brin.brins[0], 14), e: 0.9, c: teintes[0], o: o, libre: true, k: 9 });
+      return l;
+    });
+    if (laine) {
+      laine.toile.classList.add("fils");
+      attache = window.ebLaine(svg, function () { var a = extras[0].o, b = extras[0].e; return [Math.floor(Math.min(a[0], b[0]) - 24), Math.floor(a[1] - 14), Math.ceil(Math.abs(a[0] - b[0]) + 48), Math.ceil(Math.max(8, b[1] - a[1]) + 34)]; }, function () {
+        if (!teintes) teinte();
+        return mode === "tel" ? [{ p: courbe(extras[0]), e: 1, c: teintes[0], o: 1, k: 7 }] : [];
+      });
+      attache.toile.classList.add("fils");
+      new MutationObserver(function () { teintes = null; peint(); }).observe(racine, { attributes: true, attributeFilter: ["data-theme"] });
+      new MutationObserver(function () { teintes = null; peint(); }).observe(hall, { attributes: true, attributeFilter: ["data-saison"] });
+    }
   }
 
   // La respiration des fils est très lente (3 px en 5 s) : 20 images par seconde suffisent à l'œil.
   // Dès qu'un fil se tend ou se relâche, on repasse à chaque image. Le processeur reste au calme.
-  var dernierTrace = 0;
+  var dernierTrace = 0, respire = 0;
   function boucle(t) {
     var bouge = fils.some(function (f) { return f.cible !== f.tension; });
     // Derrière le carton d'entrée, personne ne voit les fils : on laisse toute la place au sceau
     if (racine.classList.contains("avec-carton") && dernierTrace) { anime = requestAnimationFrame(boucle); return; }
-    if (bouge || t - dernierTrace >= 50) { trace(t, Math.min(100, t - (dernierTrace || t))); dernierTrace = t; }
+    // Pendant qu'on fait défiler, les fils retiennent leur souffle : tout le téléphone est au mouvement
+    if (!bouge && mode === "tel" && (deroule || t - dernierDoigt < 160)) { dernierTrace = t; anime = requestAnimationFrame(boucle); return; }
+    if (bouge || t - dernierTrace >= 50) { var dt = Math.min(100, t - (dernierTrace || t)); respire += dt; trace(respire, dt); dernierTrace = t; }
     anime = requestAnimationFrame(boucle);
   }
   function demarre() {
@@ -292,6 +345,17 @@
       ouvre(m, i);
     });
   });
+  /* La page suivante se charge dès que le doigt se pose sur la porte (sw.js la garde quelques secondes), et sa première photo pendant qu'on visite le hall */
+  function avance(e) {
+    var m = e.target.closest && e.target.closest("a.monde.ouvert"), s = navigator.serviceWorker && navigator.serviceWorker.controller;
+    if (m && s) s.postMessage({ avance: m.href });
+  }
+  hall.addEventListener("pointerdown", avance, { passive: true }); hall.addEventListener("click", avance);
+  function photos() { [].forEach.call(document.querySelectorAll("a.monde[data-photo]"), function (m) { new Image().src = m.getAttribute("data-photo"); }); }
+  if (!(navigator.connection && navigator.connection.saveData)) {
+    if (document.readyState === "complete") setTimeout(photos, 1200); else window.addEventListener("load", function () { setTimeout(photos, 1200); });
+  }
+
   document.getElementById("portail-retour").addEventListener("click", ferme);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && portail.classList.contains("ouvert")) ferme(); });
 

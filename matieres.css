@@ -89,12 +89,6 @@
 .portail.depart.ouvert h2{transition:opacity .35s .22s,transform .5s .22s}
 
 /* ============================== 4. Sur le métier : châssis fermé, étiquettes cousues ============================== */
-.metier .cadre{border:solid transparent;border-width:0 11px;border-radius:4px;
-  background:repeating-linear-gradient(90deg,rgba(239,230,216,.2) 0 2px,rgba(0,0,0,.25) 2px 3px,transparent 3px 9px) padding-box,linear-gradient(#160a1f,#1f1029) padding-box,
-    var(--bois) border-box,linear-gradient(90deg,#8a5e33,#c99a66 1.5%,#7c5230 3%,#7c5230 97%,#c99a66 98.5%,#6e4726) border-box;
-  box-shadow:0 1px 0 rgba(255,255,255,.12),0 22px 36px -18px rgba(0,0,0,.85)}
-.metier .cadre::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;box-shadow:inset 5px 0 8px -4px rgba(0,0,0,.8),inset -5px 0 8px -4px rgba(0,0,0,.8),inset 0 18px 14px -10px rgba(0,0,0,.6)}
-.metier .ensouple{left:0;right:0;height:13px;border-radius:2px;background:linear-gradient(rgba(255,235,200,.5),rgba(255,235,200,0) 35%,rgba(40,15,0,.45)),var(--bois),#b98a57}
 .pas .carte{position:relative;padding:26px 24px 26px 62px;border:0;border-radius:3px 14px 14px 3px;color:#2a1d36;-webkit-backdrop-filter:none;backdrop-filter:none;
   background:var(--coton),linear-gradient(170deg,#fbf4e7,#ecdfc9);outline:1.5px dashed rgba(91,42,134,.42);outline-offset:-9px;
   box-shadow:var(--tranche),0 16px 26px -12px rgba(0,0,0,.75)}
@@ -179,14 +173,8 @@
 
 /* ============================== 8. Rendez-vous : l'enveloppe et la carte de correspondance ============================== */
 #ouvrir .enveloppe,.parti .enveloppe{width:min(80vw,max(330px,min(19vw,36svh)))}
-.enveloppe .env-fond{background:var(--coton),#cdb88f;box-shadow:0 2px 0 #b09a72,0 10px 14px rgba(0,0,0,.45),0 40px 56px -18px rgba(0,0,0,.95)}
+.enveloppe .env-fond{box-shadow:0 10px 14px rgba(0,0,0,.45),0 40px 56px -18px rgba(0,0,0,.95)}
 .enveloppe .lettre{background:linear-gradient(rgba(90,60,30,.12),transparent 14%),var(--coton),#fdf8ee}
-.enveloppe .poche{background:linear-gradient(150deg,rgba(255,255,255,.3),transparent 45%,rgba(90,60,20,.14)),var(--coton),#e6d8bc}
-.enveloppe .rabat{background:linear-gradient(rgba(255,255,255,.34),rgba(120,85,40,.2)),var(--coton),#decdac}
-.enveloppe .sceau{width:72px;height:72px;margin:-36px 0 0 -36px;filter:drop-shadow(0 4px 4px rgba(40,10,5,.6))}
-.enveloppe .sceau i{font-size:26px;color:#5a0c22;text-shadow:1px 1px 0 rgba(255,165,180,.5),-1px -1px 1px rgba(35,0,8,.75);
-  background:radial-gradient(closest-side,transparent 60%,rgba(45,0,12,.6) 64%,rgba(255,150,170,.28) 69%,transparent 74%),radial-gradient(30% 20% at 31% 17%,rgba(255,232,236,.85),transparent),radial-gradient(circle at 36% 28%,#c8455f 0%,#921d3b 45%,#560b20 100%);
-  box-shadow:inset 2px 3px 4px rgba(255,185,198,.5),inset -4px -5px 7px rgba(35,0,8,.65)}
 #lettre{position:relative;border-radius:2px;padding:40px 30px 34px;
   background:var(--coton),radial-gradient(120% 60% at 25% 0%,#fffaf1,#f5ecdc);
   box-shadow:var(--tranche),0 12px 18px -6px rgba(0,0,0,.5),0 50px 70px -24px rgba(0,0,0,.95)}
@@ -251,18 +239,21 @@ body:has(#pieces) footer{color:#c9d6c5}
 
 /* ============================== 12. Trois langues, une page par carnet, « préviens-moi » (21/12/2026) ============================== */
 /* Le fil des langues : un brin de laine, trois langues, une pelote. Une couleur de laine par langue. Voir langues.js. */
-:is(.langues,.fil-voyage){--laine:#5b2a86;--clair:#a77fd0;--creux:#2a0f42;--duvet:#8d5bb8}
-:is(.langues,.fil-voyage)[data-l="es"]{--laine:#97213f;--clair:#d9607c;--creux:#4f0c1f;--duvet:#cf6a83}
-:is(.langues,.fil-voyage)[data-l="en"]{--laine:#2f4a7a;--clair:#7f9dd1;--creux:#142544;--duvet:#6d8bc0}
+:is(.langues,.fil-voyage){--laine:#5b2a86;--clair:#a77fd0;--creux:#2a0f42;--duvet:#8d5bb8;--fil:#9248cc}
+:is(.langues,.fil-voyage)[data-l="es"]{--laine:#97213f;--clair:#d9607c;--creux:#4f0c1f;--duvet:#cf6a83;--fil:#c93a5c}
+:is(.langues,.fil-voyage)[data-l="en"]{--laine:#2f4a7a;--clair:#7f9dd1;--creux:#142544;--duvet:#6d8bc0;--fil:#4f76bd}
 .langues{position:relative;display:flex;flex:none;width:138px;height:52px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .langues a{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;width:46px;height:44px;font:14px "DM Mono",ui-monospace,monospace;text-decoration:none;color:inherit;-webkit-user-drag:none;transition:color .15s}
 .langues a[aria-current]{cursor:default}
 .langues a.dessus-laine,.langues:not(.vivant) a[aria-current]{color:#fffaf0}
 .langues .brin{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+/* la vraie laine (laine.js) : une fois peinte, elle remplace les tracés */
+.toile-laine{position:absolute;pointer-events:none}
+.en-laine :is(.yp,path){visibility:hidden}
 .langues .pelote{position:absolute;z-index:1;left:6px;top:5px;transform:translateX(calc(var(--k) * 46px)) rotate(var(--tour,0deg))}
 .pelote{display:block;width:34px;height:34px;border-radius:50%;cursor:grab;
-  background:repeating-linear-gradient(32deg,transparent 0 3px,color-mix(in srgb,var(--creux) 55%,transparent) 3px 4px),repeating-linear-gradient(-48deg,transparent 0 4px,color-mix(in srgb,var(--clair) 30%,transparent) 4px 4.8px),radial-gradient(circle at 50% 50%,var(--laine) 0 45%,var(--creux) 100%),var(--laine);
-  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--clair) 45%,transparent),0 2px 4px rgba(0,0,0,.35)}
+  background:var(--laine);background-image:url(/pelotes/langue.webp);background-size:100% 100%;
+  box-shadow:0 1px 1px rgba(10,2,16,.45),0 3px 6px rgba(10,2,16,.4)}
 .langues.tient .pelote{cursor:grabbing}
 :is(.langues .brin,.fil-voyage) path{fill:none;stroke-linecap:round}
 .brin-ombre{stroke:#000;stroke-opacity:.28;stroke-width:4;transform:translate(1px,2.5px)}
@@ -349,10 +340,14 @@ html:not(.js) .hall>.langues{position:relative;right:auto;top:auto;margin:18px a
 .cahier{position:relative;display:block;aspect-ratio:3/4;text-decoration:none;color:#efd08f;-webkit-tap-highlight-color:transparent;-webkit-user-drag:none;-webkit-touch-callout:none}
 /* les pages, qu'on voit sur la tranche et quand la couverture s'ouvre */
 .dedans{position:absolute;inset:3px -5px 3px 6px;border-radius:2px 5px 5px 2px;background:var(--coton),#f7f1e6;box-shadow:inset -3px 0 0 #e4d8c2,inset -4px 0 0 #fbf7ef,inset 10px 0 14px -8px rgba(70,45,25,.35),0 24px 34px -16px rgba(40,20,50,.6)}
-.plat{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:13% 12% 11% 15%;border-radius:2px 7px 7px 2px;transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,.04) 6%,rgba(255,255,255,.09) 8%,rgba(0,0,0,.12) 10%,transparent 15%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),var(--toile);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.22),inset 0 -2px 3px rgba(0,0,0,.35),0 2px 3px rgba(40,20,50,.3);transition:transform .56s cubic-bezier(.45,0,.25,1)}
+.plat{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:13% 12% 11% 15%;border-radius:1% 2.8% 2.8% 1%/.8% 2.1% 2.1% .8%;transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--toile);isolation:isolate;
+  box-shadow:0 1px 1px rgba(20,8,26,.45),0 2px 3px rgba(40,20,50,.3);transition:transform .56s cubic-bezier(.45,0,.25,1)}
+/* la toile en 3D, dans sa propre couche et sans couleur dessous : sinon Safari peint la couleur et oublie la toile */
+.plat::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:url(/etagere/plat.webp) 0 0/100% 100% no-repeat;mix-blend-mode:hard-light}
 .plat b{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;flex:none;max-width:100%;font-size:min(calc(var(--l) * .125),40px);line-height:1.04;text-wrap:balance;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;padding:0 .06em .16em;text-shadow:0 -1px 0 rgba(0,0,0,.6),0 1px 0 rgba(255,225,190,.2)}
+/* le titre est doré à chaud : la feuille d'or suit la trame de la toile, et la lettre est enfoncée */
+@supports (-webkit-background-clip:text){.plat b{background-image:url(/etagere/plat.webp),linear-gradient(118deg,#d3a552,#f7e2a6 22%,#e0b765 40%,#fbeec0 58%,#d2a24e 78%,#f1d791);background-position:60% 40%,0 0;background-size:calc(var(--l)*1.1) auto,auto;background-blend-mode:hard-light;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:brightness(1.12) drop-shadow(0 -1px .4px rgba(0,0,0,.75)) drop-shadow(0 1px .3px rgba(255,232,196,.26))}}
 /* un titre long s'écrit plus petit, pour tenir en entier */
 .plat.long b{font-size:min(calc(var(--l) * .092),28px);-webkit-line-clamp:8}
 .plat.long img{width:52%}
@@ -405,51 +400,39 @@ html:not(.js) .hall>.langues{position:relative;right:auto;top:auto;margin:18px a
 @media (min-width:2300px) and (min-height:1150px){.pile{--l:460px}.pile .mode,.tourne .ou,.plat small{font-size:17px}.plat b{font-size:54px}.plat.long b{font-size:40px}}
 @media (prefers-reduced-motion:reduce){.rayon li{transform:none!important}.reliure{transition:none}.plat,.cahier.ouvert,.rayon.ouvre li{transition:none!important}.rayon{scroll-behavior:auto!important}}
 
-/* ============================== 14. Jour, nuit, ou l'heure de Logroño (21/12/2026) ==============================
-   Une lentille de verre sur un rail ; la lumière s'ouvre en cercle depuis elle. Voir lumiere.js. */
-.lumiere{--p:1;position:relative;display:none;width:138px;height:44px;border-radius:22px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab;
-  background:linear-gradient(rgba(20,8,30,.34),rgba(20,8,30,.16));box-shadow:inset 0 1px 3px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.12),0 1px 0 rgba(255,255,255,.1)}
-.lumiere.vit{display:flex}
-.lumiere.tenu{cursor:grabbing}
-.lumiere button{position:relative;flex:1;height:44px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.lumiere button:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:22px}
-/* les trois repères du rail : un soleil, un anneau d'éclipse, un croissant */
-.lumiere i{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px;border-radius:50%;opacity:.75}
-.p-soleil{background:#f0d9a2}
-.p-eclipse{box-shadow:inset 0 0 0 1.5px #f0d9a2}
-.p-lune{box-shadow:inset -3.5px 1px 0 0 #e6dcee}
-/* la lentille : du verre épais, qui prend la lumière sur sa tranche et brouille ce qu'elle couvre */
-.lentille{position:absolute;left:1px;top:1px;width:44px;height:42px;border-radius:21px;pointer-events:none;transform:translateX(calc(var(--p) * 46px));
-  -webkit-backdrop-filter:blur(3px) saturate(1.7) brightness(1.25);backdrop-filter:blur(3px) saturate(1.7) brightness(1.25);
-  background:radial-gradient(70% 60% at 30% 12%,rgba(255,255,255,.6),transparent 60%),radial-gradient(80% 60% at 72% 100%,rgba(255,214,140,.3),transparent 65%),rgba(255,255,255,.13);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.85),inset 0 -1px 2px rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.28),0 5px 12px -3px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.35);transition:scale .2s cubic-bezier(.2,.8,.2,1)}
-.lumiere.tenu .lentille{scale:1.1 1.06}
-.lentille svg{position:absolute;inset:0;width:100%;height:100%}
-.astre-halo{fill:#ffd980;filter:drop-shadow(0 0 3px rgba(255,205,100,.9))}
-.astre-ombre{fill:#2a1638}
-.astre-rayons{stroke:#ffd980;stroke-width:1.8;stroke-linecap:round;fill:none}
-.lumiere .dit{position:absolute;left:0;right:0;top:50px;font:12px/1.3 "DM Mono",ui-monospace,monospace;text-align:center;white-space:nowrap}
+/* ============================== 14. La lumière du site : une petite horloge à l'heure de Logroño (24/12/2026) ==============================
+   Laiton, émail et verre ; le ciel du cadran tourne entre le soleil et la lune. La lumière s'ouvre en cercle depuis elle. Voir lumiere.js. */
+.lumiere{position:relative;display:none;align-items:center;gap:12px;min-height:48px;margin:20px 0 0;padding:0;border:0;background:none;color:inherit;font:14px/1.45 "DM Mono",ui-monospace,monospace;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lumiere.vit{display:inline-flex}
+.lumiere:focus-visible{outline:2px solid currentColor;outline-offset:5px;border-radius:26px}
+/* cinq pièces calculées en volume : le ciel, le boîtier de laiton et d'émail, deux aiguilles bleuies, le verre */
+.horloge{position:relative;flex:none;width:48px;height:48px;border-radius:50%;box-shadow:0 1px 2px rgba(20,8,20,.5),0 5px 8px -1px rgba(20,8,20,.45);transition:scale .18s cubic-bezier(.2,.8,.2,1)}
+.lumiere:active .horloge{scale:.94}
+.horloge>*{position:absolute;inset:0;display:block;width:100%;height:100%}
+.horloge>.h-ciel{inset:23.75%;width:52.5%;height:52.5%;transition:transform .9s cubic-bezier(.5,0,.2,1)}
+[data-theme="nuit"] .h-ciel{transform:rotate(180deg)}
+.aiguilles{filter:drop-shadow(0 .6px .5px rgba(20,8,30,.55))}
+.aiguilles img{position:absolute;left:45.71%;top:14.29%;width:8.57%;height:44.64%;transform-origin:50% 80%}
+.dit span{display:block}
+.dit-geste{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 /* la lumière qui s'ouvre */
 .lumiere-va::view-transition-old(root),.lumiere-va::view-transition-new(root){animation:none!important;mix-blend-mode:normal}
 .lumiere-va::view-transition-new(root){z-index:2}
 
-/* Sa place. Hall au téléphone : à côté du fil des langues. Ailleurs : en haut à gauche du hall, en bas des carnets, ou sous le fil pendu (ordinateur). */
-.hall>.lumiere{position:absolute;z-index:6;left:calc(28px + env(safe-area-inset-left));top:calc(26px + env(safe-area-inset-top));color:#cdbfd8}
-@media (max-width:599px){.js[data-mode="tel"] .hall>.lumiere{margin:0;top:calc(16px + env(safe-area-inset-top));left:calc(18px + env(safe-area-inset-left))}}
-@media (min-width:600px) and (max-width:1000px) and (min-height:560px){.hall>.lumiere{top:calc(92px + env(safe-area-inset-top))}}
-.seuil-carton .lumiere{display:none}
-/* Dans un monde : après la porte, au bas de la page ; sur ordinateur, en haut à gauche */
-:is(body,main)>.lumiere{margin:26px auto 44px;color:inherit}
-@media (min-width:1200px) and (min-height:700px){:is(body,main)>.lumiere{position:absolute;z-index:20;left:44px;top:30px;margin:0}
-  /* Sur le métier, le lien de retour est déjà dans le coin */
-  body:has(.devide)>.lumiere{left:250px}}
-@media (min-width:2300px) and (min-height:1150px){:is(body,main)>.lumiere,.hall>.lumiere{transform:scale(1.5);transform-origin:0 0}}
-@media (prefers-reduced-motion:reduce){.lentille{transition:none}}
+/* Sa place : sous l'introduction de chaque page. Dans le hall, en haut à gauche (l'heure y est déjà écrite : elle ne dit que le geste). Dans l'ascenseur, après le récit. */
+.hall>.lumiere{position:absolute;z-index:6;margin:0;gap:10px;left:calc(28px + env(safe-area-inset-left));top:calc(22px + env(safe-area-inset-top));color:#cdbfd8}
+.hall .dit{max-width:84px}.hall .dit-heure{display:none}
+@media (max-width:599px){.js[data-mode="tel"] .hall>.lumiere{top:calc(15px + env(safe-area-inset-top));left:calc(20px + env(safe-area-inset-left))}}
+@media (min-width:600px) and (max-width:1000px) and (min-height:560px){.hall>.lumiere{top:calc(90px + env(safe-area-inset-top))}}
+.ouverture .lumiere{margin-top:clamp(20px,5vw,56px)}
+body>.lumiere.vit{display:flex;width:max-content;max-width:calc(100% - 44px);margin:26px auto 44px}
+@media (min-width:2300px) and (min-height:1150px){.lumiere{transform:scale(1.5);transform-origin:0 0;margin-bottom:26px}}
+@media (prefers-reduced-motion:reduce){.horloge,.horloge>.h-ciel{transition:none}}
 
 /* ---------- Le hall de jour : le velours devient un mur de chaux, l'encre remplace l'ivoire ---------- */
 html[data-theme="jour"]:has(main.hall){--nuit:#ece2d0}
 html[data-theme="jour"] body:has(main.hall){background:#ece2d0}
-[data-theme="jour"] main.hall{--ivoire:#3b1859;--or:#5c4210;--or-clair:#553a0a;--brume:#4a3a58;--velours:var(--coton);color:#3b1859;
+[data-theme="jour"] main.hall{--ivoire:#3b1859;--or:#5c4210;--or-clair:#553a0a;--brume:#4a3a58;--velours:none,var(--coton);background-size:auto;color:#3b1859;
   --spot:rgba(255,252,240,.95);--fond-1:#f4ecdd;--fond-2:#eadfcb;--fond-3:#e4d8c2;--lueur:rgba(234,190,110,.22)}
 [data-theme="jour"] main.hall[data-lumiere="aube"]{--spot:rgba(255,232,222,.95);--fond-1:#f5e8de;--lueur:rgba(226,150,140,.28)}
 [data-theme="jour"] main.hall[data-lumiere="doree"]{--spot:rgba(255,226,170,.9);--fond-1:#f5e4c6;--lueur:rgba(226,140,60,.38)}
@@ -463,9 +446,6 @@ html[data-theme="jour"] body:has(main.hall){background:#ece2d0}
 [data-theme="jour"] main.hall .fils .yp-ombre{stroke-opacity:.2}
 [data-theme="jour"] main.hall .voile{background:rgba(236,226,208,.35)}
 [data-theme="jour"] main.hall .pola{--so:.35}
-[data-theme="jour"] :is(main.hall,body) .lumiere{background:linear-gradient(rgba(70,45,25,.3),rgba(70,45,25,.16));box-shadow:inset 0 1px 3px rgba(70,45,25,.45),inset 0 0 0 1px rgba(122,92,34,.3),0 1px 0 rgba(255,255,255,.7)}
-[data-theme="jour"] .p-soleil{background:#fff3d0}[data-theme="jour"] .p-eclipse{box-shadow:inset 0 0 0 1.5px #fff3d0}[data-theme="jour"] .p-lune{box-shadow:inset -3.5px 1px 0 0 #fff}
-[data-theme="jour"] :is(.astre-halo){fill:#f2b53c}[data-theme="jour"] .astre-rayons{stroke:#d9952a}
 
 /* de nuit en pleine journée, le mur est plus clair : l'heure et les petits textes montent d'un ton */
 [data-theme="nuit"] main.hall{--brume:#c3b5cf;--or:#dcbf84}
@@ -493,7 +473,6 @@ html[data-theme="jour"]:has(.devide){--nuit:#ece2d0;--lin:#2a1638;--doux:#4a3a58
 [data-theme="jour"] .metier::after{background:linear-gradient(#ece2d0,rgba(236,226,208,0))}
 [data-theme="jour"] .etapes i{background:rgba(42,22,56,.2)}[data-theme="jour"] .etapes i.on{background:#7a5c22}
 [data-theme="jour"] .devide .yp-ombre{stroke-opacity:.2}
-[data-theme="jour"] .metier .cadre{box-shadow:0 1px 0 rgba(255,255,255,.6),0 22px 32px -18px rgba(70,45,25,.6)}
 [data-theme="jour"] .pas .carte{box-shadow:var(--tranche),0 14px 22px -12px rgba(70,45,25,.55)}
 /* Coups de cœur, de jour : poudre de rose */
 [data-theme="jour"] body:has(.paquet-bloc){background:radial-gradient(80% 60% at 50% 40%,#fbeeec 0%,#f3dfdf 60%,#e8cbcd 100%) fixed,#f3dfdf;color:#5e1428}
@@ -510,7 +489,7 @@ html[data-theme="jour"]:has(#ouvrir){--or:#5c4210;--or-clair:#553a0a}
 [data-theme="jour"] .ailleurs a{border-color:rgba(92,66,16,.28)}
 @media (hover:hover){[data-theme="jour"] .ailleurs a:hover{color:#2a1d36}}
 [data-theme="jour"] .parti{background:rgba(236,231,221,.97)}
-[data-theme="jour"] .enveloppe .env-fond{box-shadow:0 2px 0 #b09a72,0 10px 14px rgba(70,45,25,.25),0 40px 50px -18px rgba(70,45,25,.55)}
+[data-theme="jour"] .enveloppe .env-fond{box-shadow:0 10px 14px rgba(70,45,25,.25),0 40px 50px -18px rgba(70,45,25,.55)}
 [data-theme="jour"] #lettre{box-shadow:var(--tranche),0 12px 18px -6px rgba(70,45,25,.3),0 50px 60px -24px rgba(70,45,25,.55)}
 /* Maison, de nuit : la boutique fermée, une lampe sur la vitrine */
 [data-theme="nuit"] body:has(#looks){background:radial-gradient(80% 60% at 50% 30%,#33233f 0%,#1c1226 70%) fixed,#1c1226;color:#efe0c4}
@@ -546,9 +525,9 @@ html[data-theme="nuit"]:has(.planche){--papier:#17100f;--encre:#efe0c4}
 @keyframes mv-pose{to{transform:none}}
 
 /* ---------- 3. Ce qui entoure le titre arrive après lui ---------- */
-.mv:not(.mv-la) :is(.monde.seul .photo,.retour,.intro,.invite,.monde.seul .date,.monde.seul .texte){opacity:0}
+.mv:not(.mv-la) :is(.monde.seul .photo,.retour,.lumiere,.intro,.invite,.monde.seul .date,.monde.seul .texte){opacity:0}
 .mv.mv-la .retour{animation:mv-parait .5s ease backwards}
-.mv.mv-la :is(.intro,.invite,.monde.seul .date,.monde.seul .texte){animation:mv-monte .8s cubic-bezier(.2,.7,.2,1) var(--d,.5s) backwards}
+.mv.mv-la :is(.lumiere,.intro,.invite,.monde.seul .date,.monde.seul .texte){animation:mv-monte .8s cubic-bezier(.2,.7,.2,1) var(--d,.5s) backwards}
 .mv.mv-la .monde.seul .texte{animation-delay:calc(var(--d,.5s) + .12s)}
 @keyframes mv-parait{from{opacity:0}}
 @keyframes mv-monte{from{opacity:0;transform:translateY(16px)}}
@@ -590,7 +569,7 @@ a:active .mv-fl.d{transform:translateX(2px)}
 
 /* Ceinture et bretelles : si le réglage change en cours de visite, tout est montré, immobile */
 @media (prefers-reduced-motion:reduce){
-  .mv h1,.mv :is(.retour,.intro,.invite,.monde.seul .date,.monde.seul .texte),.mv .mv-r{opacity:1!important;animation:none!important}
+  .mv h1,.mv :is(.retour,.lumiere,.intro,.invite,.monde.seul .date,.monde.seul .texte),.mv .mv-r{opacity:1!important;animation:none!important}
   .mv-mot>span{transform:none!important;animation:none!important}
   .mv-fl,.mv-portail{transition:none!important}
 }
@@ -606,3 +585,35 @@ a:active .mv-fl.d{transform:translateX(2px)}
 .discret{display:inline-flex;align-items:center;min-height:44px;margin-left:8px;color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}.mention .discret{margin-left:0}.discret:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 /* Écran peu haut : la photo se fait plus petite, sa pince ne mord plus sur « j'apprends l'espagnol » */
 @media (min-width:600px) and (min-height:560px) and (max-height:720px){.js[data-mode="couronne"] .hall .coeur{width:clamp(96px,min(14vw,52vh - 197px),180px)}}
+
+/* ============================== L'habillage de couture (24/12/2026) ==============================
+   L'étiquette tissée porte le nom de la page, ses quatre coins sont cousus au fil de la saison.
+   Les images ne portent que la lumière et le relief ; la couleur du fil vient de --point (saison posée par lumiere.js). Faites par maquettes/blender/couture.py et etoffe.py */
+:root{--point:#7b3fb4;--croix:url(/matieres/croix.webp);--couture:url(/matieres/point.webp)}
+:root[data-fil="printemps"]{--point:#cf6a90}:root[data-fil="ete"]{--point:#cf9a1c}:root[data-fil="automne"]{--point:#c65f2a}
+h1.etiquette{background:linear-gradient(#e9e0cc,#e9e0cc) 50%/calc(100% - 8px) calc(100% - 8px) no-repeat;--b:clamp(34px,9vw,50px);position:relative;isolation:isolate;box-sizing:border-box;width:fit-content;max-width:100%;margin-left:-6px;padding:clamp(20px,5.2vw,30px) clamp(34px,9vw,54px) clamp(22px,5.6vw,32px);color:#3b1859!important;font-size:clamp(44px,13vw,84px);line-height:.98;letter-spacing:-.01em;rotate:-1.2deg;
+  border-image:url(/matieres/etiquette.webp) 33.333% fill/var(--b)/0 round;filter:drop-shadow(0 1px 1px rgba(30,12,34,.5)) drop-shadow(0 9px 9px rgba(30,12,34,.34))}
+/* les lettres sont tissées : le grain de l'étoffe passe aussi sur elles */
+h1.etiquette::before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:url(/matieres/grain.webp) 0 0/var(--b) var(--b);mix-blend-mode:hard-light;opacity:.18}
+@media (min-resolution:1.5dppx){h1.etiquette::before{opacity:.36}}@media (min-resolution:2.5dppx){h1.etiquette::before{opacity:.55}}:root.fin h1.etiquette::before{opacity:.55}
+h1.etiquette::after{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;--t:calc(var(--b)*.62);--o:calc(var(--b)*-.03);
+  background:var(--croix) var(--o) var(--o)/var(--t) var(--t) no-repeat,var(--croix) calc(100% - var(--o)) var(--o)/var(--t) var(--t) no-repeat,var(--croix) var(--o) calc(100% - var(--o))/var(--t) var(--t) no-repeat,var(--croix) calc(100% - var(--o)) calc(100% - var(--o))/var(--t) var(--t) no-repeat,var(--point);background-blend-mode:hard-light;
+  -webkit-mask:var(--croix) var(--o) var(--o)/var(--t) var(--t) no-repeat,var(--croix) calc(100% - var(--o)) var(--o)/var(--t) var(--t) no-repeat,var(--croix) var(--o) calc(100% - var(--o))/var(--t) var(--t) no-repeat,var(--croix) calc(100% - var(--o)) calc(100% - var(--o))/var(--t) var(--t) no-repeat;
+  mask:var(--croix) var(--o) var(--o)/var(--t) var(--t) no-repeat,var(--croix) calc(100% - var(--o)) var(--o)/var(--t) var(--t) no-repeat,var(--croix) var(--o) calc(100% - var(--o))/var(--t) var(--t) no-repeat,var(--croix) calc(100% - var(--o)) calc(100% - var(--o))/var(--t) var(--t) no-repeat}
+:root.fin h1.etiquette{border-image-source:url(/matieres/etiquette-fin.webp)}
+[data-theme="nuit"] h1.etiquette{filter:brightness(.9) drop-shadow(0 1px 1px rgba(0,0,0,.6)) drop-shadow(0 10px 11px rgba(0,0,0,.5))}
+
+/* Le point de couture : les traits de séparation sont de vrais points avant, avec leur ombre */
+.patron header,.prevenir,.ailleurs a{position:relative;border:0}
+.patron header{padding-bottom:22px}.prevenir{padding-top:35px}
+.patron header::after,.prevenir::before,.ailleurs a::after{content:"";position:absolute;left:0;right:0;height:14px;pointer-events:none;background:var(--couture) 0 50%/32px 14px round no-repeat,var(--point);background-blend-mode:hard-light;-webkit-mask:var(--couture) 0 50%/32px 14px round no-repeat;mask:var(--couture) 0 50%/32px 14px round no-repeat}
+.patron header::after,.ailleurs a::after{bottom:-7px}.prevenir::before{top:-7px}
+
+/* Le papier de patron : pointillés, crans et repères très pâles, derrière « Sur le métier » et « Fait main » */
+body:has(.devide){position:relative}
+body:has(.devide)::before,.ouverture::before,.au-fil .haut::before,.au-crochet .cadre::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(/matieres/patron-nuit.svg) 50% 0/900px 1200px;opacity:.1}
+.ouverture{position:relative;isolation:isolate}.au-crochet .cadre,.au-fil .haut{isolation:isolate}
+.au-fil .haut::before,.au-crochet .cadre::after,[data-theme="jour"] body:has(.devide)::before,[data-theme="jour"] .ouverture::before{background-image:url(/matieres/patron-jour.svg);opacity:.17}
+/* « Fait main » : le papier s'efface entre l'en-tête et la pièce, sans coupure */
+.au-fil .haut::before{inset:0 calc(50% - 50vw);-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}
+.au-crochet .cadre::after{-webkit-mask:linear-gradient(transparent,#000 38%,#000 70%,transparent);mask:linear-gradient(transparent,#000 38%,#000 70%,transparent)}

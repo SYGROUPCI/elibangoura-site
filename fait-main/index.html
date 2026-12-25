@@ -76,6 +76,12 @@ footer{padding:40px 22px calc(50px + env(safe-area-inset-bottom));text-align:cen
 .au-crochet .fiche span{margin-top:12px;color:#43201a}
 @media (max-height:500px){.au-crochet .fiche{bottom:2svh}.au-crochet .objet{--l:min(90vw,72svh);top:3svh}.au-crochet .cadre::before{top:64svh}.au-crochet .fiche b{font-size:30px}.au-crochet .fiche span{margin-top:4px}}
 @media (prefers-reduced-motion:reduce){.au-crochet{height:auto}.au-crochet .cadre{position:relative}}
+/* La nuit, la pièce est éclairée à la lampe dans le vert du monde ; le jour, le papier clair */
+[data-theme="nuit"] .au-fil{background:#1f2b23!important;color:#ece6d3!important}
+[data-theme="nuit"] .au-fil :is(.retour,.intro,footer,.langues,.lumiere),[data-theme="nuit"] .au-crochet .fiche span{color:#eaead8!important}
+[data-theme="nuit"] .au-crochet .cadre{background:linear-gradient(#1f2b23,transparent 30%,transparent 80%,#1f2b23),radial-gradient(80% 60% at 50% 38%,#5a6a50,#35463a 45%,#1f2b23 78%)}
+[data-theme="nuit"] .au-crochet .cadre::before{background:radial-gradient(closest-side,rgba(6,12,8,.6),transparent)}
+[data-theme="nuit"] .au-fil .haut::before,[data-theme="nuit"] .au-crochet .cadre::after{background-image:url(/matieres/patron-nuit.svg);opacity:.1}
 </style>
 <link rel="stylesheet" href="../matieres.css">
 </head>
@@ -83,7 +89,7 @@ footer{padding:40px 22px calc(50px + env(safe-area-inset-bottom));text-align:cen
 <main>
 <header class="haut">
   <a class="retour" href="../">← Revenir au hall</a>
-  <h1>Fait main</h1>
+  <h1 class="etiquette">Fait main</h1>
   <p class="intro">Ce qui sort de mes dix doigts, maille après maille.</p>
 </header>
 

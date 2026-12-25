@@ -4,6 +4,13 @@
 (function () {
   "use strict";
   var racine = document.documentElement;
+  /* « Revenir au hall » : si on en vient, on y retourne d'un pas en arrière. Le hall est encore là, prêt, à l'endroit où on l'avait laissé. */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.retour,.suite-mondes a.hall");
+    if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || history.length < 2 || document.referrer.split(/[?#]/)[0] !== a.href) return;
+    e.preventDefault(); history.back();
+    setTimeout(function () { if (document.visibilityState === "visible") location.href = a.href; }, 700); // filet : pas de page derrière nous
+  });
   if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   racine.classList.add("mv");
   // Filet : si le script ne va pas au bout, tout redevient visible au bout d'une seconde et demie
@@ -54,7 +61,7 @@
       ".lexique h2", ".lexique dt", ".lexique dd", "section.fiche > *",
       ".prevenir", ".partage", ".pile",
       ".recit > h2", ".recit > .mot", ".recit > .suite", ".recit > .vues",
-      "div.feuille > form", ".ailleurs h2", ".ailleurs a",
+      ".ailleurs h2", ".ailleurs a",
       ".suite-mondes .porte", ".suite-mondes .hall", "footer"
     ].join(",")).filter(function (el) { return !dansUneScene(el); });
     var haut = innerHeight;
