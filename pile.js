@@ -31,6 +31,8 @@
         p.style.setProperty("--rang", Math.min(9, Math.abs(i - ici))); p.classList.toggle("ici", i === ici);
       });
       livres.forEach(function (a, i) { a.classList.toggle("sorti", i === ici); if (i === ici) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      var rang = pile.querySelector(".etagere .rang"), tranche = livres[ici]; // la longue étagère suit le carnet choisi
+      if (rang && tranche && rang.la !== ici) { rang.la = ici; var li = tranche.parentNode; rang.scrollTo({ left: li.offsetLeft - rang.offsetLeft - (rang.clientWidth - li.offsetWidth) / 2, behavior: calme.matches ? "auto" : "smooth" }); }
       if (ou) ou.textContent = ici + 1;
       if (boutons.length) { boutons[0].disabled = ici === 0; boutons[1].disabled = ici === places.length - 1; }
     }

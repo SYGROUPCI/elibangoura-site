@@ -1,0 +1,75 @@
+/* elibangoura.com · La corde à linge : les pièces finies d'avant, petites, tenues par une pince. On la fait glisser de côté ; la page garde la même hauteur, qu'il y en ait 3 ou 300. */
+.corde{--l:clamp(150px,41vw,236px);--p:max(20px,calc((100vw - var(--n)*var(--l))/2));--encre:var(--lin,#ece6d3);--pale:var(--doux,#c3cfbe);--filet:var(--or,#d9c48f);position:relative;padding:4svh 0 8svh;color:var(--encre);overflow:clip}
+body:has(#looks) .corde{--ht:1.12}
+body:has(#looks){--lin:#2a1d36;--doux:#5d4d6a;--or:#7a5c22;--nuit:#efe6d8}
+[data-theme="nuit"] body:has(#looks){--lin:#efe0c4;--doux:#b5a4c2;--or:#a98a4e;--nuit:#1c1226}
+.corde h2{padding:0 22px;text-align:center;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(32px,8.6vw,52px);line-height:1.05}
+.corde .annees{display:flex;gap:4px;margin:14px auto 0;padding:0 22px;width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.corde .annees::-webkit-scrollbar{display:none}
+.corde .annees button{flex:none;min-width:64px;height:44px;padding:0 10px;border:0;background:none;color:var(--pale);font:16px/1 "DM Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;cursor:pointer}
+.corde .annees button[aria-current]{color:var(--encre);text-decoration:underline;text-decoration-color:var(--filet);text-decoration-thickness:2px;text-underline-offset:8px}
+.glisse{margin-top:10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 20px;-webkit-overflow-scrolling:touch}
+.glisse::-webkit-scrollbar{display:none}
+.glisse:focus-visible{outline:2px solid var(--filet);outline-offset:-3px}
+.glisse.tenue{scroll-snap-type:none;cursor:grabbing;user-select:none;-webkit-user-select:none}
+.glisse ol{list-style:none;display:flex;width:max-content;min-width:100%;margin:0;padding:0 var(--p) 6px;
+  background:url(/corde/fil.webp) calc(var(--p) - var(--l)/2) 44px/var(--l) auto repeat-x}
+.glisse li{flex:none;width:var(--l);scroll-snap-align:start}
+.pendu{position:relative;display:block;padding:calc(44px + var(--l)*.045) 8px 10px;text-align:center;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+/* La pièce pend à la pince : elle balance quand on fait glisser la corde */
+.balance{display:block;position:relative;height:calc(var(--l)*var(--ht,.84));transform:translateY(calc(var(--y,0)*1px)) perspective(760px) rotateY(calc(var(--r,0)*1deg)) rotate(calc(var(--v,0)*1deg));transform-origin:50% 0}
+.bouge .balance{will-change:transform}
+.balance img{position:absolute;left:50%;top:0;display:block;width:88%;height:auto;max-height:100%;object-fit:contain;object-position:50% 0;transform:translate(calc(-50% + var(--dx,0%)),var(--dy,0%));filter:drop-shadow(0 12px 9px rgba(8,10,8,.34))}
+.balance .tirage{width:auto;max-width:86%;height:auto;box-sizing:border-box;border:6px solid #f3efe6;background:#f3efe6;border-radius:2px}
+.epingle{position:absolute;z-index:1;left:50%;top:calc(44px + var(--l)*.045 - 38px);width:25px;height:62px;margin-left:-12.5px;transform:translateY(calc(var(--y,0)*1px)) rotate(calc(var(--t,0deg) + var(--v,0)*.55deg));transform-origin:50% 66%;background:url(/polaroid/pince.webp) 50%/100% 100% no-repeat;pointer-events:none}
+.pendu b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:14px;padding-bottom:2px;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:22px;line-height:1.12;overflow-wrap:anywhere;text-wrap:balance}
+.pendu small{display:block;margin-top:4px;font-size:14px;color:var(--pale);font-variant-numeric:tabular-nums}
+.pendu:focus-visible{outline:2px solid var(--filet);outline-offset:-4px}
+.corde .tourne{margin-top:10px}.corde .tourne button{color:var(--encre);border-color:var(--filet)}.corde .tourne button:focus-visible{outline-color:var(--filet)}.corde .tourne .ou{color:var(--pale);text-align:center}
+.corde:not(.vit) :is(.tourne,.annees),.corde.court .tourne{display:none}
+/* La pièce décrochée : en grand, avec ses photos et son histoire */
+.decroche{position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;border:0;padding:0;background:var(--nuit);color:var(--lin);overflow:auto;overscroll-behavior:contain}
+.decroche::backdrop{background:rgba(10,8,12,.7)}
+.decroche .tient{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:calc(72px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom))}
+.decroche .photos{display:flex;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.decroche .photos::-webkit-scrollbar{display:none}
+.decroche .photos img{flex:0 0 100%;width:100%;height:min(58dvh,90vw);object-fit:contain;scroll-snap-align:center;padding:0 16px}
+.decroche .haute img{height:min(66dvh,128vw)}
+.decroche .points{display:flex;gap:8px;min-height:8px}.decroche .points i{width:8px;height:8px;border-radius:50%;border:1px solid var(--or)}.decroche .points .ici{background:var(--or)}
+.decroche .mots{max-width:560px;padding:0 22px;text-align:center}
+.decroche h3{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(34px,9.6vw,64px);line-height:.98;text-wrap:balance;overflow-wrap:anywhere}
+.decroche .mots p{margin-top:10px;font-size:16px;line-height:1.5;color:var(--doux);white-space:pre-line}
+.decroche .ferme{position:fixed;z-index:2;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));height:46px;padding:0 18px;border:1px solid var(--or);border-radius:23px;background:var(--nuit);color:var(--lin);font:15px/1 "DM Mono",ui-monospace,monospace;cursor:pointer}
+.decroche .tourne{margin:0}.decroche .tourne button{color:var(--lin);border-color:var(--or)}.decroche .tourne .ou{color:var(--doux);text-align:center}
+.decroche :is(.ferme,.tourne button):focus-visible{outline:2px solid var(--or);outline-offset:3px}
+html:has(.decroche[open]){overflow:hidden}
+@media (min-width:900px){.pendu b{font-size:24px}}
+@media (min-width:2300px) and (min-height:1150px){.corde{--l:320px}.pendu b{font-size:32px}.pendu small,.corde .annees button{font-size:18px}}
+@media (max-height:500px){.corde{--l:clamp(130px,40svh,168px)}.decroche .tient{gap:10px;padding-top:16px}.decroche .photos img,.decroche .haute img{height:52dvh}}
+@media (prefers-reduced-motion:reduce){.balance{transform:translateY(calc(var(--y,0)*1px))!important}.glisse{scroll-behavior:auto}}
+/* Coups de cœur : la suite de la liste, repliée ; toucher un nom amène sa photo dessus */
+.inventaire dt button{font:inherit;color:inherit;background:none;border:0;padding:4px 0;min-height:44px;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+.inventaire dt button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.inventaire summary{margin-top:22px;min-height:48px;display:flex;align-items:center;font-size:16px;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+/* Carnets : au-delà de dix, une seule étagère ; les livres y glissent de côté, la planche ne bouge pas */
+.etagere.longue{max-width:600px}
+.etagere .planche{position:relative;isolation:isolate;height:340px}
+.etagere .planche::before,.etagere .planche::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-20px;width:calc(50% + 20px);background:url(/etagere/planche.webp) 0 0/320px 340px no-repeat}
+.etagere .planche::after{left:50%;transform:scaleX(-1)}
+[data-theme="nuit"] .etagere .planche::before,[data-theme="nuit"] .etagere .planche::after{filter:brightness(.74)}
+.etagere .rang{flex-wrap:nowrap;height:340px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 34px),transparent);mask:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 34px),transparent)}
+.etagere .rang::before,.etagere .rang::after{display:none}
+.etagere .rang::-webkit-scrollbar{display:none}
+@media (min-width:900px) and (min-height:501px){.decroche .tient{gap:14px;padding-top:calc(28px + env(safe-area-inset-top))}.decroche .photos img,.decroche .haute img{height:calc(100dvh - 340px)}.decroche h3{font-size:clamp(34px,6.4vh,64px)}}
+/* La vraie corde : un morceau par pièce, peint par corde.js, qui plie sous le poids et bouge avec elle */
+.vraie .glisse ol{background:none}
+.glisse li{position:relative}
+.brin{position:absolute;z-index:0;top:14px;height:72px;pointer-events:none}
+.pendu{z-index:1}
+.absente .balance,.absente .epingle{visibility:hidden}
+.decroche.vole .photos img:first-child{visibility:hidden}
+.envol{position:fixed;z-index:3;margin:0;transform-origin:0 0;pointer-events:none;will-change:transform}
+@media (prefers-reduced-motion:no-preference){.decroche[open]{animation:decroche-fond .34s ease-out}.decroche[open] :is(.mots,.points,.tourne,.ferme){animation:decroche-mots .5s .16s cubic-bezier(.2,.8,.2,1) backwards}
+.decroche.part{background:transparent;transition:background .3s}.decroche.part :is(.mots,.points,.tourne,.ferme){opacity:0;transition:opacity .14s}.decroche.part::backdrop{background:transparent;transition:background .3s}}
+@keyframes decroche-fond{from{background-color:transparent}}
+@keyframes decroche-mots{from{opacity:0;transform:translateY(14px)}}

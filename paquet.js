@@ -13,6 +13,8 @@
   function range() {
     ordre.forEach(function (c, r) {
       var e = cartes[c], p = repos(c, r);
+      // Les photos du fond ne se chargent qu'en approchant du dessus
+      if (r < 5 || r > n - 3) { var im = e.querySelector("img[data-src]"); if (im) { im.src = im.dataset.src; im.removeAttribute("data-src"); } }
       e.style.setProperty("--x", p.x); e.style.setProperty("--y", p.y); e.style.setProperty("--a", p.a);
       e.style.zIndex = e.haut != null ? e.haut : n - r;
       e.classList.toggle("dessus", r === 0); e.classList.toggle("cache", r > 3 && e.haut == null);
@@ -75,6 +77,12 @@
     if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
     if (ev.key === "ArrowRight") { ev.preventDefault(); suivante(-1); } else if (ev.key === "ArrowLeft") { ev.preventDefault(); precedente(); }
   });
+
+  // Sous le paquet, toucher un nom amène sa photo dessus
+  [].forEach.call(document.querySelectorAll(".inventaire [data-carte]"), function (b) { b.addEventListener("click", function () {
+    var i = ordre.indexOf(+b.dataset.carte); ordre = ordre.slice(i).concat(ordre.slice(0, i)); range();
+    pile.scrollIntoView({ block: "center", behavior: calme.matches ? "auto" : "smooth" });
+  }); });
 
   pile.classList.add("vit"); if (n > 1) pile.classList.add("plusieurs");
   range();
