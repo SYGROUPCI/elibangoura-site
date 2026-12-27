@@ -443,7 +443,9 @@ main.hall .marque p.retour.vue{opacity:.95}
   .hall>.lampe .chaine{top:auto;bottom:0;height:calc(var(--l)*.565)}
   .hall>.lampe .corps::before{content:"";position:absolute;z-index:1;left:50%;top:0;width:10px;height:10px;margin:-2px -5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3cf 0%,#dcb873 34%,#94692f 72%,#5b3c17 100%);box-shadow:0 2px 3px rgba(0,0,0,.45)}
   .hall>.halo-lampe{left:calc(207px + env(safe-area-inset-left));top:200px;width:420px;height:420px;margin:-210px}}
-@media (min-width:600px) and (max-width:720px) and (min-height:560px),(min-width:600px) and (max-width:1000px) and (min-height:560px) and (max-height:720px){.hall>.lampe{left:calc(40px + env(safe-area-inset-left));top:68%}.hall>.halo-lampe{left:calc(71px + env(safe-area-inset-left));top:calc(68% + 84px)}}
+/* Fenêtre étroite et haute : entre « Écrire » et « Carnets ». Fenêtre basse : sous « Carnets » (cinq mondes depuis le 25/12/2026) */
+@media (min-width:600px) and (max-width:720px) and (min-height:740px){.hall>.lampe{left:calc(40px + env(safe-area-inset-left));top:50%}.hall>.halo-lampe{left:calc(71px + env(safe-area-inset-left));top:calc(50% + 84px)}}
+@media (min-width:600px) and (max-width:720px) and (min-height:560px) and (max-height:739.9px),(min-width:721px) and (max-width:1000px) and (min-height:560px) and (max-height:720px){.hall>.lampe{left:calc(40px + env(safe-area-inset-left));top:calc(100% - 147px)}.hall>.halo-lampe{left:calc(71px + env(safe-area-inset-left));top:calc(100% - 63px)}}
 @media (min-width:1001px) and (max-height:690px){.hall>.lampe{top:-46px}.hall>.halo-lampe{top:104px}}
 /* à 600 px de large, la pelote des langues et le lien de l'écharpe touchaient leurs voisins */
 @media (min-width:600px) and (max-width:680px) and (min-height:560px){.hall>.langues{margin-top:16px}.hall>.pied{margin-left:-20px}}

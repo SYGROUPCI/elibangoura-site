@@ -4,9 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fait main · Elisabeth Bangoura</title>
-<meta name="description" content="Fait main : les créations au crochet d'Elisabeth Bangoura (Eli Bangoura), à Logroño.">
-<meta name="robots" content="noindex"><!-- à retirer le jour où le monde s'ouvre dans le hall -->
-<meta name="theme-color" content="#e6dac5">
+<meta name="description" content="Fait main : ce qu'Elisabeth Bangoura (Eli Bangoura) crochète en ce moment et ses pièces finies, à Logroño.">
+<meta name="theme-color" content="#1f2b23">
 <link rel="canonical" href="https://elibangoura.com/fait-main/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://elibangoura.com/fait-main/">
@@ -17,24 +16,130 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<style>
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin><style>
+@view-transition{navigation:auto}
+@font-face{font-family:"Instrument Serif";src:url(../fonts/instrument-serif.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url(../fonts/instrument-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"DM Mono";src:url(../fonts/dm-mono-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@view-transition{navigation:auto}
+@font-face{font-family:"Reenie Beanie";src:url(../fonts/reenie-beanie.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root{--nuit:#1f2b23;--or:#d9c48f;--or-clair:#f0dfb4;--lin:#ece6d3;--doux:#c3cfbe;--c:#5b2a86;
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .8  0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{overflow-x:clip}
-body{background:radial-gradient(70% 55% at 50% 40%,#3d5242 0%,#2f3f33 55%,#1c2820 100%) fixed,#2f3f33;color:#e8efe2;font-family:"DM Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased}
+body{color:var(--lin);font-family:"DM Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased;background:var(--nuit) var(--noise)}
 a{color:inherit}
-.haut{padding:calc(26px + env(safe-area-inset-top)) 22px 0;max-width:620px;margin:0 auto}
-.retour{color:#b9c8b6}
-h1{margin-top:34px;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(64px,19vw,120px);line-height:.86}
-.intro{margin-top:18px;color:#b9c8b6}
+
+/* ---------- Ouverture ---------- */
+.intro{max-width:34ch;margin-top:20px;font-size:16px;line-height:1.55;color:var(--doux)}
+.ouverture{min-height:62svh;display:flex;flex-direction:column;justify-content:space-between;padding:calc(26px + env(safe-area-inset-top)) 22px 34px;
+  background:radial-gradient(120% 70% at 50% 0%,#3d5242 0%,var(--nuit) 62%)}
+.retour{color:var(--doux)}
+.ouverture>div{padding-top:34px}
+h1{view-transition-name:piece-titre;font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;font-size:clamp(64px,18vw,150px);line-height:.86;letter-spacing:-.02em;}
+.invite{font-size:16px;color:var(--doux);display:flex;align-items:center;gap:12px}
+.invite::after{content:"";width:1px;height:38px;background:linear-gradient(var(--or),transparent);animation:respire 2.6s ease-in-out 3}
+@keyframes respire{50%{transform:translateY(6px);opacity:.5}}
+
+/* ---------- 1. Scroll-scrub : la pelote se dévide au rythme du pouce ---------- */
+.devide{position:relative;height:200svh}
+.devide .scene{position:sticky;top:0;height:100svh;overflow:hidden}
+.devide .scene svg{position:absolute;inset:0;width:100%;height:100%}
+@media (min-aspect-ratio:1/1){.devide .scene svg{width:calc(100% - 10vw)}}
+/* La laine tourne, la lumière reste en haut à gauche */
+g.pelote{transform-origin:290px 170px;transform:scale(calc(1 - var(--p,0) * .45))}
+g.pelote image{transform-origin:290px 170px;transform:rotate(calc(var(--p,0) * 540deg))}
+.phrases{position:absolute;left:22px;right:22px;bottom:calc(14svh + env(safe-area-inset-bottom))}
+.phrase{position:absolute;left:0;right:0;bottom:0;font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(34px,9vw,64px);line-height:1;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .6s;text-shadow:0 0 3px var(--nuit),0 2px 22px var(--nuit),0 0 40px var(--nuit)}
+.phrase.vue{opacity:1;transform:none}
+.compteur{position:absolute;right:22px;top:calc(26px + env(safe-area-inset-top));font-size:14px;color:var(--doux);font-variant-numeric:tabular-nums}
+@media (max-width:379px){.compteur{right:auto;left:22px}}
+
+/* ---------- 1 bis. Le carré à tricoter ---------- */
+.carre{position:relative;padding:12svh 22px 14svh;overflow:clip}
+.carre[hidden],.carre [hidden]{display:none!important}
+.carre h2{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(44px,12vw,76px);line-height:1}
+.carre .dit{margin-top:14px;max-width:34ch;font-size:16px;line-height:1.55;color:var(--doux)}
+.carre canvas{display:block;width:calc(100% + 44px);max-width:560px;aspect-ratio:20.6/22.4;margin:10px -22px 0;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .6s;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.carre.la canvas{opacity:1}.carre.tire canvas{cursor:grabbing}.carre.fini canvas{cursor:default}
+.carre .gestes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:8px}
+.carre button{min-height:48px;padding:0 20px;border:1px solid var(--or);border-radius:3px;background:none;color:inherit;font:16px "DM Mono",ui-monospace,monospace;cursor:pointer;transition:background .15s,transform .12s}
+.carre button:active{transform:translateY(1px)}.carre button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (hover:hover){.carre button:hover{background:rgba(201,168,106,.16)}}
+.carre [data-rang]{font-size:16px;color:var(--doux);font-variant-numeric:tabular-nums}
+.carre .apres b{flex-basis:100%;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:30px;line-height:1.1}
+@media (min-width:640px) and (max-width:899px){.carre canvas{max-width:690px;aspect-ratio:25.4/22.4}}
+@media (min-width:900px){.carre{display:grid;grid-template-columns:minmax(300px,1fr) minmax(500px,700px);grid-template-rows:auto auto 1fr;column-gap:6vw;max-width:1180px;margin:0 auto}
+.carre h2{align-self:end;margin-top:90px}.carre canvas{grid-column:2;grid-row:1/4;width:100%;max-width:none;aspect-ratio:25.4/22.4;margin:0}.carre .gestes{align-self:start;align-content:start;margin-top:26px}}
+@media (prefers-reduced-motion:reduce){.carre canvas,.carre button{transition:none}}
+
+/* ---------- 2. Scrollytelling : le métier reste, les chantiers défilent ---------- */
+.recit{position:relative;display:grid;grid-template-columns:1fr}
+.metier{position:sticky;top:0;height:58svh;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(18px + env(safe-area-inset-top)) 22px 18px;
+  background:var(--nuit) var(--noise)}
+.metier::after{content:"";position:absolute;left:0;right:0;top:100%;height:44px;background:linear-gradient(var(--nuit),transparent);pointer-events:none}
+/* Le métier en vraie 3D (maquettes/blender/metier.py) : un fil de chaîne tous les 12 px. La laine est grise, sa couleur vient de --c. */
+.metier .cadre{--h:calc((100% - 46px) * var(--tisse,0));--n:96px;position:relative;flex:1;overflow:hidden;border:solid transparent;border-width:0 15px;border-radius:4px;padding:0 9px;
+  background:url(/metier/chaine.webp) 0 0/144px 144px round repeat content-box,linear-gradient(90deg,rgba(0,0,0,.5),transparent 14%,transparent 86%,rgba(0,0,0,.5)) padding-box,linear-gradient(rgba(0,0,0,.12),rgba(255,255,255,.04)) padding-box,
+    url(/metier/montant.webp) -3px 0/21.6px 144px repeat-y border-box,url(/metier/montant.webp) calc(100% + 3px) 0/21.6px 144px repeat-y border-box;background-color:#141d17;background-clip:content-box,padding-box,padding-box,border-box,border-box;box-shadow:0 22px 36px -18px rgba(0,0,0,.85)}
+.ensouple{position:absolute;left:0;right:0;height:28.8px;padding:0 9px;z-index:3;background:url(/metier/barre.webp) 0 0/144px 28.8px round no-repeat content-box,url(/metier/bout.webp) 0 0/10px 28.8px no-repeat,url(/metier/bout.webp) 100% 0/10px 28.8px no-repeat;-webkit-mask:linear-gradient(#000 92%,transparent);mask:linear-gradient(#000 92%,transparent)}
+.ensouple.haut{top:-3px}.ensouple.bas{bottom:-2px}
+.etoffe,.bas::after{background:url(/metier/tissu.webp) 0 100%/144px 144px round repeat;background-color:var(--c);background-blend-mode:hard-light;transition:background-color .6s}
+.etoffe{position:absolute;left:9px;right:9px;bottom:23px;height:var(--h);height:round(down,var(--h),6px);box-shadow:0 1px 5px 1px rgba(0,0,0,.55)}
+.etoffe::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.34),transparent 7%,rgba(255,255,255,.05) 40%,transparent 80%,rgba(0,0,0,.34))}
+/* l'étoffe finie s'enroule sur la barre du bas */
+.bas::after{content:"";position:absolute;left:9px;right:9px;top:1px;bottom:1px;opacity:min(1,calc(var(--tisse,0) * 30));background-image:linear-gradient(rgba(0,0,0,.45),rgba(128,128,128,0) 24%,rgba(255,255,255,.12) 38%,rgba(0,0,0,.1) 62%,rgba(0,0,0,.72)),url(/metier/tissu.webp)}
+.navette{position:absolute;left:9px;right:9px;bottom:calc(17px + var(--h));bottom:calc(17px + round(down,var(--h),6px));height:12px;z-index:2}
+.navette::before{content:"";position:absolute;top:0;height:12px;left:calc(var(--va,0) * var(--retour,0) * 100%);right:calc((1 - var(--va,0)) * (1 - var(--retour,0)) * 100%);background:url(/metier/trame.webp) 0 0/144px 12px repeat-x;background-color:var(--c);background-blend-mode:hard-light;-webkit-mask:url(/metier/trame.webp) 0 0/144px 12px repeat-x;mask:url(/metier/trame.webp) 0 0/144px 12px repeat-x}
+.navette i{position:absolute;width:var(--n);aspect-ratio:7/2.6;left:calc(var(--va,0) * (100% - var(--n)));bottom:0;background:url(/metier/navette.webp) 0 0/100% 100%;-webkit-mask:linear-gradient(90deg,#000 95.5%,transparent),linear-gradient(#000 83%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#000 95.5%,transparent),linear-gradient(#000 83%,transparent);mask-composite:intersect}
+.navette i::after{content:"";position:absolute;inset:0;background:url(/metier/bobine.webp) 0 0/100% 100%;background-color:var(--c);background-blend-mode:hard-light;-webkit-mask:url(/metier/bobine.webp) 0 0/100% 100%;mask:url(/metier/bobine.webp) 0 0/100% 100%;transition:background-color .6s}
+@media (min-width:900px){.metier .cadre{--n:120px}}
+[data-theme="jour"] .metier .cadre{background-color:#69555f;box-shadow:0 22px 32px -18px rgba(70,45,25,.6)}
+
+.chapitres{display:contents}
+.pas{position:relative;z-index:2;min-height:76svh;padding:0 22px 5svh;display:flex;align-items:flex-end}
+.carte{max-width:420px;padding:22px 20px;background:var(--nuit);border:1px solid rgba(217,181,106,.2);border-radius:3px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  opacity:.35;transition:opacity .5s}
+.pas.actif .carte,.pas:only-child .carte{opacity:1}
+/* Un seul ouvrage en cours : sa carte reste sous le métier pendant que l'étoffe se tisse */
+.pas:only-child{align-items:flex-start;padding-top:30px}.pas:only-child .carte{position:sticky;top:calc(58svh + 30px)}
+@media (max-height:500px){.pas:only-child{padding-top:14px}.pas:only-child .carte{top:calc(58svh + 14px)}}
+.carte .k{margin-top:8px;font-size:14px;color:var(--or)}
+.carte h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;line-height:1}
+.carte p:not(.k){margin-top:12px;font-size:16px;line-height:1.55;color:var(--doux)}
+.carte .note{display:block;margin-top:12px;font-family:"Reenie Beanie",cursive;font-size:22px;color:var(--or-clair);transform:rotate(-2deg)}
+
+/* ---------- Les deux temps de la page : en ce moment, c'est fini ---------- */
+.temps{position:relative;z-index:4;max-width:1180px;margin:0 auto;padding:13svh 22px 5svh}
+.temps h2{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;font-size:clamp(48px,13vw,92px);line-height:.95;letter-spacing:-.02em}
+.temps p{margin-top:14px;font-size:16px;line-height:1.5;color:var(--doux)}
+@media (min-width:860px){.temps{padding-left:48px;padding-right:48px}}
+
+html .fin{padding:40px 22px calc(60px + env(safe-area-inset-bottom));text-align:center}
+/* ---------- L'ouvrage du moment : les photos d'Eli cousues sur un patron ---------- */
+.ouvrage{position:relative;z-index:4;padding:72px 14px 24px}
+.patron{position:relative;max-width:1080px;margin:0 auto;padding:44px 22px 58px;color:#3d2352;background:#dfc9a4 url(/ouvrages/papier.webp) 0 0/320px;
+  box-shadow:0 1px 0 rgba(255,250,236,.5) inset,0 3px 6px rgba(0,0,0,.45),0 22px 44px rgba(0,0,0,.5);transform:rotate(-.4deg)}
+.patron::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent calc(50% - 7px),rgba(90,60,20,.16) calc(50% - 1px),rgba(255,250,235,.55) 50%,transparent calc(50% + 7px)),linear-gradient(transparent calc(50% - 7px),rgba(90,60,20,.16) calc(50% - 1px),rgba(255,250,235,.55) 50%,transparent calc(50% + 7px))}
+.patron::after{content:"";position:absolute;left:22px;right:22px;bottom:20px;height:13px;opacity:.6;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#5c3a78 0 1.5px,transparent 1.5px 55px) 0 100%/100% 100%,repeating-linear-gradient(90deg,#5c3a78 0 1.5px,transparent 1.5px 11px) 0 100%/100% 55% no-repeat}
+.patron>*{position:relative}
+.patron header{padding-bottom:20px;border-bottom:2px dashed rgba(92,58,120,.6)}
+.patron h2{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;font-size:clamp(38px,6vw,60px);line-height:1}
+.patron .k{margin-top:10px;font-size:16px;color:#5a3278}
+.etapes{list-style:none;display:grid;gap:40px;margin-top:34px}
+.etapes img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 2px rgba(50,28,10,.4)) drop-shadow(0 11px 12px rgba(50,28,10,.36))}
+.etapes li:nth-child(odd) img{transform:rotate(-1.2deg)}.etapes li:nth-child(even) img{transform:rotate(1deg)}
+.etapes b{display:block;margin-top:20px;font-family:"Reenie Beanie",cursive;font-weight:400;font-size:36px;line-height:1;color:#4a286c}
+.etapes span{display:block;margin-top:6px;font-size:16px;line-height:1.5}
+@media (min-width:700px){.patron{padding:56px 48px 72px}.patron::after{left:48px;right:48px}.etapes{grid-template-columns:1fr 1fr;gap:48px 56px}}
 
 /* Une pièce = une scène : elle fait un tour complet pendant qu'on fait défiler.
    Avec des photos (data-images : 24 vues prises en tournant autour), on montre la vue de l'angle ;
    de 2 à 7 photos : on passe de l'une à l'autre. */
 .piece{position:relative;height:240svh}
-.scene{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.piece .scene{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
 .socle{position:relative;width:min(56vw,230px);height:min(70vw,290px);perspective:900px}
 .vues{position:absolute;inset:-10% -20%;display:none}
 .vues img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
@@ -49,64 +154,182 @@ h1{margin-top:34px;font-family:"Instrument Serif",serif;font-style:italic;font-w
 .sol{position:absolute;left:50%;bottom:-24px;width:120%;height:30px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent)}
 .fiche{margin-top:58px;text-align:center;padding:0 22px}
 .fiche b{display:block;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:34px}
-.fiche span{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:#b9c8b6}
-.angle{margin-top:14px;font-size:14px;font-variant-numeric:tabular-nums;color:#d9c48f}
-footer{padding:40px 22px calc(50px + env(safe-area-inset-bottom));text-align:center;color:#b9c8b6}
+.fiche span{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:var(--doux)}
+.angle{margin-top:14px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--or)}
 @media (max-height:500px){.piece.quelques-vues .socle{width:34svh;margin:20px 0}.piece.quelques-vues .fiche{margin-top:30px;padding:16px 26px 10px}.piece.quelques-vues .fiche b{font-size:24px}}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.piece,.piece.quelques-vues{height:auto}.scene{position:static;height:auto;padding:40px 0}}
-
-
-/* De une à sept photos : la pièce se crochète au fil du défilement (crochet.js). Sans script ou sans animation : la photo et son nom */
-.au-fil{background:#e6dac5!important;color:#43201a!important}
-.au-fil :is(.retour,.intro,footer){color:#43201a!important}
-.au-fil :is(.langues,.lumiere){color:#43201a!important}
-.au-fil .haut{position:relative;z-index:3}
-.au-fil h1{margin-top:26px;font-size:clamp(56px,16vw,110px)}
-.au-fil .intro{margin-top:12px}
+@media (prefers-reduced-motion:reduce){.piece,.piece.quelques-vues{height:auto}.piece .scene{position:static;height:auto;padding:40px 0}}
+/* La pièce se crochète au fil du défilement (crochet.js). Sans script ou sans animation : la photo et son nom */
+:root{--clair:#5a6a50;--sol:rgba(6,12,8,.6)}[data-theme="jour"]{--clair:#faf4e8;--sol:rgba(74,40,22,.42)}
 .au-crochet{position:relative;height:260svh}
-.au-crochet .cadre{position:sticky;top:0;height:100svh;min-height:330px;background:linear-gradient(#e6dac5,transparent 30%,transparent 80%,#e6dac5),radial-gradient(80% 60% at 50% 38%,#f6efe1,#e6dac5 70%,#e6dac5)}
+.au-crochet .cadre{position:sticky;top:0;height:100svh;min-height:330px;isolation:isolate}
+/* la lumière derrière la pièce, fondue en haut et en bas dans la page */
+.au-crochet .cadre::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 60% at 50% 38%,var(--clair),var(--nuit) 74%);-webkit-mask:linear-gradient(transparent,#000 26%,#000 76%,transparent);mask:linear-gradient(transparent,#000 26%,#000 76%,transparent)}
 .au-crochet .objet{--l:min(90vw,62svh);position:absolute;left:calc(50% - var(--l)/2);top:9svh;width:var(--l);height:auto;aspect-ratio:86/76;object-fit:contain}
-.au-crochet .cadre::before{content:"";position:absolute;left:50%;top:calc(9svh + min(90vw,62svh)*.85);width:min(83vw,57svh);height:min(10vw,7svh);transform:translateX(-50%);background:radial-gradient(closest-side,rgba(74,40,22,.42),transparent)}
+.au-crochet .cadre::before{content:"";position:absolute;left:50%;top:calc(9svh + min(90vw,62svh)*.85);width:min(83vw,57svh);height:min(10vw,7svh);transform:translateX(-50%);background:radial-gradient(closest-side,var(--sol),transparent)}
 .au-crochet .geste{position:absolute;margin:0;left:0;top:-260px;width:100%;height:calc(100% + 260px);pointer-events:none;visibility:hidden}
 .geste-la:not(.fini) .geste{visibility:visible}
 .geste-la:not(.fini) .objet,.geste-la:not(.fini) .cadre::before{visibility:hidden}
 .au-crochet .fiche{position:absolute;left:0;right:0;bottom:11svh;margin:0;padding:0 16px}
 .geste-la .fiche{opacity:var(--f,0);transform:translateY(calc((1 - var(--f,0))*16px))}
 .au-crochet .fiche b{font-size:clamp(38px,min(11.6vw,10svh),92px);line-height:.95;letter-spacing:-.02em;text-wrap:balance}
-.au-crochet .fiche span{margin-top:12px;color:#43201a}
+.au-crochet .fiche span{margin-top:12px;color:var(--doux)}
 @media (max-height:500px){.au-crochet .fiche{bottom:2svh}.au-crochet .objet{--l:min(90vw,72svh);top:3svh}.au-crochet .cadre::before{top:64svh}.au-crochet .fiche b{font-size:30px}.au-crochet .fiche span{margin-top:4px}}
 @media (prefers-reduced-motion:reduce){.au-crochet{height:auto}.au-crochet .cadre{position:relative}}
-/* La nuit, la pièce est éclairée à la lampe dans le vert du monde ; le jour, le papier clair */
-[data-theme="nuit"] .au-fil{background:#1f2b23!important;color:#ece6d3!important}
-[data-theme="nuit"] .au-fil :is(.retour,.intro,footer,.langues,.lumiere),[data-theme="nuit"] .au-crochet .fiche span{color:#eaead8!important}
-[data-theme="nuit"] .au-crochet .cadre{background:linear-gradient(#1f2b23,transparent 30%,transparent 80%,#1f2b23),radial-gradient(80% 60% at 50% 38%,#5a6a50,#35463a 45%,#1f2b23 78%)}
-[data-theme="nuit"] .au-crochet .cadre::before{background:radial-gradient(closest-side,rgba(6,12,8,.6),transparent)}
-[data-theme="nuit"] .au-fil .haut::before,[data-theme="nuit"] .au-crochet .cadre::after{background-image:url(/matieres/patron-nuit.svg);opacity:.1}
+
+/* Grand écran : le métier à droite, les chantiers à gauche */
+@media (min-width:860px){
+  .recit{grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1180px;margin:0 auto}
+  .metier{grid-column:2;grid-row:1 / span 30;height:100svh;padding:12svh 48px;background:none}.metier::after{display:none}
+  .pas{grid-column:1;min-height:80svh;align-items:center;padding:0 48px}
+  .pas:only-child{min-height:150svh;align-items:flex-start;padding-top:34svh;padding-bottom:34svh}.pas:only-child .carte{top:34svh}
+  .phrases{left:8vw;right:auto;width:44vw}
+}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.invite::after{animation:none}.phrase,.carte,.etoffe{transition:none}}
+
 </style>
 <link rel="stylesheet" href="../matieres.css">
 </head>
 <body>
+
 <main>
-<header class="haut">
+<header class="ouverture">
   <a class="retour" href="../">← Revenir au hall</a>
-  <h1 class="etiquette">Fait main</h1>
-  <p class="intro">Ce qui sort de mes dix doigts, maille après maille.</p>
+  <div>
+    <h1 class="etiquette">Fait main</h1>
+    <p class="intro">Ce qui sort de mes dix doigts, maille après maille.</p>
+  </div>
+  <p class="invite">Faites défiler, le fil suit</p>
 </header>
 
-<!--
-  LES PIÈCES
-  Copier une <section class="piece">…</section> par pièce.
-  Pour la montrer en photos : prendre environ 24 photos en tournant autour (même distance, même hauteur),
-  les mettre dans photos/pieces/, et lister leurs noms dans data-images, séparés par des virgules.
--->
-<div id="pieces" style="display:contents">
-<p class="intro" style="text-align:center;padding:80px 22px">Bientôt</p>
-</div>
+<!-- 1. SCROLL-SCRUB : le défilement fait tourner la pelote et déroule le fil, image par image -->
+<section class="devide" data-devide aria-label="Une pelote qui se dévide">
+  <div class="scene">
+    <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <mask id="tire" maskUnits="userSpaceOnUse" x="-100" y="-100" width="600" height="1000">
+          <path id="trace-masque" d="" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round"/>
+        </mask>
+        <radialGradient id="jour-pelote" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".3" stop-color="#1b0630" stop-opacity="0"/><stop offset=".72" stop-color="#14041f" stop-opacity=".5"/><stop offset="1" stop-color="#0c0214" stop-opacity=".82"/></radialGradient>
+        <radialGradient id="bord-pelote"><stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <mask id="rond-pelote" maskUnits="userSpaceOnUse" x="220" y="100" width="140" height="140"><circle cx="290" cy="170" r="61" fill="url(#bord-pelote)"/></mask>
+        <radialGradient id="ombre-pelote"><stop offset=".55" stop-color="#08030c" stop-opacity=".6"/><stop offset="1" stop-color="#08030c" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g mask="url(#tire)" id="fil"><image href="/pelotes/metier-fil.webp" width="400" height="860"/></g>
+      <g class="pelote" id="pelote">
+        <circle cx="295" cy="181" r="74" fill="url(#ombre-pelote)"/>
+        <image href="/pelotes/metier-pelote.webp" x="227" y="107" width="126" height="126"/>
+        <circle cx="290" cy="170" r="61" fill="url(#jour-pelote)" mask="url(#rond-pelote)"/>
+      </g>
+    </svg>
+    <p class="compteur" id="metres">0,0 m de fil</p>
+    <div class="phrases">
+      <p class="phrase" data-de="0" data-a=".34">Tout commence en pelote.</p>
+      <p class="phrase" data-de=".34" data-a=".68">On tire le fil, sans se presser.</p>
+      <p class="phrase" data-de=".68" data-a="1.01">Et rang après rang, ça devient quelque chose.</p>
+    </div>
+  </div>
+</section>
+
+<header class="temps en-cours"><h2>En ce moment</h2><p>Ce que j'ai sur le crochet.</p></header>
+
+<!-- 2. SCROLLYTELLING : le métier reste en place, chaque chantier vient se tisser dessus -->
+<section class="recit" aria-label="Les chantiers">
+  <div class="metier" aria-hidden="true">
+    <div class="cadre"><span class="ensouple haut"></span><div class="etoffe"></div><div class="navette"><i></i></div><span class="ensouple bas"></span></div>
+  </div>
+
+  <!-- Les chapitres viennent de l'atelier (base D1) : le worker remplace le contenu de .chapitres -->
+  <div class="chapitres"></div>
+</section>
+
+<!-- 3. Les étapes en photos -->
+<section class="ouvrage" aria-labelledby="ouvrage-1"><div class="patron">
+  <header><h2 id="ouvrage-1">Étape par étape</h2><p class="k">Une culotte violette</p></header>
+  <ol class="etapes">
+    <li><img src="/ouvrages/cousu-1.webp" width="930" height="780" loading="lazy" decoding="async" alt="Une bande violette au crochet, étroite, avec le crochet orange encore dans la maille"><b>étape 1</b><span>La bande est encore étroite.</span></li>
+    <li><img src="/ouvrages/cousu-2.webp" width="930" height="780" loading="lazy" decoding="async" alt="La même pièce violette, plus large, avec un marqueur rose dans une maille"><b>étape 2</b><span>Elle s'est bien élargie.</span></li>
+  </ol>
+</div></section>
+
+<!-- 4. Les pièces finies viennent de l'atelier (base D1, monde « Fait main ») -->
+<header class="temps finies"><h2>C'est fini</h2><p>Le fil est rentré.</p></header>
+<div id="pieces" style="display:contents"></div>
+
+<!-- 5. Le carré à tricoter : on tire la laine du doigt (carre.js). Sans script, il n'apparaît pas -->
+<section class="carre" aria-labelledby="carre-titre" data-legende="Un petit carré tricoté chez Eli" data-message="J'ai tricoté ce petit carré chez Eli." hidden>
+  <h2 id="carre-titre">À votre tour</h2>
+  <p class="dit">Posez le doigt sur la laine et tirez de gauche à droite, puis de droite à gauche.</p>
+  <canvas role="img" aria-label="Un carré de laine qui se tricote sur une aiguille en bambou"></canvas>
+  <div class="gestes jeu"><button type="button" data-un-rang>Tricoter un rang</button><span data-rang="rang 0 sur 17" role="status">rang 0 sur 17</span></div>
+  <div class="gestes apres" hidden><b>Votre carré est fini.</b><button type="button" data-envoyer hidden>L'envoyer</button><button type="button" data-garder>Garder l'image</button><button type="button" data-autre>En tricoter un autre</button></div>
+</section>
 
 </main>
 
-<footer><span>© 2026 Eli Bangoura</span> <a class="discret" href="/confidentialite/">Confidentialité</a></footer>
+<footer class="fin"><span>© 2026 Eli Bangoura</span> <a class="discret" href="/confidentialite/">Confidentialité</a></footer>
 
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg", calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Le fil qui sort de la pelote et descend jusqu'en bas en serpentant */
+  var D = "M290,175 C270,230 262,226 230,262 C200,300 90,300 110,390 S330,470 290,560 S80,640 140,720 S260,800 210,860";
+  var masque = document.getElementById("trace-masque"); masque.setAttribute("d", D);
+  var L = masque.getTotalLength(); masque.style.strokeDasharray = L; masque.style.strokeDashoffset = L;
+
+  // Écran large : la pelote et son fil entiers, à droite des phrases
+  var dessin = document.querySelector(".devide svg");
+  function cadre() { dessin.setAttribute("preserveAspectRatio", innerWidth > innerHeight * .62 ? "xMaxYMid meet" : "xMidYMid slice"); }
+  addEventListener("resize", cadre); cadre();
+
+  var devide = document.querySelector("[data-devide]"), phrases = [].slice.call(document.querySelectorAll(".phrase"));
+  var metres = document.getElementById("metres");
+  var pas = [].slice.call(document.querySelectorAll(".pas")), metier = document.querySelector(".metier");
+  var bornes = function (x) { return Math.max(0, Math.min(1, x)); };
+
+  // Lissage : la scène rattrape le doigt en douceur, au même rythme sur un écran à 60 ou à 120 images par seconde
+  var memoire = {}, image = 0, avant = 0, k = 0, encore = false, scene = devide.querySelector(".scene");
+  function lisse(cle, cible, loin) {
+    var a = memoire[cle];
+    if (calme || loin || a == null || Math.abs(cible - a) < 0.0004) a = cible;
+    else { a += (cible - a) * k; encore = true; }
+    return memoire[cle] = a;
+  }
+  function rendu(t) {
+    image = 0; encore = false; k = 1 - Math.exp(-(avant ? Math.min(100, Math.max(0, t - avant)) : 16.7) / 90);
+    var H = innerHeight;
+    // 1. Scrub : 0 quand la scène se fixe, 1 quand elle se libère
+    var r = devide.getBoundingClientRect(), p = calme ? 1 : lisse("p", bornes(-r.top / Math.max(1, r.height - (scene && scene.clientHeight || H) - 1)), r.bottom < 0);
+    devide.style.setProperty("--p", p.toFixed(4));
+    masque.style.strokeDashoffset = (L * (1 - p)).toFixed(1);
+    metres.textContent = (p * 42).toFixed(1).replace(".", ",") + " m de fil";
+    phrases.forEach(function (ph) { ph.classList.toggle("vue", p >= +ph.dataset.de && p < +ph.dataset.a); });
+
+    // 2. Récit : le chantier au milieu de l'écran tisse son étoffe au fil du défilement
+    var actif = null, loc = 0;
+    pas.forEach(function (a, n) {
+      var b = a.getBoundingClientRect(), dedans = b.top < H * 0.62 && b.bottom > H * 0.62;
+      a.classList.toggle("actif", dedans);
+      var l = lisse("loc" + n, bornes((H * 0.62 - b.top) / (b.height * 0.7)), !dedans);
+      if (dedans) { actif = a; loc = l; }
+    });
+    if (actif) {
+      var fait = +actif.dataset.fait, x = (calme ? 1 : loc) * Math.round(fait / 4), n = Math.floor(x), v = x - n; // un passage de navette tous les deux ou trois rangs
+      metier.style.setProperty("--c", actif.dataset.c);
+      metier.style.setProperty("--tisse", (fait / 100 * (calme ? 1 : loc)).toFixed(4));
+      metier.style.setProperty("--va", (n % 2 ? 1 - v : v).toFixed(3)); // elle va, puis elle revient, et le fil la suit
+      metier.style.setProperty("--retour", n % 2);
+    }
+    avant = encore ? t : 0;
+    if (encore) demande();
+  }
+  function demande() { if (!image) image = requestAnimationFrame(rendu); }
+  addEventListener("scroll", demande, { passive: true });
+  addEventListener("resize", demande);
+  rendu(0);
+})();
+</script>
 <script>
 (function () {
   "use strict";
@@ -132,8 +355,9 @@ footer{padding:40px 22px calc(50px + env(safe-area-inset-bottom));text-align:cen
   });
 })();
 </script>
-<script src="../defile.js"></script>
-<script src="../crochet.js"></script>
-<script src="../nettete.js" defer></script>
+<script src="/defile.js"></script>
+<script src="/crochet.js"></script>
+<script src="/carre.js" defer></script>
+<script src="/nettete.js" defer></script>
 </body>
 </html>

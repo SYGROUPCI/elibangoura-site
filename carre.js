@@ -187,7 +187,7 @@
   }
   function prepare() { photo().toBlob(function (b) { if (!b) return; fichier = new File([b], "carre-elibangoura.png", { type: "image/png" }); envoyer.hidden = !(navigator.canShare && navigator.canShare({ files: [fichier] })); zone.dataset.image = "prete"; }, "image/png"); }
   garder.addEventListener("click", function () { if (!fichier) return; var u = URL.createObjectURL(fichier), a = document.createElement("a"); a.href = u; a.download = fichier.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 30000); });
-  envoyer.addEventListener("click", function () { if (fichier) navigator.share({ files: [fichier], text: zone.dataset.message + " https://elibangoura.com/sur-le-metier/" }).catch(function () {}); });
+  envoyer.addEventListener("click", function () { if (fichier) navigator.share({ files: [fichier], text: zone.dataset.message + " https://elibangoura.com/fait-main/" }).catch(function () {}); });
 
   /* ---------- La taille, et la netteté au zoom ---------- */
   var vv = window.visualViewport, fines = false, repos = 0;

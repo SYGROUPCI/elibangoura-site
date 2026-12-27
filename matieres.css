@@ -88,7 +88,7 @@
 .portail.depart.ouvert .k,.portail.depart.ouvert p,.portail.depart.ouvert .etat{transition:opacity .35s .3s}
 .portail.depart.ouvert h2{transition:opacity .35s .22s,transform .5s .22s}
 
-/* ============================== 4. Sur le métier : châssis fermé, étiquettes cousues ============================== */
+/* ============================== 4. Fait main : châssis fermé, étiquettes cousues ============================== */
 .pas .carte{position:relative;padding:26px 24px 26px 62px;border:0;border-radius:3px 14px 14px 3px;color:#2a1d36;-webkit-backdrop-filter:none;backdrop-filter:none;
   background:var(--coton),linear-gradient(170deg,#fbf4e7,#ecdfc9);outline:1.5px dashed rgba(91,42,134,.42);outline-offset:-9px;
   box-shadow:var(--tranche),0 16px 26px -12px rgba(0,0,0,.75)}
@@ -235,7 +235,6 @@ body:has(.retour) ::selection{background:#5b2a86;color:#f3ece2}
   .sceau .entiere,.sceau::before,.seuil-carton .carton,#lettre .envoyer{transition:none!important}
 }
 /* Fait main : mention lisible jusque dans le coin clair du fond */
-body:has(#pieces) footer{color:#c9d6c5}
 
 /* ============================== 12. Trois langues, une page par carnet, « préviens-moi » (21/12/2026) ============================== */
 /* Le fil des langues : un brin de laine, trois langues, une pelote. Une couleur de laine par langue. Voir langues.js. */
@@ -467,20 +466,16 @@ html[data-theme="nuit"]:has(main.monde){--papier:#1c1226;--encre:#efe0c4;--texte
 [data-theme="nuit"] .etagere ol::before,[data-theme="nuit"] .etagere ol::after,[data-theme="nuit"] .reliure::before,[data-theme="nuit"] .cale::before{filter:brightness(.74)}[data-theme="nuit"] .reliure:focus-visible{outline-color:#efe0c4}
 
 /* ---------- Les autres mondes : seule la pièce change de lumière, les objets gardent leur matière ---------- */
-/* Sur le métier, de jour : le mur de chaux, l'encre aubergine */
+/* Fait main, de jour : le mur de chaux, l'encre aubergine */
 html[data-theme="jour"]:has(.devide){--nuit:#ece2d0;--lin:#2a1638;--doux:#4a3a58;--or:#5c4210;--or-clair:#553a0a}
 [data-theme="jour"] body:has(.devide) .ouverture{background:radial-gradient(120% 70% at 50% 0%,#faf4e8 0%,#ece2d0 62%)}
-[data-theme="jour"] .metier::after{background:linear-gradient(#ece2d0,rgba(236,226,208,0))}
+
 [data-theme="jour"] .etapes i{background:rgba(42,22,56,.2)}[data-theme="jour"] .etapes i.on{background:#7a5c22}
 [data-theme="jour"] .devide .yp-ombre{stroke-opacity:.2}
 [data-theme="jour"] .pas .carte{box-shadow:var(--tranche),0 14px 22px -12px rgba(70,45,25,.55)}
 /* Coups de cœur, de jour : poudre de rose */
 [data-theme="jour"] body:has(.paquet-bloc){background:radial-gradient(80% 60% at 50% 40%,#fbeeec 0%,#f3dfdf 60%,#e8cbcd 100%) fixed,#f3dfdf;color:#5e1428}
 [data-theme="jour"] body:has(.paquet-bloc) :is(.retour,.intro,footer,.inventaire dd){color:#732c3d}
-/* Fait main, de jour : un atelier vert pâle */
-[data-theme="jour"] body:has(#pieces){background:radial-gradient(70% 55% at 50% 40%,#f1f5ec 0%,#dfe7da 55%,#cbd7c6 100%) fixed,#dfe7da;color:#24352a}
-[data-theme="jour"] body:has(#pieces) :is(.retour,.intro,footer){color:#3f5344}
-[data-theme="jour"] body:has(#pieces) .angle{color:#553a0a}
 /* Écrire, de jour : un bureau clair, près de la fenêtre */
 html[data-theme="jour"]:has(#ouvrir){--or:#5c4210;--or-clair:#553a0a}
 [data-theme="jour"] body:has(#ouvrir){background:radial-gradient(70% 50% at 50% 30%,#f8f5ee 0%,#e6e0d6 70%) fixed,#e6e0d6;color:#5c4210}
@@ -505,9 +500,8 @@ html[data-theme="nuit"]:has(.planche){--papier:#17100f;--encre:#efe0c4}
 [data-theme="jour"] .seuil-carton{background:var(--coton),radial-gradient(60% 50% at 50% 45%,#faf4e8 0%,#e4d8c2 75%)}
 [data-theme="jour"] .seuil-carton :is(.langues,.sans-ceremonie){color:#4a3a58}
 /* le passage : la couleur du monde tel qu'on va le trouver */
-[data-theme="jour"] .portail[data-monde="metier"]{--fond:#ece2d0!important;--encre:#2a1638!important}
 [data-theme="jour"] .portail[data-monde="coeur"]{--fond:#f3dfdf!important;--encre:#5e1428!important}
-[data-theme="jour"] .portail[data-monde="piece"]{--fond:#dfe7da!important;--encre:#24352a!important}
+[data-theme="jour"] .portail[data-monde="piece"]{--fond:#ece2d0!important;--encre:#2a1638!important}
 [data-theme="jour"] .portail[data-monde=""]{--fond:#e6e0d6!important;--encre:#2a1d36!important}
 [data-theme="nuit"] .portail:is([data-monde="look"],[data-monde="carnets"]){--fond:#1c1226!important;--encre:#efe0c4!important}
 
@@ -575,9 +569,8 @@ a:active .mv-fl.d{transform:translateX(2px)}
 }
 
 /* la porte et son cercle prennent la lumière du monde où l'on va */
-[data-theme="jour"] .porte[href$="sur-le-metier/"]{--f:#e6dac4!important;--e:#2a1638!important;--o:#5c4210!important}
 [data-theme="jour"] .porte[href$="coups-de-coeur/"]{--f:#efd6d7!important;--e:#5e1428!important;--o:#5c4210!important}
-[data-theme="jour"] .porte[href$="fait-main/"]{--f:#d5e0cf!important;--e:#24352a!important;--o:#553a0a!important}
+[data-theme="jour"] .porte[href$="fait-main/"]{--f:#e6dac4!important;--e:#2a1638!important;--o:#5c4210!important}
 [data-theme="jour"] .porte[href$="ecrire/"]{--f:#ddd6c9!important;--e:#2a1d36!important;--o:#5c4210!important}
 [data-theme="nuit"] .porte:is([href$="maison/"],[href$="carnets/"]){--f:#2a1c36!important;--e:#efe0c4!important;--o:#d6b678!important}
 
@@ -609,11 +602,8 @@ h1.etiquette::after{content:"";position:absolute;z-index:2;inset:0;pointer-event
 .patron header::after,.prevenir::before,.ailleurs a::after{content:"";position:absolute;left:0;right:0;height:14px;pointer-events:none;background:var(--couture) 0 50%/32px 14px round no-repeat,var(--point);background-blend-mode:hard-light;-webkit-mask:var(--couture) 0 50%/32px 14px round no-repeat;mask:var(--couture) 0 50%/32px 14px round no-repeat}
 .patron header::after,.ailleurs a::after{bottom:-7px}.prevenir::before{top:-7px}
 
-/* Le papier de patron : pointillés, crans et repères très pâles, derrière « Sur le métier » et « Fait main » */
+/* Le papier de patron : pointillés, crans et repères très pâles, derrière « Fait main » */
 body:has(.devide){position:relative}
-body:has(.devide)::before,.ouverture::before,.au-fil .haut::before,.au-crochet .cadre::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(/matieres/patron-nuit.svg) 50% 0/900px 1200px;opacity:.1}
-.ouverture{position:relative;isolation:isolate}.au-crochet .cadre,.au-fil .haut{isolation:isolate}
-.au-fil .haut::before,.au-crochet .cadre::after,[data-theme="jour"] body:has(.devide)::before,[data-theme="jour"] .ouverture::before{background-image:url(/matieres/patron-jour.svg);opacity:.17}
-/* « Fait main » : le papier s'efface entre l'en-tête et la pièce, sans coupure */
-.au-fil .haut::before{inset:0 calc(50% - 50vw);-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}
-.au-crochet .cadre::after{-webkit-mask:linear-gradient(transparent,#000 38%,#000 70%,transparent);mask:linear-gradient(transparent,#000 38%,#000 70%,transparent)}
+body:has(.devide)::before,.ouverture::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(/matieres/patron-nuit.svg) 50% 0/900px 1200px;opacity:.1}
+.ouverture{position:relative;isolation:isolate}
+[data-theme="jour"] body:has(.devide)::before,[data-theme="jour"] .ouverture::before{background-image:url(/matieres/patron-jour.svg);opacity:.17}
