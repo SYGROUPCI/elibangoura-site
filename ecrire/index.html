@@ -90,6 +90,17 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
 .ailleurs a:focus-visible{outline:1px solid var(--or);outline-offset:3px}
 @media (hover:hover){.ailleurs a:hover{color:#fff;padding-left:12px}}
 
+/* Questions et réponses, repliées */
+.questions{max-width:340px;margin:48px auto 0}
+.questions h2{margin-bottom:10px;text-align:center;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:30px;line-height:1.1;color:#f3ece2}
+.questions details{border-bottom:1px solid rgba(201,168,106,.28)}
+.questions summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;padding:12px 4px;font-size:16px;line-height:1.4;color:var(--or-clair);cursor:pointer;list-style:none}
+.questions summary::-webkit-details-marker{display:none}
+.questions summary::after{content:"+";flex:none;font-size:20px;line-height:1;color:var(--or)}.questions [open] summary::after{content:"−"}
+.questions summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.questions details p{padding:0 4px 18px;font-size:16px;line-height:1.6;color:#cfc3d8}
+[data-theme="jour"] .questions :is(h2,details p){color:#2a1d36}[data-theme="jour"] .questions summary,[data-theme="jour"] .questions summary::after{color:#5c4210}[data-theme="jour"] .questions details{border-color:rgba(92,66,16,.28)}
+
 /* Après l'envoi : la lettre rentre, le rabat se ferme, le sceau tombe */
 .parti{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;background:rgba(13,13,18,.96);
   opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s;padding:24px;text-align:center}
@@ -118,6 +129,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
 .envoyer{min-height:44px}
 </style>
 <link rel="stylesheet" href="../matieres.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qui est Eli Bangoura ?","acceptedAnswer":{"@type":"Answer","text":"Elisabeth Bangoura et Eli Bangoura, c'est la même personne : moi. Je vis à Logroño, en Espagne. Je crochète et j'écris mes carnets."}},{"@type":"Question","name":"Vos pièces sont-elles faites à la main ?","acceptedAnswer":{"@type":"Answer","text":"Oui, au crochet. La page Fait main montre ce que j'ai sur le crochet en ce moment."}},{"@type":"Question","name":"Comment vous proposer une collaboration ?","acceptedAnswer":{"@type":"Answer","text":"Avec la lettre, un peu plus haut. Choisissez « Collaboration », « Presse » ou « Invitation », et laissez votre e-mail : je vous réponds dès que je peux."}},{"@type":"Question","name":"C'est quoi, l'écharpe des visiteurs ?","acceptedAnswer":{"@type":"Answer","text":"Une écharpe qui s'allonge avec vos visites. Chacun peut y ajouter une maille par jour, sans donner son nom."}}]}</script>
 </head>
 <body>
 <main>
@@ -161,6 +173,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#8c1d3a}
     <a href="https://m.me/elisabeth.bangoura.3" rel="noopener" target="_blank"><b>Messenger</b><small>message privé</small></a>
     <a href="https://www.tiktok.com/@sunshine11751" rel="me noopener" target="_blank"><b>TikTok</b><small>@sunshine11751</small></a>
   </nav>
+  <section class="questions" aria-labelledby="questions-titre">
+    <h2 id="questions-titre">Avant d'écrire</h2>
+    <details><summary>Qui est Eli Bangoura ?</summary><p>Elisabeth Bangoura et Eli Bangoura, c'est la même personne : moi. Je vis à Logroño, en Espagne. Je crochète et j'écris mes carnets.</p></details>
+    <details><summary>Vos pièces sont-elles faites à la main ?</summary><p>Oui, au crochet. La page Fait main montre ce que j'ai sur le crochet en ce moment.</p></details>
+    <details><summary>Comment vous proposer une collaboration ?</summary><p>Avec la lettre, un peu plus haut. Choisissez « Collaboration », « Presse » ou « Invitation », et laissez votre e-mail : je vous réponds dès que je peux.</p></details>
+    <details><summary>C'est quoi, l'écharpe des visiteurs ?</summary><p>Une écharpe qui s'allonge avec vos visites. Chacun peut y ajouter une maille par jour, sans donner son nom.</p></details>
+  </section>
 </div>
 </main>
 

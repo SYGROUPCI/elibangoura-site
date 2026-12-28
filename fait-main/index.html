@@ -52,6 +52,8 @@ g.pelote image{transform-origin:290px 170px;transform:rotate(calc(var(--p,0) * 5
 .phrases{position:absolute;left:22px;right:22px;bottom:calc(14svh + env(safe-area-inset-bottom))}
 .phrase{position:absolute;left:0;right:0;bottom:0;font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(34px,9vw,64px);line-height:1;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .6s;text-shadow:0 0 3px var(--nuit),0 2px 22px var(--nuit),0 0 40px var(--nuit)}
 .phrase.vue{opacity:1;transform:none}
+/* Écran en hauteur : la dernière phrase se lit à gauche de la pelote, là où le fil ne passe pas */
+@media (max-aspect-ratio:1/1){.phrase:last-child{right:auto;bottom:57svh;max-width:min(54vw,7em);font-size:clamp(26px,8.6vw,64px)}}
 .compteur{position:absolute;right:22px;top:calc(26px + env(safe-area-inset-top));font-size:14px;color:var(--doux);font-variant-numeric:tabular-nums}
 @media (max-width:379px){.compteur{right:auto;left:22px}}
 
@@ -258,7 +260,7 @@ html .fin{padding:40px 22px calc(60px + env(safe-area-inset-bottom));text-align:
 <!-- 5. Le carré à tricoter : on tire la laine du doigt (carre.js). Sans script, il n'apparaît pas -->
 <section class="carre" aria-labelledby="carre-titre" data-legende="Un petit carré tricoté chez Eli" data-message="J'ai tricoté ce petit carré chez Eli." hidden>
   <h2 id="carre-titre">À votre tour</h2>
-  <p class="dit">Posez le doigt sur la laine et tirez de gauche à droite, puis de droite à gauche.</p>
+  <p class="dit">Attrapez la laine et tirez de gauche à droite, puis de droite à gauche.</p>
   <canvas role="img" aria-label="Un carré de laine qui se tricote sur une aiguille en bambou"></canvas>
   <div class="gestes jeu"><button type="button" data-un-rang>Tricoter un rang</button><span data-rang="rang 0 sur 17" role="status">rang 0 sur 17</span></div>
   <div class="gestes apres" hidden><b>Votre carré est fini.</b><button type="button" data-envoyer hidden>L'envoyer</button><button type="button" data-garder>Garder l'image</button><button type="button" data-autre>En tricoter un autre</button></div>
